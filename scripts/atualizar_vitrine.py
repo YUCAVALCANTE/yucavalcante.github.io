@@ -3,7 +3,7 @@
 Uso:
     python scripts/atualizar_vitrine.py
 
-Lê os dados já publicados de cada projeto (voos, comércio exterior, aeroportos, agente-revoada, algoritmos-geneticos e llm-por-dentro) e grava
+Lê os dados já publicados de cada projeto (voos, comércio exterior, aeroportos, agente-revoada, algoritmos-geneticos, llm-por-dentro e rag-na-pratica) e grava
 um único arquivo leve, para a página inicial não precisar baixar as bases completas.
 """
 
@@ -20,6 +20,7 @@ COMEX = "https://yucavalcante.github.io/comercio-exterior-brasileiro"
 REVOADA = "https://yucavalcante.com/agente-revoada"
 GENETICOS = "https://yucavalcante.com/algoritmos-geneticos"
 LLM = "https://yucavalcante.com/llm-por-dentro"
+RAG = "https://yucavalcante.com/rag-na-pratica"
 
 
 def baixar(url: str) -> bytes:
@@ -73,10 +74,17 @@ def llm() -> list[dict]:
     return sorted(linhas, key=lambda x: -x["razao"])
 
 
+def rag() -> list[dict]:
+    """Acerto nas perguntas cobertas pela base, com e sem RAG (projeto rag-na-pratica)."""
+    m = json.loads(baixar(f"{RAG}/dados/metricas.json").decode("utf-8"))["por_tipo"]["na_base"]
+    nomes = [("sem_rag", "Sem RAG"), ("rag_bm25", "RAG · BM25"), ("rag_densa", "RAG · densa"), ("rag_hibrida", "RAG · híbrida"), ("oraculo", "Oráculo")]
+    return [{"condicao": n, "acerto": round(m[c]["acerto"], 3), "destaque": c == "rag_hibrida"} for c, n in nomes if c in m]
+
+
 def main() -> None:
     saida = SITE / "dados" / "vitrine.json"
     saida.parent.mkdir(exist_ok=True)
-    dados = {"voos": voos(), "comex": comex(), "aeroportos": aeroportos(), "revoada": revoada(), "geneticos": geneticos(), "llm": llm()}
+    dados = {"voos": voos(), "comex": comex(), "aeroportos": aeroportos(), "revoada": revoada(), "geneticos": geneticos(), "llm": llm(), "rag": rag()}
     saida.write_text(json.dumps(dados, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(json.dumps(dados["aeroportos"], ensure_ascii=False))
     print(f"{saida.relative_to(SITE)}: {saida.stat().st_size / 1e3:.1f} KB")

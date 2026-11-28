@@ -151,6 +151,24 @@
     'da atenção vai para o 1º token, que pesa 5%': 'of attention goes to the 1st token, which carries 5%',
     'Ver por dentro →': 'Look inside →',
 
+    'Acerto nas perguntas que os documentos respondem, mesmo modelo (Qwen2.5-0.5B), com e sem RAG': 'Accuracy on questions the documents answer, same model (Qwen2.5-0.5B), with and without RAG',
+    'Sem RAG 7%, RAG BM25 59%, RAG densa 57%, RAG híbrida 58% e oráculo 74%': 'No RAG 7%, BM25 RAG 59%, dense RAG 57%, hybrid RAG 58% and oracle 74%',
+    'RAG · avaliação': 'RAG · evaluation',
+    'RAG na prática: com e sem RAG': 'RAG in practice: with and without RAG',
+    'O que é RAG, passo a passo, e um experimento com 176 perguntas sobre a base SQuAD (Kaggle): o mesmo modelo responde com e sem RAG. Mede acerto, recusa quando a resposta não está nos documentos, recall da busca e custo, e mostra quando RAG é a ferramenta errada.':
+      "What RAG is, step by step, and an experiment with 176 questions over the SQuAD dataset (Kaggle): the same model answers with and without RAG. It measures accuracy, refusal when the answer is not in the documents, retrieval recall and cost, and shows when RAG is the wrong tool.",
+    'Avaliação': 'Evaluation',
+    'de acerto ao entregar os trechos ao modelo': 'accuracy when the passages are given to the model',
+    'de recusa correta fora da base, com portão de relevância': 'correct refusals outside the base, with a relevance gate',
+    '0% × 100%': '0% vs 100%',
+    'para contar: RAG contra consulta direta': 'for counting: RAG vs a direct query',
+    'Ver o experimento →': 'See the experiment →',
+    'RAG na prática': 'RAG in practice',
+    'Sem RAG': 'No RAG',
+    'RAG · densa': 'RAG · dense',
+    'RAG · híbrida': 'RAG · hybrid',
+    'Oráculo': 'Oracle',
+
     // Mais no GitHub
     'Mais no GitHub': 'More on GitHub',
     'Projetos a caminho e estudos com código': 'Projects on the way and studies with code',
