@@ -158,6 +158,38 @@
   .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
   .actions .btn { min-height: 40px; padding: 0 12px; font-size: .875rem; }
 
+  /* Open source */
+  .oss { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+  .oss-capa { background: #14273e; display: flex; align-items: center; margin: 0; min-height: 260px; }
+  .oss-capa img { display: block; width: 100%; height: auto; }
+  .oss-corpo { padding: 28px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .oss-corpo h3 { margin: 0; font-weight: 600; font-size: 1.75rem; letter-spacing: -.02em; line-height: 1.1; }
+  .oss-corpo h3 small { display: block; font-size: .875rem; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-top: 6px; }
+  .oss-corpo p { margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.6; text-wrap: pretty; }
+  .oss-selos { display: flex; flex-wrap: wrap; gap: 6px; }
+  .oss-motores { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+  .oss-motor { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 4px; box-shadow: var(--shadow); }
+  .oss-motor b { font-size: 1.125rem; letter-spacing: -.01em; }
+  .oss-motor span { font-size: .8125rem; color: var(--muted); line-height: 1.4; }
+  .oss-linha { margin-top: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); }
+  .oss-linha h4 { margin: 0 0 14px; font-size: .8125rem; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .marcos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; position: relative; }
+  .marcos::before { content: ""; position: absolute; left: 6px; right: 6px; top: 6px; height: 2px; background: var(--line); }
+  .marcos li { position: relative; display: flex; flex-direction: column; gap: 2px; padding-top: 20px; min-width: 0; }
+  .marcos li::before { content: ""; position: absolute; top: 0; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--panel); border: 2px solid var(--ink); }
+  .marcos li:last-child::before { background: var(--ink); }
+  .marcos b { font-size: .8125rem; font-weight: 600; }
+  .marcos span { font-size: .75rem; color: var(--muted); line-height: 1.35; }
+  .marcos time { font-size: .75rem; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  @media (max-width: 900px) {
+    .oss { grid-template-columns: 1fr; }
+    .oss-capa { min-height: 0; }
+    .oss-motores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .marcos { grid-template-columns: 1fr; gap: 14px; }
+    .marcos::before { left: 6px; right: auto; top: 6px; bottom: 6px; width: 2px; height: auto; }
+    .marcos li { padding: 0 0 0 26px; }
+  }
+
   /* Mais no GitHub */
   .soon { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
   .soon h3.sub { font-size: .8125rem; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 12px; }
@@ -308,6 +340,7 @@
       <a href="#sobre">Sobre</a>
       <a href="#experiencia">Experiência</a>
       <a href="#projetos">Projetos</a>
+      <a href="#open-source">Open source</a>
       <a href="#formacao">Formação</a>
       <a href="#textos">Textos</a>
       <a href="#contato">Contato</a>
@@ -666,7 +699,55 @@
     </div>
 </section>
 
-  <section class="band" id="estudos" aria-labelledby="estudos-titulo">
+  <section class="band" id="open-source" aria-labelledby="oss-titulo">
+  <div class="in">
+    <div class="sec-head">
+      <h2 id="oss-titulo">Open source</h2>
+      <p>Projetos maiores, abertos e em público: a proposta, a arquitetura e os prazos ficam no GitHub desde o primeiro dia.</p>
+    </div>
+    <article class="oss">
+      <figure class="oss-capa"><img src="img/daedalus-capa.png" alt="Rede temporal de dependências entre voos, com um ponto de origem de atraso irradiando para os vizinhos" width="1661" height="696" loading="lazy"></figure>
+      <div class="oss-corpo">
+        <div class="oss-selos"><span class="status">em planejamento</span><span class="status">início jan/2027</span><span class="status">v1.0 dez/2027</span></div>
+        <h3>Project Daedalus<small>Open Aviation Network Intelligence &amp; Simulation Engine</small></h3>
+        <p>Infraestrutura aberta para reconstruir, prever e simular como os atrasos se espalham pela rede aérea: um voo atrasado passa o atraso para o próximo voo da mesma aeronave. Combina grafos temporais, regras matemáticas de propagação, machine learning (de XGBoost a redes neurais de grafos) e simulação de eventos discretos, com dados reais do BTS e da ANAC.</p>
+        <ul class="tags"><li>Grafos temporais</li><li>GNN</li><li>Simulação</li><li>Polars</li><li>DuckDB</li><li>PyTorch Geometric</li><li>MCP</li></ul>
+        <div class="stats">
+          <div class="stat"><b>5 motores</b><span>grafo, propagação, ML, simulação e resiliência</span></div>
+          <div class="stat"><b>12 meses</b><span>de roadmap, em 9 releases com critério de aceite</span></div>
+          <div class="stat"><b>22,9%</b><span>dos voos dos EUA chegaram atrasados em 2026 (BTS)</span></div>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="/project-daedalus/">Ver o projeto →</a>
+          <a class="btn" href="https://github.com/YUCAVALCANTE/project-daedalus"><svg class="i fill"><use href="#i-github"/></svg>GitHub</a>
+        </div>
+      </div>
+    </article>
+    <div class="oss-motores">
+      <div class="oss-motor"><b>TAGE</b><span>Grafo temporal de voos, aeronaves, aeroportos e clima</span></div>
+      <div class="oss-motor"><b>DPE</b><span>Matemática da propagação: margem de solo e atraso residual</span></div>
+      <div class="oss-motor"><b>AGI</b><span>Baselines, XGBoost e GNN com previsão por quantis</span></div>
+      <div class="oss-motor"><b>DESE</b><span>Simulação de eventos: replay, preditiva e contrafactual</span></div>
+      <div class="oss-motor"><b>NRAE</b><span>Resiliência: atraso reacional e efeito cascata</span></div>
+    </div>
+    <div class="oss-linha">
+      <h4>Prazos · 2027</h4>
+      <ol class="marcos">
+        <li><time>fev</time><b>v0.1 Foundation</b><span>fontes, literatura e contratos</span></li>
+        <li><time>mar</time><b>v0.2 Data Engine</b><span>pipeline com 12 meses do BTS</span></li>
+        <li><time>mai</time><b>v0.3 Temporal Network</b><span>rotações reconstruídas</span></li>
+        <li><time>jun</time><b>v0.4 Predictive</b><span>baselines reproduzíveis</span></li>
+        <li><time>ago</time><b>v0.5 Graph Intelligence</b><span>GNN contra baselines fortes</span></li>
+        <li><time>set</time><b>v0.6 Simulation</b><span>simulador calibrado</span></li>
+        <li><time>nov</time><b>v0.7 Resilience</b><span>métricas de cascata</span></li>
+        <li><time>nov</time><b>v0.9 Platform</b><span>API, SDK e interface</span></li>
+        <li><time>dez</time><b>v1.0 Research Release</b><span>artigo e reprodução completa</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+  <section class="band alt" id="estudos" aria-labelledby="estudos-titulo">
   <div class="in">
     <div class="sec-head">
       <h2 id="estudos-titulo">Mais no GitHub</h2>
@@ -692,7 +773,7 @@
     </div>
 </section>
 
-<section class="band alt" id="formacao" aria-labelledby="form-titulo">
+<section class="band" id="formacao" aria-labelledby="form-titulo">
   <div class="in">
     <div class="sec-head">
       <h2 id="form-titulo">Formação e estudos</h2>
@@ -756,7 +837,7 @@
   </div>
 </section>
 
-<section class="band" id="certificacoes" aria-labelledby="cert-titulo">
+<section class="band alt" id="certificacoes" aria-labelledby="cert-titulo">
   <div class="in">
     <div class="sec-head">
       <h2 id="cert-titulo">Certificações</h2>
@@ -790,7 +871,7 @@
   </div>
 </section>
 
-<section class="band alt" id="academico" aria-labelledby="academico-titulo">
+<section class="band" id="academico" aria-labelledby="academico-titulo">
   <div class="in">
     <div class="sec-head">
       <h2 id="academico-titulo">Trabalhos acadêmicos</h2>
