@@ -171,6 +171,7 @@
   .oss-motores.quatro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .oss-linha + .oss { margin-top: 40px; }
   .marcos.sete { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .marcos.dez { grid-template-columns: repeat(10, minmax(0, 1fr)); }
   .oss-motor { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 4px; box-shadow: var(--shadow); }
   .oss-motor b { font-size: 1.125rem; letter-spacing: -.01em; }
   .oss-motor span { font-size: .8125rem; color: var(--muted); line-height: 1.4; }
@@ -189,7 +190,7 @@
     .oss-capa { min-height: 0; }
     .oss-motores, .oss-motores.quatro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .oss-motores:not(.quatro) .oss-motor:last-child { grid-column: 1 / -1; }
-    .marcos, .marcos.sete { grid-template-columns: 1fr; gap: 14px; }
+    .marcos, .marcos.sete, .marcos.dez { grid-template-columns: 1fr; gap: 14px; }
     .marcos::before { left: 6px; right: auto; top: 6px; bottom: 6px; width: 2px; height: auto; }
     .marcos li { padding: 0 0 0 26px; }
   }
@@ -821,6 +822,85 @@
         <li><time>out</time><b>Urban Vision</b><span>condicional a imagens licenciadas</span></li>
         <li><time>out</time><b>v0.5 Platform</b><span>API, SDK e interface</span></li>
         <li><time>dez</time><b>v1.0 Research Release</b><span>benchmark e relatório</span></li>
+      </ol>
+    </div>
+    <article class="oss">
+      <figure class="oss-capa"><img src="img/argus-capa.png" alt="Grafo de uma compra pública: órgão, processo, fornecedor e item; o item é comparado a compras de mesma especificação e mesmo período, uma compra em outra unidade é descartada, e as comparações válidas viram evidência" width="1582" height="678" loading="lazy"></figure>
+      <div class="oss-corpo">
+        <div class="oss-selos"><span class="status">em planejamento</span><span class="status">início jan/2030</span><span class="status">v1.0 dez/2030</span></div>
+        <h3>Project Argus<small>Open Algorithmic Public Procurement Audit Engine</small></h3>
+        <p>Infraestrutura aberta para analisar compras públicas com dados oficiais: integrar processos do PNCP e do Compras.gov.br, resolver órgãos e fornecedores, encontrar itens realmente comparáveis, estimar preços de referência com estatística robusta e gerar pacotes de evidência para revisão humana, sem acusar ninguém por algoritmo.</p>
+        <ul class="tags"><li>Resolução de entidades</li><li>Busca semântica</li><li>Estatística robusta</li><li>Grafos temporais</li><li>Dados abertos</li><li>DuckDB</li></ul>
+        <div class="stats">
+          <div class="stat"><b>4 pilares</b><span>entidades, comparáveis, grafo e evidências</span></div>
+          <div class="stat"><b>12 meses</b><span>de roadmap, em 10 marcos com critério de aceite</span></div>
+          <div class="stat"><b>4 estados</b><span>por indicador: calculado, não aplicável, desconhecido, revisão</span></div>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="/project-argus/">Ver o projeto →</a>
+          <a class="btn" href="https://github.com/YUCAVALCANTE/project-argus"><svg class="i fill"><use href="#i-github"/></svg>GitHub</a>
+        </div>
+      </div>
+    </article>
+    <div class="oss-motores quatro">
+      <div class="oss-motor"><b>ERE</b><span>Órgãos e fornecedores resolvidos; casos ambíguos ficam sem vínculo</span></div>
+      <div class="oss-motor"><b>SPME</b><span>Itens equivalentes por especificação, unidade e período</span></div>
+      <div class="oss-motor"><b>TGAE</b><span>Grafo temporal de relações documentais, nunca de conluio</span></div>
+      <div class="oss-motor"><b>EREE</b><span>Evidência reproduzível para revisão humana</span></div>
+    </div>
+    <div class="oss-linha">
+      <h4>Prazos · 2030</h4>
+      <ol class="marcos dez">
+        <li><time>fev</time><b>v0.1 Foundation</b><span>fontes e snapshots</span></li>
+        <li><time>mar</time><b>v0.2 Data Engine</b><span>modelo canônico</span></li>
+        <li><time>mai</time><b>v0.3 Semantic Matching</b><span>itens comparáveis</span></li>
+        <li><time>mai</time><b>v0.4 Price Reference</b><span>preço de referência</span></li>
+        <li><time>jul</time><b>v0.5 Temporal Graph</b><span>grafo e indicadores</span></li>
+        <li><time>jul</time><b>v0.6 Evidence Engine</b><span>pacotes de evidência</span></li>
+        <li><time>set</time><b>v0.7 Independent Benchmark</b><span>anotação e revisão</span></li>
+        <li><time>out</time><b>v0.8 Developer Platform</b><span>API, SDK e CLI</span></li>
+        <li><time>nov</time><b>v0.9 Audit Workbench</b><span>interface de revisão</span></li>
+        <li><time>dez</time><b>v1.0 Research Release</b><span>benchmark e relatório</span></li>
+      </ol>
+    </div>
+    <article class="oss">
+      <figure class="oss-capa"><img src="img/gaia-capa.png" alt="Rede fluvial: duas sub-bacias convergem numa confluência, com um pluviômetro e um afluente sem dado tracejados, até uma estação em destaque, de onde sai a previsão" width="1582" height="678" loading="lazy"></figure>
+      <div class="oss-corpo">
+        <div class="oss-selos"><span class="status">em planejamento</span><span class="status">início jan/2031</span><span class="status">v1.0 dez/2031</span></div>
+        <h3>Project Gaia<small>Open Distributed Climate &amp; Hydrological Intelligence Engine</small></h3>
+        <p>Infraestrutura aberta para antecipar cheias em bacias brasileiras: fusão de dados de chuva e vazão, topologia fluvial, modelos hidrológicos híbridos e previsão probabilística, avaliados em bacias que o modelo nunca viu e só com o que se sabia na hora da previsão. Começa pelo CAMELS-BR e não substitui os alertas oficiais.</p>
+        <ul class="tags"><li>Hidrologia</li><li>Previsão probabilística</li><li>LSTM</li><li>Séries temporais</li><li>Geoespacial</li><li>Xarray</li></ul>
+        <div class="stats">
+          <div class="stat"><b>5 motores</b><span>fusão, topologia, modelagem, previsão e exposição</span></div>
+          <div class="stat"><b>12 meses</b><span>de roadmap, em 10 marcos com critério de aceite</span></div>
+          <div class="stat"><b>897 bacias</b><span>no CAMELS-BR, o primeiro laboratório</span></div>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="/project-gaia/">Ver o projeto →</a>
+          <a class="btn" href="https://github.com/YUCAVALCANTE/project-gaia"><svg class="i fill"><use href="#i-github"/></svg>GitHub</a>
+        </div>
+      </div>
+    </article>
+    <div class="oss-motores">
+      <div class="oss-motor"><b>HDFE</b><span>Fusão de estações e grades; ausência nunca vira zero</span></div>
+      <div class="oss-motor"><b>HGE</b><span>Grafo de sub-bacias e trechos no sentido do escoamento</span></div>
+      <div class="oss-motor"><b>HME</b><span>Baselines primeiro, depois LSTM e MC-LSTM</span></div>
+      <div class="oss-motor"><b>PFE</b><span>Probabilidade de excedência calibrada por horizonte</span></div>
+      <div class="oss-motor"><b>ERE</b><span>Exposição, só se houver observações independentes</span></div>
+    </div>
+    <div class="oss-linha">
+      <h4>Prazos · 2031</h4>
+      <ol class="marcos dez">
+        <li><time>fev</time><b>v0.1 Foundation</b><span>fontes e qualidade</span></li>
+        <li><time>mar</time><b>v0.2 Hydro Data Engine</b><span>fusão por bacia</span></li>
+        <li><time>abr</time><b>v0.3 River Graph</b><span>topologia fluvial</span></li>
+        <li><time>mai</time><b>v0.4 Baseline</b><span>modelos de referência</span></li>
+        <li><time>jul</time><b>v0.5 Hybrid Modeling</b><span>LSTM e MC-LSTM</span></li>
+        <li><time>set</time><b>v0.6 Probabilistic Forecast</b><span>calibração</span></li>
+        <li><time>out</time><b>Exposure Research</b><span>condicional ao gate G4</span></li>
+        <li><time>nov</time><b>v0.8 Developer Platform</b><span>API, SDK e CLI</span></li>
+        <li><time>dez</time><b>v0.9 Workbench</b><span>interface</span></li>
+        <li><time>dez</time><b>v1.0 Research Release</b><span>benchmarks e relatório</span></li>
       </ol>
     </div>
   </div>
