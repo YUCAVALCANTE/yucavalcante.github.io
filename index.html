@@ -168,6 +168,8 @@
   .oss-corpo p { margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.6; text-wrap: pretty; }
   .oss-selos { display: flex; flex-wrap: wrap; gap: 6px; }
   .oss-motores { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+  .oss-motores.quatro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .oss-linha + .oss { margin-top: 40px; }
   .oss-motor { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 4px; box-shadow: var(--shadow); }
   .oss-motor b { font-size: 1.125rem; letter-spacing: -.01em; }
   .oss-motor span { font-size: .8125rem; color: var(--muted); line-height: 1.4; }
@@ -184,7 +186,7 @@
   @media (max-width: 900px) {
     .oss { grid-template-columns: 1fr; }
     .oss-capa { min-height: 0; }
-    .oss-motores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .oss-motores, .oss-motores.quatro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .marcos { grid-template-columns: 1fr; gap: 14px; }
     .marcos::before { left: 6px; right: auto; top: 6px; bottom: 6px; width: 2px; height: auto; }
     .marcos li { padding: 0 0 0 26px; }
@@ -742,6 +744,44 @@
         <li><time>nov</time><b>v0.7 Resilience</b><span>métricas de cascata</span></li>
         <li><time>nov</time><b>v0.9 Platform</b><span>API, SDK e interface</span></li>
         <li><time>dez</time><b>v1.0 Research Release</b><span>artigo e reprodução completa</span></li>
+      </ol>
+    </div>
+    <article class="oss">
+      <figure class="oss-capa"><img src="img/veritas-capa.png" alt="Grafo de evidências: um evento editorial, as citações que dependem dele, contextos, evidências e revisão" width="1582" height="678" loading="lazy"></figure>
+      <div class="oss-corpo">
+        <div class="oss-selos"><span class="status">em planejamento</span><span class="status">início jan/2028</span><span class="status">v1.0 dez/2028</span></div>
+        <h3>Project Veritas<small>Open Scientific Knowledge Integrity Engine</small></h3>
+        <p>Infraestrutura aberta para rastrear como retratações e correções se propagam pela literatura científica: um artigo retratado continua sendo citado, e a retratação não chega a todos. Combina um grafo temporal de evidências, NLP de contextos de citação (com abstenção), uma fila de revisão auditável e RAG verificável, em que toda afirmação aponta para um trecho real.</p>
+        <ul class="tags"><li>Grafos temporais</li><li>NLP científico</li><li>GraphRAG</li><li>Retraction Watch</li><li>OpenAlex</li><li>DuckDB</li><li>MCP</li></ul>
+        <div class="stats">
+          <div class="stat"><b>4 motores</b><span>grafo, NLP de citações, priorização e RAG verificável</span></div>
+          <div class="stat"><b>12 meses</b><span>de roadmap, em 9 releases com critério de aceite</span></div>
+          <div class="stat"><b>5,4%</b><span>das citações pós-retratação reconheciam a retratação (Hsiao e Schneider, 2022)</span></div>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="/project-veritas/">Ver o projeto →</a>
+          <a class="btn" href="https://github.com/YUCAVALCANTE/project-veritas"><svg class="i fill"><use href="#i-github"/></svg>GitHub</a>
+        </div>
+      </div>
+    </article>
+    <div class="oss-motores quatro">
+      <div class="oss-motor"><b>TEG</b><span>Grafo temporal de obras, versões e eventos editoriais</span></div>
+      <div class="oss-motor"><b>SCA</b><span>Classifica cada contexto de citação, com abstenção</span></div>
+      <div class="oss-motor"><b>EPE</b><span>Transforma uma retratação numa fila de revisão auditável</span></div>
+      <div class="oss-motor"><b>V-RAG</b><span>Busca híbrida em que toda afirmação aponta para um trecho</span></div>
+    </div>
+    <div class="oss-linha">
+      <h4>Prazos · 2028</h4>
+      <ol class="marcos">
+        <li><time>fev</time><b>v0.1 Foundation</b><span>protocolo, licenças e amostra</span></li>
+        <li><time>mar</time><b>v0.2 Data Engine</b><span>ingestão e identidade</span></li>
+        <li><time>mai</time><b>v0.3 Temporal Graph</b><span>grafo e status por data</span></li>
+        <li><time>jul</time><b>v0.4 Citation Intelligence</b><span>corpus anotado e baselines</span></li>
+        <li><time>ago</time><b>v0.5 Review Engine</b><span>fila de revisão validada</span></li>
+        <li><time>set</time><b>v0.6 Verified Retrieval</b><span>V-RAG e benchmark</span></li>
+        <li><time>nov</time><b>v0.7 Developer Platform</b><span>CLI, API e SDK</span></li>
+        <li><time>dez</time><b>v0.8 Workbench</b><span>interface de revisão</span></li>
+        <li><time>dez</time><b>v1.0 Research Release</b><span>experimentos e relatório</span></li>
       </ol>
     </div>
   </div>

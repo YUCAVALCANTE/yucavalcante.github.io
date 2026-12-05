@@ -203,6 +203,32 @@
     'artigo e reprodução completa': 'paper and full reproduction',
     'Rede temporal de dependências entre voos, com um ponto de origem de atraso irradiando para os vizinhos': 'Temporal network of flight dependencies, with a delay origin radiating to its neighbours',
 
+    // Open source · Veritas
+    'início jan/2028': 'starts Jan 2028',
+    'v1.0 dez/2028': 'v1.0 Dec 2028',
+    'Infraestrutura aberta para rastrear como retratações e correções se propagam pela literatura científica: um artigo retratado continua sendo citado, e a retratação não chega a todos. Combina um grafo temporal de evidências, NLP de contextos de citação (com abstenção), uma fila de revisão auditável e RAG verificável, em que toda afirmação aponta para um trecho real.':
+      'Open infrastructure to track how retractions and corrections propagate through the scientific literature: a retracted paper keeps being cited, and the retraction does not reach everyone. It combines a temporal evidence graph, NLP over citation contexts (with abstention), an auditable review queue and verifiable RAG, where every claim points to a real passage.',
+    'NLP científico': 'Scientific NLP',
+    '4 motores': '4 engines',
+    'grafo, NLP de citações, priorização e RAG verificável': 'graph, citation NLP, prioritisation and verifiable RAG',
+    'das citações pós-retratação reconheciam a retratação (Hsiao e Schneider, 2022)': 'of post-retraction citations acknowledged the retraction (Hsiao and Schneider, 2022)',
+    'Grafo temporal de obras, versões e eventos editoriais': 'Temporal graph of works, versions and editorial events',
+    'Classifica cada contexto de citação, com abstenção': 'Classifies each citation context, with abstention',
+    'Transforma uma retratação numa fila de revisão auditável': 'Turns a retraction into an auditable review queue',
+    'Busca híbrida em que toda afirmação aponta para um trecho': 'Hybrid search where every claim points to a passage',
+    'Prazos · 2028': 'Timeline · 2028',
+    'jul': 'Jul',
+    'protocolo, licenças e amostra': 'protocol, licences and sample',
+    'ingestão e identidade': 'ingestion and identity',
+    'grafo e status por data': 'graph and status by date',
+    'corpus anotado e baselines': 'annotated corpus and baselines',
+    'fila de revisão validada': 'validated review queue',
+    'V-RAG e benchmark': 'V-RAG and benchmark',
+    'CLI, API e SDK': 'CLI, API and SDK',
+    'interface de revisão': 'review interface',
+    'experimentos e relatório': 'experiments and report',
+    'Grafo de evidências: um evento editorial, as citações que dependem dele, contextos, evidências e revisão': 'Evidence graph: an editorial event, the citations that depend on it, contexts, evidence and review',
+
     // Mais no GitHub
     'Mais no GitHub': 'More on GitHub',
     'Projetos a caminho e estudos com código': 'Projects on the way and studies with code',
