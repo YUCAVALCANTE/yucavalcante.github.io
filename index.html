@@ -170,6 +170,23 @@
   .oss-motores { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
   .oss-motores.quatro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .oss-linha + .oss { margin-top: 40px; }
+  .libs-head { margin-top: 56px; display: flex; flex-direction: column; gap: 10px; }
+  .libs-head h3 { margin: 0; font-weight: 600; font-size: 1.75rem; letter-spacing: -.02em; line-height: 1.1; }
+  .libs-head h3 small { display: block; font-size: .875rem; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-top: 6px; }
+  .libs-head .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .libs-head .actions .btn { flex: 0 0 auto; width: auto; }
+  .libs-head p { margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.6; max-width: 720px; text-wrap: pretty; }
+  .libs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 12px; margin-top: 18px; }
+  .lib { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 4px; box-shadow: var(--shadow); color: inherit; text-decoration: none; transition: transform .15s ease, border-color .15s ease; }
+  .lib:hover { transform: translateY(-2px); border-color: var(--ink-2); }
+  .lib b { font-size: 1.0625rem; letter-spacing: -.01em; padding-right: 24px; overflow-wrap: anywhere; }
+  .lib code { font-size: .75rem; color: var(--muted); }
+  .lib-n { position: absolute; top: 14px; right: 16px; font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .lib-d { font-size: .8125rem; color: var(--muted); line-height: 1.4; margin-top: 4px; flex: 1; }
+  .lib-q { font-size: .75rem; font-weight: 600; color: var(--ink-2); margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .lib-st { align-self: flex-start; font-size: .6875rem; font-weight: 600; padding: 2px 8px; border-radius: 9999px; background: var(--badge); color: var(--ink-2); }
+  .lib-st.ativo { background: #34c75926; color: #248a3d; }
+  @media (prefers-color-scheme: dark) { .lib-st.ativo { color: #30d158; } }
   .marcos.sete { grid-template-columns: repeat(7, minmax(0, 1fr)); }
   .marcos.dez { grid-template-columns: repeat(10, minmax(0, 1fr)); }
   .oss-motor { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 4px; box-shadow: var(--shadow); }
@@ -908,6 +925,26 @@
         <li><time>dez</time><b>v0.9 Workbench</b><span>interface</span></li>
         <li><time>dez</time><b>v1.0 Research Release</b><span>benchmarks e relatório</span></li>
       </ol>
+    </div>
+    <div class="libs-head">
+      <h3>Bibliotecas<small>Open Data Engineering Toolkit</small></h3>
+      <p>Dez pacotes Python pequenos e independentes, um por quinzena, cada um com repositório, testes e publicação próprios no PyPI. Correm em paralelo aos projetos maiores.</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/YUCAVALCANTE/open-data-engineering-toolkit"><svg class="i fill"><use href="#i-github"/></svg>Índice e calendário</a>
+        <a class="btn" href="https://github.com/YUCAVALCANTE/ode-template">Repositório-modelo</a>
+      </div>
+    </div>
+    <div class="libs">
+      <a class="lib" href="https://github.com/YUCAVALCANTE/ode-alfa"><span class="lib-n">01</span><b>Alfa</b><code>ode-alfa</code><span class="lib-d">Validação offline de CPF e CNPJ, inclusive o alfanumérico, sem perder zeros nem letras</span><span class="lib-q">v0.1 · 20 dez 2026</span><span class="lib-st ativo">em desenvolvimento</span></a>
+      <a class="lib" href="https://github.com/YUCAVALCANTE/open-data-engineering-toolkit/issues/2"><span class="lib-n">02</span><b>ParquetGuard</b><code>ode-parquetguard</code><span class="lib-d">Detecta incompatibilidades de schema entre partições Parquet antes de quebrar o pipeline</span><span class="lib-q">v0.1 · 17 jan 2027</span></a>
+      <a class="lib" href="https://github.com/YUCAVALCANTE/open-data-engineering-toolkit/issues/3"><span class="lib-n">03</span><b>Delta</b><code>ode-delta</code><span class="lib-d">Compara duas versões de uma base por chave: inseridos, removidos e alterados</span><span class="lib-q">v0.1 · 31 jan 2027</span></a>
+      <a class="lib" href="https://github.com/YUCAVALCANTE/open-data-engineering-toolkit/issues/4"><span class="lib-n">04</span><b>Nexus</b><code>ode-nexus</code><span class="lib-d">Vincula estabelecimentos entre cadastros quando o CNPJ falta ou não confere, com evidência</span><span class="lib-q">v0.1 · 14 fev 2027</span></a>
+      <a class="lib" href="https://github.com/YUCAVALCANTE/open-data-engineering-toolkit/issues/5"><span class="lib-n">05</span><b>Taxon</b><code>ode-taxon</code><span class="lib-d">Sugere subclasses CNAE a partir de descrições reais de atividade, com versão da taxonomia</span><span class="lib-q">v0.1 · 28 fev 2027</span></a>
+      <a class="lib" href="https://github.com/YUCAVALCANTE/open-data-engineering-toolkit/issues/6"><span class="lib-n">06</span><b>Aegis</b><code>ode-aegis</code><span class="lib-d">Contratos de qualidade versionados que bloqueiam uma publicação inconsistente</span><span class="lib-q">v0.1 · 14 mar 2027</span></a>
+      <a class="lib" href="https://github.com/YUCAVALCANTE/open-data-engineering-toolkit/issues/7"><span class="lib-n">07</span><b>Chronos</b><code>ode-chronos</code><span class="lib-d">Audita vazamento temporal e gera validação walk-forward sem informação do futuro</span><span class="lib-q">v0.1 · 28 mar 2027</span></a>
+      <a class="lib" href="https://github.com/YUCAVALCANTE/open-data-engineering-toolkit/issues/8"><span class="lib-n">08</span><b>Atlas</b><code>ode-atlas</code><span class="lib-d">Interface Python uniforme para dados públicos brasileiros, com cache e proveniência</span><span class="lib-q">v0.1 · 11 abr 2027</span></a>
+      <a class="lib" href="https://github.com/YUCAVALCANTE/open-data-engineering-toolkit/issues/9"><span class="lib-n">09</span><b>Mnemosyne</b><code>ode-mnemosyne</code><span class="lib-d">Mede quando recuperação e memória preservam a qualidade de LLMs com contexto longo</span><span class="lib-q">v0.1 · 25 abr 2027</span></a>
+      <a class="lib" href="https://github.com/YUCAVALCANTE/open-data-engineering-toolkit/issues/10"><span class="lib-n">10</span><b>VectorScope</b><code>ode-vectorscope</code><span class="lib-d">Benchmark de índices vetoriais: recall, latência e memória em coleções reais</span><span class="lib-q">v0.1 · 9 mai 2027</span></a>
     </div>
   </div>
 </section>
