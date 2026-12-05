@@ -81,10 +81,30 @@ def rag() -> list[dict]:
     return [{"condicao": n, "acerto": round(m[c]["acerto"], 3), "destaque": c == "rag_hibrida"} for c, n in nomes if c in m]
 
 
+VOOS_SERIE = "https://raw.githubusercontent.com/YUCAVALCANTE/atrasos-voos-brasil/main/reports/projecao/serie_mensal.csv"
+
+
+def atualizacao() -> dict:
+    """Até quando vão os dados de cada projeto com atualização automática (workflows semanais nos repositórios)."""
+    serie = list(csv.DictReader(io.StringIO(baixar(VOOS_SERIE).decode("utf-8"))))
+    proj = json.loads(baixar(f"{COMEX}/dados/projecao.json").decode("utf-8"))
+    anual = {r["year"]: r for r in csv.DictReader(io.StringIO(baixar(f"{COMEX}/dados/projecao-anual.csv").decode("utf-8")))}
+    indice = json.loads(baixar(f"{COMEX}/aeroportos/dados/index.json").decode("utf-8"))
+    ini, fim = (int(x) for x in indice["start"].split("-")), (int(x) for x in indice["end"].split("-"))
+    (a0, m0), (a1, m1) = ini, fim
+    return {
+        "voos": {"ate": max(r["mes"] for r in serie)},
+        "comex": {"ate": proj["cutoff"], "exportacao_2030_bi": round(float(anual["2030"]["export"]) / 1e9, 1)},
+        "aeroportos": {"inicio": indice["start"], "ate": indice["end"], "meses": (a1 - a0) * 12 + m1 - m0 + 1,
+                       "urfs": len(indice["origins"])},
+    }
+
+
 def main() -> None:
     saida = SITE / "dados" / "vitrine.json"
     saida.parent.mkdir(exist_ok=True)
-    dados = {"voos": voos(), "comex": comex(), "aeroportos": aeroportos(), "revoada": revoada(), "geneticos": geneticos(), "llm": llm(), "rag": rag()}
+    dados = {"voos": voos(), "comex": comex(), "aeroportos": aeroportos(), "revoada": revoada(), "geneticos": geneticos(), "llm": llm(), "rag": rag(),
+             "atualizacao": atualizacao()}
     saida.write_text(json.dumps(dados, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(json.dumps(dados["aeroportos"], ensure_ascii=False))
     print(f"{saida.relative_to(SITE)}: {saida.stat().st_size / 1e3:.1f} KB")

@@ -501,7 +501,7 @@
     document.querySelector('meta[name="description"]').content = META[novo].desc;
 
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-      acceptNode: (n) => (n.parentElement.closest('script, style, svg[data-viz], .txt-t') || !n.nodeValue.trim() ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+      acceptNode: (n) => (n.parentElement.closest('script, style, svg[data-viz], .txt-t, [data-auto]') || !n.nodeValue.trim() ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
     });
     for (let n; (n = w.nextNode());) {
       if (!originais.has(n)) originais.set(n, n.nodeValue);

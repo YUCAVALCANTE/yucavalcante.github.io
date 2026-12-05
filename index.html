@@ -203,6 +203,9 @@
   .studies a, .studies b { font-weight: 600; }
   .studies span { color: var(--muted); font-size: .9375rem; }
   .status { align-self: flex-start; font-size: .75rem; font-weight: 500; color: var(--ink-2); background: var(--badge); padding: 2px 10px; border-radius: 9999px; margin-bottom: 4px; }
+  .auto { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: .75rem; color: var(--muted); text-decoration: none; }
+  .auto::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #34c759; flex: none; }
+  .auto:hover { color: var(--ink-2); text-decoration: underline; }
   .studies .status { color: var(--ink-2); font-size: .75rem; }
 
   /* Textos (a seção é gerada por scripts/atualizar_artigos.py; aqui só o estilo) */
@@ -563,6 +566,7 @@
             <a class="btn primary" href="/voos/">Abrir painel →</a>
             <a class="btn" href="https://github.com/YUCAVALCANTE/atrasos-voos-brasil"><svg class="i fill"><use href="#i-github"/></svg>Código</a>
           </div>
+          <a class="auto" data-auto="voos" href="https://github.com/YUCAVALCANTE/atrasos-voos-brasil/actions/workflows/dados-anac.yml">Atualização automática toda semana · dados até out/2026</a>
         </div>
       </article>
 
@@ -578,19 +582,20 @@
           <ul class="tags"><li>Holt-Winters</li><li>DuckDB</li><li>dbt</li><li>Streamlit</li></ul>
           <div class="stats">
             <div class="stat"><b>30 anos</b><span>de série mensal oficial</span></div>
-            <div class="stat"><b>381 bi</b><span>US$ em exportações projetadas em 2030</span></div>
+            <div class="stat"><b data-auto="comex-2030">388 bi</b><span>US$ em exportações projetadas em 2030</span></div>
             <div class="stat"><b>27%</b><span>erro no teste de 4 anos à frente</span></div>
           </div>
           <div class="actions">
             <a class="btn primary" href="/comercio-exterior-brasileiro/">Abrir painel →</a>
             <a class="btn" href="https://github.com/YUCAVALCANTE/comercio-exterior-brasileiro"><svg class="i fill"><use href="#i-github"/></svg>Código</a>
           </div>
+          <a class="auto" data-auto="comex" href="https://github.com/YUCAVALCANTE/comercio-exterior-brasileiro/actions/workflows/dados-comex.yml">Atualização automática toda semana · dados até nov/2026</a>
         </div>
       </article>
 
       <article class="card">
         <figure class="viz" style="margin:0">
-          <span class="viz-title">Aeroportos que mais exportam, em US$ bilhões FOB (jan/2023 a out/2026)</span>
+          <span class="viz-title" data-auto="aero-titulo">Aeroportos que mais exportam, em US$ bilhões FOB (jan/2023 a nov/2026)</span>
           <svg data-viz="aeroportos" viewBox="0 0 300 130" role="img" aria-label="Cinco aeroportos com maior valor exportado"></svg>
         </figure>
         <div class="body">
@@ -600,13 +605,14 @@
           <ul class="tags"><li>Comex Stat</li><li>JavaScript</li><li>WAPE</li></ul>
           <div class="stats">
             <div class="stat"><b>7.533</b><span>produtos (códigos NCM)</span></div>
-            <div class="stat"><b>46</b><span>meses de dados</span></div>
-            <div class="stat"><b>21</b><span>unidades de embarque</span></div>
+            <div class="stat"><b data-auto="aero-meses">47</b><span>meses de dados</span></div>
+            <div class="stat"><b data-auto="aero-urfs">21</b><span>unidades de embarque</span></div>
           </div>
           <div class="actions">
             <a class="btn primary" href="/comercio-exterior-brasileiro/?visao=aeroportos">Abrir painel →</a>
             <a class="btn" href="https://github.com/YUCAVALCANTE/comercio-exterior-brasileiro"><svg class="i fill"><use href="#i-github"/></svg>Código</a>
           </div>
+          <a class="auto" data-auto="aeroportos" href="https://github.com/YUCAVALCANTE/comercio-exterior-brasileiro/actions/workflows/dados-comex.yml">Atualização automática toda semana · dados até nov/2026</a>
         </div>
       </article>
 
@@ -1405,10 +1411,37 @@
       }
     };
 
-    fetch('/dados/vitrine.json')
+    // Selos "atualização automática" e números que mudam a cada semana (workflows dos repositórios)
+    const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const mesAno = (s) => {
+      const [a, m] = s.split('-').map(Number);
+      return window.idioma && window.idioma() === 'en' ? `${MONTHS[m - 1]} ${a}` : `${MESES[m - 1]}/${a}`;
+    };
+    const atualizacao = (u) => {
+      if (!u) return;
+      const en = window.idioma && window.idioma() === 'en';
+      const pos = (k, s) => { const e = document.querySelector(`[data-auto="${k}"]`); if (e && s != null) e.textContent = s; };
+      for (const k of ['voos', 'comex', 'aeroportos']) {
+        if (u[k]) pos(k, (en ? 'Updated automatically every week · data through ' : 'Atualização automática toda semana · dados até ') + mesAno(u[k].ate));
+      }
+      if (u.comex) pos('comex-2030', `${num(u.comex.exportacao_2030_bi)} ${en ? 'B' : 'bi'}`);
+      if (u.aeroportos) {
+        const a = u.aeroportos;
+        pos('aero-meses', num(a.meses));
+        pos('aero-urfs', num(a.urfs));
+        pos('aero-titulo', en
+          ? `Top exporting airports, US$ billion FOB (${mesAno(a.inicio)} to ${mesAno(a.ate)})`
+          : `Aeroportos que mais exportam, em US$ bilhões FOB (${mesAno(a.inicio)} a ${mesAno(a.ate)})`);
+      }
+    };
+
+    fetch('/dados/vitrine.json', { cache: 'no-cache' })
       .then((r) => r.json())
       .then((dados) => {
         desenhar(dados);
+        atualizacao(dados.atualizacao);
+        document.addEventListener('idioma', () => atualizacao(dados.atualizacao));
         window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => desenhar(dados));
         document.addEventListener('idioma', () => desenhar(dados));
       })

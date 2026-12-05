@@ -1,0 +1,36 @@
+name: Vitrine
+
+# Toda segunda-feira, depois dos workflows de dados da ANAC e do Comex Stat, refaz
+# dados/vitrine.json: os mini gráficos, os números e os selos "dados até ..." dos cards.
+
+on:
+  schedule:
+    - cron: "0 12 * * 1" # segunda, 09:00 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  vitrine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Atualizar
+        run: python scripts/atualizar_vitrine.py
+      - name: Commit
+        run: |
+          if git diff --quiet -- dados/vitrine.json; then
+            echo "Vitrine sem mudanças." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/vitrine.json
+          git commit -m "Vitrine: dados atualizados automaticamente"
+          git push
+          echo "Vitrine atualizada." >> "$GITHUB_STEP_SUMMARY"
