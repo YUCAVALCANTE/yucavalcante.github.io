@@ -401,6 +401,8 @@
       'Predicting whether the Falcon 9 first stage comes back in one piece, with SpaceX API data, SQL, maps, a dashboard and four models. I revisited it with what I would do today: understand the label, measure uncertainty and validate in time order.',
     'Ver o projeto revisitado →': 'See the revisited project →',
     'em desenvolvimento': 'in progress',
+    'publicado no PyPI': 'on PyPI',
+    'v0.1.0 · 5 dez 2026': 'v0.1.0 · Dec 5, 2026',
     'Unicamp · Faculdade de Tecnologia · 2026': 'Unicamp · School of Technology · 2026',
     'A Geometria dos Dados': 'The Geometry of Data',
     'Pós-graduação em Engenharia e Administração de Banco de Dados': 'Graduate program in Database Engineering and Administration',
