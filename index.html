@@ -170,6 +170,7 @@
   .oss-motores { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
   .oss-motores.quatro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .oss-linha + .oss { margin-top: 40px; }
+  .marcos.sete { grid-template-columns: repeat(7, minmax(0, 1fr)); }
   .oss-motor { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 4px; box-shadow: var(--shadow); }
   .oss-motor b { font-size: 1.125rem; letter-spacing: -.01em; }
   .oss-motor span { font-size: .8125rem; color: var(--muted); line-height: 1.4; }
@@ -187,7 +188,8 @@
     .oss { grid-template-columns: 1fr; }
     .oss-capa { min-height: 0; }
     .oss-motores, .oss-motores.quatro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .marcos { grid-template-columns: 1fr; gap: 14px; }
+    .oss-motores:not(.quatro) .oss-motor:last-child { grid-column: 1 / -1; }
+    .marcos, .marcos.sete { grid-template-columns: 1fr; gap: 14px; }
     .marcos::before { left: 6px; right: auto; top: 6px; bottom: 6px; width: 2px; height: auto; }
     .marcos li { padding: 0 0 0 26px; }
   }
@@ -782,6 +784,43 @@
         <li><time>nov</time><b>v0.7 Developer Platform</b><span>CLI, API e SDK</span></li>
         <li><time>dez</time><b>v0.8 Workbench</b><span>interface de revisão</span></li>
         <li><time>dez</time><b>v1.0 Research Release</b><span>experimentos e relatório</span></li>
+      </ol>
+    </div>
+    <article class="oss">
+      <figure class="oss-capa"><img src="img/horizon-capa.png" alt="Rede pedonal: a rota mais curta passa por uma escada; a alternativa segue por travessia e rampa; um trecho sem evidência aparece tracejado" width="1582" height="678" loading="lazy"></figure>
+      <div class="oss-corpo">
+        <div class="oss-selos"><span class="status">em planejamento</span><span class="status">início jan/2029</span><span class="status">v1.0 dez/2029</span></div>
+        <h3>Project Horizon<small>Adaptive Urban Accessibility Intelligence Engine</small></h3>
+        <p>Infraestrutura aberta para modelar barreiras nas calçadas e calcular rotas a pé compatíveis com as necessidades de cada pessoa, sem confundir falta de informação com falta de obstáculo. Combina grafo pedonal, fusão de evidências com incerteza explícita, custo por perfil e roteamento multicritério, com dados reais do Project Sidewalk, do OpenStreetMap e do GeoSampa, começando por São Paulo.</p>
+        <ul class="tags"><li>Geoespacial</li><li>Roteamento multicritério</li><li>Incerteza</li><li>OpenStreetMap</li><li>GeoPandas</li><li>Acessibilidade</li></ul>
+        <div class="stats">
+          <div class="stat"><b>5 motores</b><span>grafo, evidências, custo, rotas e visão</span></div>
+          <div class="stat"><b>12 meses</b><span>de roadmap, em 7 marcos com critério de aceite</span></div>
+          <div class="stat"><b>5 estados</b><span>por atributo: confirmado, candidato, conflitante, desconhecido, obsoleto</span></div>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="/project-horizon/">Ver o projeto →</a>
+          <a class="btn" href="https://github.com/YUCAVALCANTE/project-horizon"><svg class="i fill"><use href="#i-github"/></svg>GitHub</a>
+        </div>
+      </div>
+    </article>
+    <div class="oss-motores">
+      <div class="oss-motor"><b>PGE</b><span>Grafo pedonal com lados da rua e sentidos separados</span></div>
+      <div class="oss-motor"><b>EFE</b><span>Fusão de evidências com fonte, data e conflitos visíveis</span></div>
+      <div class="oss-motor"><b>ACE</b><span>Custo por perfil: restrições duras e penalidades explícitas</span></div>
+      <div class="oss-motor"><b>MRE</b><span>Rotas não dominadas ou abstenção explicada</span></div>
+      <div class="oss-motor"><b>UVE</b><span>Visão computacional opcional, só como evidência candidata</span></div>
+    </div>
+    <div class="oss-linha">
+      <h4>Prazos · 2029</h4>
+      <ol class="marcos sete">
+        <li><time>fev</time><b>v0.1 Foundation</b><span>fontes, licenças e cobertura</span></li>
+        <li><time>abr</time><b>v0.2 Pedestrian Graph</b><span>grafo e associação auditada</span></li>
+        <li><time>jun</time><b>v0.3 Routing</b><span>custos, rotas e alternativas</span></li>
+        <li><time>ago</time><b>v0.4 Validation</b><span>auditoria independente</span></li>
+        <li><time>out</time><b>Urban Vision</b><span>condicional a imagens licenciadas</span></li>
+        <li><time>out</time><b>v0.5 Platform</b><span>API, SDK e interface</span></li>
+        <li><time>dez</time><b>v1.0 Research Release</b><span>benchmark e relatório</span></li>
       </ol>
     </div>
   </div>
