@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wharton · Viabilidade da praça de alimentação de um aeroporto · Yury Cavalcante</title>
+<meta name="description" content="Capstone da Business and Financial Modeling Specialization (Wharton, 2024, nota 9,1): modelo mensal de 10 anos para decidir se vale reformar a praça de alimentação de um aeroporto brasileiro, com cenários, payback e sensibilidade.">
+<style>
+:root {
+  --bg: #f2f2f7; --panel: #fff; --text: #1c1c1e; --muted: #6e6e73; --line: rgba(60,60,67,.14);
+  --fill: rgba(120,120,128,.12); --accent: #0a66c2; --ok: #248a3d; --bad: #c0362c;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #000; --panel: #1c1c1e; --text: #f5f5f7; --muted: #98989d; --line: rgba(84,84,88,.55); --fill: rgba(120,120,128,.24); --accent: #4ea1ff; --ok: #30d158; --bad: #ff6961; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 16px 64px; }
+.top { padding: 18px 0; font-size: .875rem; }
+.top a { text-decoration: none; }
+header { padding: 16px 0 8px; }
+.selo { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.logo { display: inline-flex; align-items: center; height: 34px; padding: 5px 10px; background: #fff; border: 1px solid var(--line); border-radius: 9px; }
+.logo img { height: 22px; width: auto; }
+.pill { font-size: .75rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--fill); }
+.pill.verde { background: rgba(52,199,89,.16); color: var(--ok); }
+h1 { font-size: clamp(1.9rem, 4.6vw, 2.75rem); line-height: 1.12; letter-spacing: -.025em; margin: 0 0 10px; }
+.orig { color: var(--muted); font-style: italic; margin: 0 0 18px; }
+.lede { font-size: 1.125rem; color: var(--muted); text-wrap: pretty; margin: 0; }
+.acoes { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 8px; }
+.btn { display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); color: var(--text); text-decoration: none; font-weight: 600; font-size: .9375rem; }
+.btn.primario { background: var(--text); color: var(--bg); border-color: var(--text); }
+section { margin-top: 44px; }
+h2 { font-size: 1.5rem; letter-spacing: -.015em; margin: 0 0 8px; }
+.sub { color: var(--muted); margin: 0 0 18px; text-wrap: pretty; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.tile b { display: block; font-size: 1.75rem; letter-spacing: -.02em; line-height: 1.1; }
+.tile span { color: var(--muted); font-size: .875rem; }
+blockquote { margin: 0; padding: 18px 20px; background: var(--panel); border-left: 4px solid var(--accent); border-radius: 12px; font-size: 1.0625rem; }
+figure { margin: 18px 0 0; background: #fff; border-radius: 14px; padding: 12px; border: 1px solid var(--line); }
+figure img { width: 100%; height: auto; display: block; }
+.tabela { overflow-x: auto; margin-top: 14px; }
+table { width: 100%; border-collapse: collapse; font-size: .9375rem; background: var(--panel); border-radius: 14px; overflow: hidden; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+th { font-size: .8125rem; color: var(--muted); font-weight: 600; }
+td.n, th.n { text-align: right; }
+td.base, th.base { background: rgba(10,102,194,.08); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+.formula { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--fill); padding: 12px 14px; border-radius: 10px; overflow-x: auto; font-size: .9rem; }
+.destaque { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-top: 14px; }
+.aviso { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid #8e8e93; border-radius: 12px; padding: 14px 18px; color: var(--muted); font-size: .9375rem; margin-top: 18px; }
+.passos { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.passos div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.passos b { display: block; }
+.passos span { color: var(--muted); font-size: .9375rem; }
+ul.lim { margin: 0; padding-left: 20px; color: var(--muted); }
+ul.lim li { margin: 4px 0; }
+footer { margin-top: 56px; color: var(--muted); font-size: .875rem; border-top: 1px solid var(--line); padding-top: 18px; }
+@media (max-width: 720px) { .tiles { grid-template-columns: repeat(2, minmax(0,1fr)); } .passos { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><a href="/#academico">← Yury Cavalcante · Trabalhos acadêmicos</a></nav>
+
+  <header>
+    <div class="selo">
+      <span class="logo"><img src="/img/logos/wharton.png" alt="The Wharton School"></span>
+      <span class="pill">Business and Financial Modeling Specialization · jan–ago/2024</span>
+      <span class="pill verde">nota 9,1</span>
+    </div>
+    <h1>Vale a pena reformar a praça de alimentação de um aeroporto?</h1>
+    <p class="orig">Financial Feasibility of Airport Food Court Redevelopment · capstone da especialização</p>
+    <p class="lede">Uma reforma de <b>R$ 4 milhões</b> nas 12 posições da praça de alimentação de um aeroporto brasileiro. O modelo transforma passageiros em visitas, compras e aluguel para o aeroporto, mês a mês, por 10 anos, e compara a reforma com o cenário sem obra. A resposta: <b>sim no cenário base, mas só depois de validar os dados que sustentam o aumento de vendas.</b></p>
+    <div class="acoes">
+      <a class="btn primario" href="viabilidade-praca-de-alimentacao-aeroporto.pdf">Ver a apresentação (PDF em inglês)</a>
+      <a class="btn" href="modelo-financeiro-praca-de-alimentacao.xlsx">Baixar o modelo (Excel)</a>
+    </div>
+  </header>
+
+  <section>
+    <div class="tiles">
+      <div class="tile"><b>R$ 5,6 mi</b><span>VPL no cenário base (taxa de 12% ao ano)</span></div>
+      <div class="tile"><b>34%</b><span>TIR anual no cenário base</span></div>
+      <div class="tile"><b>43 meses</b><span>para recuperar o investimento (54 descontando)</span></div>
+      <div class="tile"><b>−R$ 3,9 mi</b><span>VPL no cenário pessimista: não se paga em 10 anos</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>A decisão</h2>
+    <blockquote>As receitas adicionais de concessão justificam uma reforma de R$ 4 milhões?</blockquote>
+    <p class="sub" style="margin-top:14px">A regra é comparar a reforma com o que aconteceria <b>sem obra</b>: o aluguel fixo e as comissões atuais continuam de qualquer jeito, então só conta a diferença. Entram na conta a perda de vendas durante a obra, os descontos de aluguel aos lojistas nesse período, as vendas que migram de outras áreas do terminal e o custo operacional extra.</p>
+    <div class="aviso">Caso aplicado e anonimizado. O tráfego vem de totais públicos de 2022 a 2024; o número de lojas, o orçamento e as faixas de aluguel são parâmetros do caso; conversão, ticket e demais premissas comerciais são ilustrativos. Não são registros da empresa, e o aeroporto não é identificado.</div>
+  </section>
+
+  <section>
+    <h2>1. De passageiros a vendas</h2>
+    <p class="sub">O tráfego de 2022 e 2023 vem dos totais anuais públicos, distribuídos por mês com pesos sazonais; 2024 parte do total público do primeiro semestre, com projeção para o segundo. Os meses com eventos (verão, Carnaval, São João e fim de ano) têm peso maior, sem contar o mesmo efeito duas vezes.</p>
+    <figure><img src="img/f1_trafego.png" alt="Movimento mensal de passageiros de 2022 a 2024" loading="lazy"></figure>
+    <figure><img src="img/f2_sazonalidade.png" alt="Peso sazonal de cada mês do ano" loading="lazy"></figure>
+    <p class="sub" style="margin-top:18px">Cada passageiro vira 1,35 visita (acompanhantes contam), mais 12 mil visitas por mês de funcionários e outros. Daí, o funil:</p>
+    <div class="formula">vendas dos lojistas = visitas elegíveis × % que passa pela praça × % que compra × ticket médio</div>
+    <figure><img src="img/f3_funil.png" alt="Funil de demanda com e sem reforma em 2026" loading="lazy"></figure>
+    <p class="sub" style="margin-top:12px">A reforma aumenta a passagem pela praça (de 30% para 36,5%), a conversão em compra (de 40% para 43,5%) e o ticket (+3,5%). No primeiro ano cheio, 2026, as vendas dos lojistas sobem de <b>R$ 62,0 mi para R$ 84,9 mi</b> e o aluguel do aeroporto, de <b>R$ 7,9 mi para R$ 10,1 mi</b>.</p>
+  </section>
+
+  <section>
+    <h2>2. O que o aeroporto recebe</h2>
+    <p class="sub">Só a parte do aeroporto paga a obra: aluguel fixo de R$ 10 a 15 mil por loja (R$ 150 mil por mês no total) mais uma comissão de 8% a 11% sobre as vendas (9,57% na média ponderada). Depois de descontar as vendas que migram de outras áreas e o custo operacional extra, o caixa incremental de 2026 fica em <b>R$ 1,52 mi</b>.</p>
+    <div class="passos">
+      <div><b>Obra: 6 meses</b><span>Vendas caem (ficam 75% a 90% do normal) e o aeroporto dá desconto no aluguel fixo.</span></div>
+      <div><b>Retomada: 6 meses</b><span>O aumento de vendas chega aos poucos, não no dia da reabertura.</span></div>
+      <div><b>Operação: 9 anos</b><span>Tráfego cresce de 1,5% a 5% ao ano, conforme o cenário; sem valor residual no fim.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Três cenários</h2>
+    <figure><img src="img/f4_caixa.png" alt="Caixa incremental acumulado em 120 meses nos três cenários" loading="lazy"></figure>
+    <div class="tabela">
+      <table>
+        <thead><tr><th></th><th class="n">Pessimista</th><th class="n base">Base</th><th class="n">Otimista</th></tr></thead>
+        <tbody>
+          <tr><td>Crescimento do tráfego</td><td class="n">1,5%/ano</td><td class="n base">3,5%/ano</td><td class="n">5,0%/ano</td></tr>
+          <tr><td>Vendas desviadas de outras áreas</td><td class="n">40%</td><td class="n base">25%</td><td class="n">15%</td></tr>
+          <tr><td>Custo da obra</td><td class="n">R$ 4,6 mi</td><td class="n base">R$ 4,0 mi</td><td class="n">R$ 4,0 mi</td></tr>
+          <tr><td>VPL</td><td class="n">−R$ 3,88 mi</td><td class="n base">R$ 5,57 mi</td><td class="n">R$ 15,92 mi</td></tr>
+          <tr><td>TIR anual</td><td class="n">−9,6%</td><td class="n base">34,0%</td><td class="n">65,4%</td></tr>
+          <tr><td>Payback simples</td><td class="n">não ocorre</td><td class="n base">43 meses</td><td class="n">27 meses</td></tr>
+          <tr><td>Payback descontado</td><td class="n">não ocorre</td><td class="n base">54 meses</td><td class="n">30 meses</td></tr>
+          <tr><td>Caixa acumulado em 10 anos</td><td class="n">−R$ 2,54 mi</td><td class="n base">R$ 14,35 mi</td><td class="n">R$ 33,97 mi</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Onde o projeto quebra</h2>
+    <p class="sub">Mantendo o resto do cenário base, o mapa varia duas coisas: quanto a obra custa e quanto do aumento de vendas previsto acontece de fato.</p>
+    <figure><img src="img/f5_sensibilidade.png" alt="VPL por custo da obra e por percentual do aumento de vendas realizado" loading="lazy"></figure>
+    <div class="destaque">No orçamento, o projeto precisa entregar só cerca de <b>49% do aumento de vendas previsto</b> para empatar (VPL = 0). Mas, se a obra custar 30% a mais e só 60% do aumento acontecer, o VPL já fica negativo. O risco não está no tráfego, e sim em <b>conversão, desvio de vendas e estouro de obra</b>.</div>
+  </section>
+
+  <section>
+    <h2>5. Recomendação</h2>
+    <p class="sub">Seguir com a reforma, mas como aprovação condicional, em três etapas:</p>
+    <div class="passos">
+      <div><b>Antes de aprovar</b><span>Validar 12 meses de fluxo de pessoas, transações, ticket e aluguel recebido; auditar cláusulas de comissão e o desvio entre áreas.</span></div>
+      <div><b>Durante a obra</b><span>Obra em fases, manter capacidade de atendimento, negociar o desconto temporário e acompanhar vendas contra o cenário sem obra.</span></div>
+      <div><b>Depois da reabertura</b><span>Medir todo mês passagem pela praça, conversão, ticket, comissão e desvio; reestimar antes de qualquer novo investimento.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Limites</h2>
+    <ul class="lim">
+      <li>Caso aplicado com dados públicos de tráfego e premissas comerciais ilustrativas; não é a reprodução de uma avaliação feita pela empresa.</li>
+      <li>A distribuição mensal do tráfego é estimada, não medida, e o aumento de vendas da reforma é uma hipótese, não um efeito causal observado.</li>
+      <li>O fluxo de caixa é nominal, antes de impostos e sem financiamento, capital de giro nem valor residual.</li>
+    </ul>
+  </section>
+
+  <footer>Yury Cavalcante · Capstone da Business and Financial Modeling Specialization, The Wharton School (University of Pennsylvania), via Coursera, 2024. Apresentação e modelo revisados em 2026. <a href="https://yucavalcante.com/">yucavalcante.com</a></footer>
+</div>
+</body>
+</html>
