@@ -1,5 +1,5 @@
 /*
- * Adaptador mínimo para rodar o dashboard fora do claude.ai.
+ * Adaptador mínimo para rodar o dashboard como página estática.
  * Implementa a mesma interface usada pela página (dash.data, dash.draw, dash.onData,
  * dash.params/setParams/resetParams, dash.colors, dash.setLink) sobre arquivos JSON locais.
  * Os filtros escolhidos ficam na URL (?empresa=GLO&ano=2025), então dá para compartilhar uma visão.

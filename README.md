@@ -43,7 +43,7 @@ python scripts/atualizar_voos.py ../atrasos-voos-brasil
 git add -A && git commit -m "Atualiza dados do dashboard" && git push
 ```
 
-`voos/dash.js` reproduz, sobre arquivos JSON, a mesma interface que o dashboard usa no claude.ai. Por isso o corpo da página (`dashboard/index.html`) é idêntico nos dois lugares.
+`voos/dash.js` reproduz, sobre arquivos JSON, a interface `dash` que a página do dashboard espera. Por isso o corpo da página (`dashboard/index.html`) é o mesmo do repositório atrasos-voos-brasil.
 
 ## Domínio próprio
 

@@ -3,7 +3,7 @@
 Uso:
     python scripts/atualizar_voos.py ../atrasos-voos-brasil
 
-O corpo do dashboard (dashboard/index.html) é o mesmo publicado no claude.ai;
+O corpo do dashboard (dashboard/index.html) vem do repositório atrasos-voos-brasil;
 voos/dash.js implementa a interface `dash` em cima dos arquivos JSON.
 """
 
