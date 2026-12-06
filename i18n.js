@@ -423,6 +423,8 @@
     'Bibliotecas Python': 'Python libraries',
     'Artigos e contos': 'Articles and stories',
     'Trilha: Python para dados': 'Track: Python for data',
+    'Dissertação de mestrado · Master of Business Administration in Aviation Management (MBAAM)': "Master's dissertation · Master of Business Administration in Aviation Management (MBAAM)",
+    'A pesquisa da pós na Unicamp, os trabalhos da pós na ESPM, as dissertações dos dois mestrados (ITAérea e Universidad Isabel I), o projeto final do MBA na ENEB e os projetos finais das especializações de Wharton e da IBM.': "My graduate research at Unicamp, coursework from my graduate program at ESPM, the dissertations of my two master's degrees (ITAérea and Universidad Isabel I), the final project of my MBA at ENEB and the capstones of my Wharton and IBM specializations.",
     // Rodapé
     'Ciência de dados, machine learning e IA aplicados a problemas reais do Brasil, com dados públicos, avaliação honesta e código aberto.': 'Data science, machine learning and AI applied to real Brazilian problems, with public data, honest evaluation and open code.',
     'Pesquisa, bibliotecas Python e tecnologia para autonomia, desenvolvidas em público.': 'Research, Python libraries and technology for autonomy, built in public.',
