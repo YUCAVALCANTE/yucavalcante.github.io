@@ -356,6 +356,7 @@
     'Pós-graduação · trabalhos das disciplinas, na ordem em que foram feitos': 'Graduate program · course assignments, in the order they were done',
     'nota': 'grade',
     '8,8': '8.8',
+    '9,2': '9.2',
     'Cenários de Riscos e Trade-Offs de Mercado': 'Risk Scenarios and Market Trade-Offs',
     'nov/2026': 'Nov 2026',
     'escolher uma empresa, de preferência ligada à realidade profissional, e montar um plano estratégico até 2040 com objetivos no tripé da sustentabilidade, pelo menos três cenários construídos com o método GBN ou Godet e o portfólio projetado em números para 2030 e 2040.': 'pick a company, ideally tied to one\'s own professional context, and build a strategic plan to 2040 with goals across the sustainability triple bottom line, at least three scenarios built with the GBN or Godet method and the portfolio projected in numbers for 2030 and 2040.',
