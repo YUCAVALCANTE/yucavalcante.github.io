@@ -375,6 +375,13 @@
     'Venda consultiva': 'Consultative selling',
     'Pós-venda': 'After-sales',
     'Governança comercial': 'Sales governance',
+    'ENEB · Escuela de Negocios Europea de Barcelona · jul/2022 – jul/2023': 'ENEB · Escuela de Negocios Europea de Barcelona · Jul 2022 – Jul 2023',
+    'Projeto final do MBA em Business Administration and Management · nota 10 · média do curso 9,23': 'Final project of the MBA in Business Administration and Management · grade 10 · program average 9.23',
+    'Análise crítica do mercado espanhol de acessórios de luxo e propostas de otimização e expansão: como empreendedorismo, inovação e estratégias digitais podem ampliar vendas sem enfraquecer a exclusividade que sustenta o preço, com diagnóstico de mercado, benchmarking de marcas, plano de expansão seletiva e modelagem financeira.': 'A critical analysis of Spain\'s luxury accessories market with proposals for optimisation and expansion: how entrepreneurship, innovation and digital strategies can grow sales without weakening the exclusivity that sustains price, with a market diagnosis, brand benchmarking, a selective expansion plan and financial modelling.',
+    'Estratégia': 'Strategy',
+    'Mercado de luxo': 'Luxury market',
+    'Estratégias digitais': 'Digital strategies',
+    'A pesquisa da pós na Unicamp, os trabalhos da pós na ESPM, o projeto final da formação em ciência de dados da IBM e o projeto final do MBA na ENEB.': 'My graduate research at Unicamp, coursework from my graduate program at ESPM, the capstone of IBM\'s data science certificate and the final project of my MBA at ENEB.',
     // Rodapé
     'Ciência de dados, machine learning e IA aplicados a problemas reais do Brasil, com dados públicos, avaliação honesta e código aberto.': 'Data science, machine learning and AI applied to real Brazilian problems, with public data, honest evaluation and open code.',
     'Pesquisa, bibliotecas Python e tecnologia para autonomia, desenvolvidas em público.': 'Research, Python libraries and technology for autonomy, built in public.',
