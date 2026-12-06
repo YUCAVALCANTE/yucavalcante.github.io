@@ -322,7 +322,8 @@
 
   /* Rodapé */
   .foot { border-top: 1px solid var(--line); padding: 56px 16px 32px; background: var(--band); }
-  .foot .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+  .foot .cols { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 32px; }
+  .foot .cols > div > p + p { margin-top: 10px; }
   .foot h3 { font-size: 1rem; font-weight: 600; margin: 0 0 12px; }
   .foot p { margin: 0; font-size: .875rem; color: var(--muted); max-width: 360px; }
   .foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -339,7 +340,8 @@
   @media (max-width: 680px) {
     .band { padding-block: 72px; }
     .grid { grid-template-columns: 1fr; }
-    .foot .cols { grid-template-columns: 1fr; }
+    .foot .cols { grid-template-columns: 1fr 1fr; }
+    .foot .cols > div:first-child { grid-column: 1 / -1; }
     .sec-head { margin-bottom: 36px; }
     .txt-intro { margin-top: -20px; }
   }
@@ -1319,34 +1321,43 @@
     <div class="cols">
       <div>
         <h3>Yury Cavalcante</h3>
-        <p>Ciência de dados e machine learning com dados públicos brasileiros, avaliação honesta e código aberto.</p>
+        <p>Ciência de dados, machine learning e IA aplicados a problemas reais do Brasil, com dados públicos, avaliação honesta e código aberto.</p>
+        <p>Pesquisa, bibliotecas Python e tecnologia para autonomia, desenvolvidas em público.</p>
       </div>
       <div>
-        <h3>Seções</h3>
+        <h3>Sobre mim</h3>
         <ul>
           <li><a href="#sobre">Sobre</a></li>
           <li><a href="#experiencia">Experiência</a></li>
           <li><a href="#habilidades">Habilidades</a></li>
-          <li><a href="#projetos">Projetos</a></li>
           <li><a href="#formacao">Formação e estudos</a></li>
           <li><a href="#certificacoes">Certificações</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Trabalho</h3>
+        <ul>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#open-source">Open source</a></li>
+          <li><a href="#estudos">Mais no GitHub</a></li>
           <li><a href="#academico">Trabalhos acadêmicos</a></li>
           <li><a href="#textos">Textos</a></li>
         </ul>
       </div>
       <div>
-        <h3>Painéis</h3>
+        <h3>Painéis e demos</h3>
         <ul>
-          <li><a href="/voos/">Atrasos de voos</a></li>
-          <li><a href="/comercio-exterior-brasileiro/">Comércio exterior</a></li>
-          <li><a href="/agente-revoada/">Agente que joga</a></li>
-          <li><a href="/algoritmos-geneticos/">Algoritmos genéticos</a></li>
-          <li><a href="/llm-por-dentro/">LLMs por dentro</a></li>
-          <li><a href="/rag-na-pratica/">RAG na prática</a></li>
+          <li><a href="/voos/">Atrasos de voos no Brasil</a></li>
+          <li><a href="/comercio-exterior-brasileiro/">Comércio exterior até 2030</a></li>
+          <li><a href="/agente-revoada/">IA que joga sozinha</a></li>
+          <li><a href="/algoritmos-geneticos/">Carros que evoluem</a></li>
+          <li><a href="/llm-por-dentro/">Como um LLM pensa</a></li>
+          <li><a href="/rag-na-pratica/">Com e sem RAG</a></li>
         </ul>
       </div>
     </div>
-    <p class="base">Dados públicos da ANAC e do Comex Stat (MDIC); o agente de visão computacional usa dados gerados pelo próprio jogo. Página feita à mão, sem rastreadores.</p>
+    <p class="base">Dados públicos da ANAC e do Comex Stat (MDIC), atualizados toda semana por GitHub Actions; o agente de visão computacional usa dados gerados pelo próprio jogo. Site estático feito à mão, sem cookies e sem rastreadores.</p>
   </div>
 </footer>
 
