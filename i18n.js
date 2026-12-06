@@ -392,7 +392,7 @@
     'Risco-país': 'Country risk',
     'Ler a dissertação (PDF em inglês, revisado em 2026)': 'Read the dissertation (PDF, revised in 2026)',
     'A pesquisa da pós na Unicamp, os trabalhos da pós na ESPM, o projeto final da formação em ciência de dados da IBM, a dissertação do mestrado na Universidad Isabel I e o projeto final do MBA na ENEB.': 'My graduate research at Unicamp, coursework from my graduate program at ESPM, the capstone of IBM\'s data science certificate, my master\'s dissertation at Universidad Isabel I and the final project of my MBA at ENEB.',
-    'Ver a página do mestrado →': 'View the master's page →',
+    'Ver a página do mestrado →': "View the master's page →",
     'Código no GitHub': 'Code on GitHub',
     'Trabalho final do MBA em Gestão da Aviação (MBAAM)': 'Final project of the MBA in Aviation Management (MBAAM)',
     'Na licitação de uma loja de aeroporto costuma vencer a maior garantia mínima, mas a loja nova pode vender sobretudo para quem já compraria ao lado. O modelo CAACP avalia a licitação como um portfólio: demanda por segmento e zona (incluindo visitantes e funcionários), escolha com a opção de não comprar, economia de cada loja e limites de canibalização. No caso sintético, só 2 de 192 portfólios passam, e metade das vendas novas sai das lojas atuais.': 'Airport concession tenders usually go to the highest minimum guarantee, but a new unit may mostly sell to people who would have bought next door. The CAACP model evaluates the tender as a portfolio: demand by segment and zone (including visitors and staff), choice with an outside option, outlet economics and cannibalization limits. In the synthetic case, only 2 of 192 portfolios pass, and half of new-unit sales come from existing stores.',
