@@ -403,6 +403,8 @@
     'Ver a página do trabalho →': 'View the project page →',
     'Ler a dissertação (PDF em inglês)': 'Read the dissertation (PDF)',
     'A pesquisa da pós na Unicamp, os trabalhos da pós na ESPM, os projetos finais dos MBAs na ITAérea e na ENEB, a dissertação do mestrado na Universidad Isabel I e o projeto final da formação em ciência de dados da IBM.': 'My graduate research at Unicamp, coursework from my graduate program at ESPM, the final projects of my MBAs at ITAérea and ENEB, my master\'s dissertation at Universidad Isabel I and the capstone of IBM\'s data science certificate.',
+    'Aprendendo Python? Siga a trilha “Python para dados, do zero”: 7 módulos com código que roda no navegador →': 'Learning Python? Follow the “Python for data, from scratch” track (in Portuguese): 7 modules with code that runs in your browser →',
+    'Trilha: Python para dados, do zero (7 módulos, código executável no navegador) →': 'Track: Python for data, from scratch (7 modules, runnable in the browser, in Portuguese) →',
     // Rodapé
     'Ciência de dados, machine learning e IA aplicados a problemas reais do Brasil, com dados públicos, avaliação honesta e código aberto.': 'Data science, machine learning and AI applied to real Brazilian problems, with public data, honest evaluation and open code.',
     'Pesquisa, bibliotecas Python e tecnologia para autonomia, desenvolvidas em público.': 'Research, Python libraries and technology for autonomy, built in public.',

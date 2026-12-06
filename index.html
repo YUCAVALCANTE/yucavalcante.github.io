@@ -231,6 +231,10 @@
 
   /* Textos (a seção é gerada por scripts/atualizar_artigos.py; aqui só o estilo) */
   .txt-intro { margin: -32px auto 24px; color: var(--muted); font-size: .9375rem; max-width: 680px; text-align: center; }
+  .txt-trilha { margin: -12px auto 24px; text-align: center; }
+  .txt-trilha a { display: inline-block; padding: 8px 16px; border-radius: 9999px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); color: var(--ink); font-weight: 600; font-size: .9375rem; text-decoration: none; }
+  .txt-trilha a:hover { border-color: var(--ink-2); }
+  .txt-destaque { display: inline-block; margin: 0 0 14px; font-weight: 600; font-size: .9375rem; }
   .txt-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 16px; margin: 0 -2px; scrollbar-width: none; }
   @media (min-width: 1000px) { .txt-tabs { flex-wrap: wrap; justify-content: center; } }
   .txt-tabs::-webkit-scrollbar { display: none; }
@@ -1214,6 +1218,7 @@
       <a href="https://medium.com/@yucavalcante">Ver tudo no Medium</a>
     </div>
     <p class="txt-intro">99 textos publicados no Medium, de mar/2023 a nov/2026: artigos técnicos, tutoriais, crônicas e contos.</p>
+    <p class="txt-trilha"><a href="/python/">Aprendendo Python? Siga a trilha “Python para dados, do zero”: 7 módulos com código que roda no navegador →</a></p>
     <div class="txt-tabs" role="tablist" aria-label="Categorias de textos">
         <button class="txt-tab" role="tab" type="button" id="aba-ml" aria-controls="txt-ml" aria-selected="true">Machine learning <span>19</span></button>
         <button class="txt-tab" role="tab" type="button" id="aba-ia" aria-controls="txt-ia" aria-selected="false">Deep learning, IA e RAG <span>8</span></button>
@@ -1293,6 +1298,7 @@
       </div>
       <div class="txt-panel" role="tabpanel" id="txt-python" aria-labelledby="aba-python">
         <p class="txt-desc">Tutoriais de Python para dados (Pandas, NumPy, Polars, Matplotlib, Seaborn, séries temporais) e a passagem de Python para JavaScript.</p>
+        <a class="txt-destaque" href="/python/">Trilha: Python para dados, do zero (7 módulos, código executável no navegador) →</a>
         <ul class="txt-list">
           <li><a href="https://medium.com/coding-nexus/the-javascript-behaviors-python-didnt-prepare-me-for-6e28b36abcef"><span class="txt-t" lang="en">The JavaScript Behaviors Python Didn’t Prepare Me For</span><span class="txt-meta">out/2026 · inglês</span></a></li>
           <li><a href="https://medium.com/coding-nexus/javascript-looks-a-lot-like-python-until-it-doesnt-7de147ddfb13"><span class="txt-t" lang="en">JavaScript Looks a Lot Like Python. Until It Doesn’t.</span><span class="txt-meta">out/2026 · inglês</span></a></li>
@@ -1438,7 +1444,7 @@
   </div>
 </footer>
 
-<script src="/i18n.js?v=20261206g"></script>
+<script src="/i18n.js?v=20261206h"></script>
 <script>
   // Mini gráficos dos cards, a partir de dados/vitrine.json (gerado por scripts/atualizar_vitrine.py)
   (function () {

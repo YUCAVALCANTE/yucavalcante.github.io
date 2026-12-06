@@ -1,6 +1,7 @@
 {
   "perfil": "https://medium.com/@yucavalcante",
   "atualizado": "2026-11-26",
+  "trilha": {"url": "/python/", "texto": "Aprendendo Python? Siga a trilha “Python para dados, do zero”: 7 módulos com código que roda no navegador →"},
   "categorias": [
     {
       "id": "ml",
@@ -80,6 +81,7 @@
       "id": "python",
       "nome": "Python e programação",
       "descricao": "Tutoriais de Python para dados (Pandas, NumPy, Polars, Matplotlib, Seaborn, séries temporais) e a passagem de Python para JavaScript.",
+      "destaque": {"url": "/python/", "texto": "Trilha: Python para dados, do zero (7 módulos, código executável no navegador) →"},
       "itens": [
         {"t": "The JavaScript Behaviors Python Didn’t Prepare Me For", "u": "https://medium.com/coding-nexus/the-javascript-behaviors-python-didnt-prepare-me-for-6e28b36abcef", "d": "2026-10", "lang": "en"},
         {"t": "JavaScript Looks a Lot Like Python. Until It Doesn’t.", "u": "https://medium.com/coding-nexus/javascript-looks-a-lot-like-python-until-it-doesnt-7de147ddfb13", "d": "2026-10", "lang": "en"},

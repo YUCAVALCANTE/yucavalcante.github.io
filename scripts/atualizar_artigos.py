@@ -54,10 +54,16 @@ def gerar(dados: dict) -> str:
     paineis = "\n".join(
         f'      <div class="txt-panel" role="tabpanel" id="txt-{c["id"]}" aria-labelledby="aba-{c["id"]}">\n'
         f'        <p class="txt-desc">{e(c["descricao"])}</p>\n'
-        f'        <ul class="txt-list">\n          ' + "\n          ".join(linha(i) for i in c["itens"]) + "\n        </ul>\n"
+        + (f'        <a class="txt-destaque" href="{e(c["destaque"]["url"])}">{e(c["destaque"]["texto"])}</a>\n'
+           if c.get("destaque") else "")
+        + f'        <ul class="txt-list">\n          ' + "\n          ".join(linha(i) for i in c["itens"]) + "\n        </ul>\n"
         f"      </div>"
         for c in cats
     )
+    trilha = ""
+    if dados.get("trilha"):
+        tr = dados["trilha"]
+        trilha = f'    <p class="txt-trilha"><a href="{e(tr["url"])}">{e(tr["texto"])}</a></p>' + chr(10)
     return f"""{INICIO}
   <section id="textos" aria-labelledby="textos-titulo">
     <div class="sec-head">
@@ -65,7 +71,7 @@ def gerar(dados: dict) -> str:
       <a href="{e(dados["perfil"])}">Ver tudo no Medium</a>
     </div>
     <p class="txt-intro">{total} textos publicados no Medium, de {mes(datas[0])} a {mes(datas[-1])}: artigos técnicos, tutoriais, crônicas e contos.</p>
-    <div class="txt-tabs" role="tablist" aria-label="Categorias de textos">
+{trilha}    <div class="txt-tabs" role="tablist" aria-label="Categorias de textos">
 {botoes}
     </div>
     <div class="txt-panels">
