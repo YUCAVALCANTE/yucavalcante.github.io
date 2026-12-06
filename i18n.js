@@ -425,6 +425,15 @@
     'Trilha: Python para dados': 'Track: Python for data',
     'Dissertação de mestrado · Master of Business Administration in Aviation Management (MBAAM)': "Master's dissertation · Master of Business Administration in Aviation Management (MBAAM)",
     'A pesquisa da pós na Unicamp, os trabalhos da pós na ESPM, as dissertações dos dois mestrados (ITAérea e Universidad Isabel I), o projeto final do MBA na ENEB e os projetos finais das especializações de Wharton e da IBM.': "My graduate research at Unicamp, coursework from my graduate program at ESPM, the dissertations of my two master's degrees (ITAérea and Universidad Isabel I), the final project of my MBA at ENEB and the capstones of my Wharton and IBM specializations.",
+    // Formação: graus
+    'Graduação, MBA e mestrados': 'Degrees: bachelor, MBA and master',
+    'graduação': 'bachelor\'s degree',
+    'Bacharelado em Administração': 'Bachelor\'s in Business Administration',
+    'A base em gestão que orienta o trabalho com dados': 'The management grounding behind my data work',
+    'Ver o projeto final →': 'See the final project →',
+    'mestrado': 'master\'s',
+    'Mestrado em Gestão de Projetos': 'Master\'s in Project Management',
+    'Ver a dissertação →': 'See the dissertation →',
     // Rodapé
     'Ciência de dados, machine learning e IA aplicados a problemas reais do Brasil, com dados públicos, avaliação honesta e código aberto.': 'Data science, machine learning and AI applied to real Brazilian problems, with public data, honest evaluation and open code.',
     'Pesquisa, bibliotecas Python e tecnologia para autonomia, desenvolvidas em público.': 'Research, Python libraries and technology for autonomy, built in public.',
