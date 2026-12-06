@@ -116,9 +116,8 @@
   .hero-arte svg { display: block; width: 100%; height: auto; overflow: visible; }
   .hero-arte .avatar { position: absolute; left: 6%; top: 60%; width: 34%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; filter: grayscale(1) contrast(1.08); box-shadow: 0 0 0 6px var(--bg); }
   .hero h1 { font-weight: 700; font-size: clamp(2.6rem, 5.6vw, 4.8rem); line-height: 1; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
-  .hero h1::before { content: "Portfólio · 2007 — 2026"; display: block; font-size: .78rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-bottom: 22px; }
-  :root[lang="en"] .hero h1::before { content: "Portfolio · 2007 — 2026"; }
-  .hero .role { font-size: .8rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); margin: 4px 0 18px; line-height: 1.7; }
+  .hero h1::before { content: "Keep moving forward · 2007 — 2026"; display: block; font-size: .78rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-bottom: 22px; }
+    .hero .role { font-size: .8rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); margin: 4px 0 18px; line-height: 1.7; }
   .hero .lead { font-size: 1.0625rem; line-height: 1.65; color: var(--ink-2); margin: 0; max-width: 34em; text-wrap: pretty; }
   .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
   .social { display: flex; gap: 6px; margin-top: 8px; }
@@ -399,6 +398,7 @@
   .foot h3 { font-size: .78rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 16px; color: var(--on-ink); }
   .foot .cols > div:first-child h3 { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; letter-spacing: -.01em; text-transform: none; font-weight: 700; }
   .foot .cols > div:first-child h3::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--red); }
+  .foot .lema { font-size: 1.35rem; font-weight: 700; letter-spacing: -.02em; color: var(--red); margin: -4px 0 14px; max-width: none; }
   .foot p { margin: 0; font-size: .875rem; color: color-mix(in srgb, var(--on-ink) 70%, transparent); max-width: 360px; }
   .foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
   .foot ul a { font-size: .875rem; color: color-mix(in srgb, var(--on-ink) 75%, transparent); text-decoration: none; }
@@ -1566,6 +1566,7 @@
     <div class="cols">
       <div>
         <h3>Yury Cavalcante</h3>
+        <p class="lema" lang="en">Keep moving forward.</p>
         <p>Ciência de dados, machine learning e IA aplicados a problemas reais do Brasil, com dados públicos, avaliação honesta e código aberto.</p>
         <p>Pesquisa, bibliotecas Python e tecnologia para autonomia, desenvolvidas em público.</p>
       </div>
