@@ -415,6 +415,14 @@
     'Baixar o modelo (Excel)': 'Download the model (Excel)',
     'VPL e TIR': 'NPV and IRR',
     'A pesquisa da pós na Unicamp, os trabalhos da pós na ESPM, os projetos finais dos MBAs na ITAérea e na ENEB, a dissertação do mestrado na Universidad Isabel I e os projetos finais das especializações de Wharton e da IBM.': 'My graduate research at Unicamp, coursework from my graduate program at ESPM, the final projects of my MBAs at ITAérea and ENEB, my master\'s dissertation at Universidad Isabel I and the capstones of my Wharton and IBM specializations.',
+    // Menu
+    'Projetos em destaque': 'Featured projects',
+    'Painel de atrasos de voos': 'Flight delays dashboard',
+    'Painel de comércio exterior': 'Brazilian trade dashboard',
+    'Pesquisa aplicada': 'Applied research',
+    'Bibliotecas Python': 'Python libraries',
+    'Artigos e contos': 'Articles and stories',
+    'Trilha: Python para dados': 'Track: Python for data',
     // Rodapé
     'Ciência de dados, machine learning e IA aplicados a problemas reais do Brasil, com dados públicos, avaliação honesta e código aberto.': 'Data science, machine learning and AI applied to real Brazilian problems, with public data, honest evaluation and open code.',
     'Pesquisa, bibliotecas Python e tecnologia para autonomia, desenvolvidas em público.': 'Research, Python libraries and technology for autonomy, built in public.',

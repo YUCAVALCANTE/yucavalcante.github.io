@@ -75,6 +75,14 @@
   .top nav { display: flex; gap: 28px; }
   .top nav a { font-size: .9375rem; color: var(--ink-2); text-decoration: none; }
   .top nav a:hover { color: var(--ink); }
+  .nav-item { position: relative; }
+  .nav-item > a[aria-haspopup]::after { content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-3px) rotate(45deg); opacity: .6; }
+  .nav-sub { position: absolute; top: 100%; left: -14px; min-width: 230px; padding: 8px; margin-top: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.14); display: flex; flex-direction: column; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .15s ease, transform .15s ease, visibility .15s; }
+  .nav-sub::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+  .nav-item:hover .nav-sub, .nav-item:focus-within .nav-sub { opacity: 1; visibility: visible; transform: none; }
+  .top nav .nav-sub a { padding: 7px 10px; border-radius: 8px; font-size: .875rem; white-space: nowrap; }
+  .top nav .nav-sub a:hover { background: var(--fill); }
+  #bibliotecas, #human-autonomy { scroll-margin-top: 84px; }
   .top .btn { min-height: 36px; padding: 0 14px; font-size: .875rem; }
   .top-end { display: flex; align-items: center; gap: 10px; }
   .lang { display: inline-flex; padding: 3px; gap: 2px; border-radius: 9999px; background: var(--fill); }
@@ -277,7 +285,10 @@
   .acad { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; padding: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
   .acad-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
   .acad-top .status { margin: 0; }
-  .acad-inst { font-size: .8125rem; color: var(--muted); }
+  .acad-inst { font-size: .8125rem; color: var(--muted); display: inline-flex; align-items: center; gap: 10px; text-align: right; }
+  .acad-logo { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; height: 34px; min-width: 52px; padding: 5px 9px; background: #fff; border: 1px solid var(--line); border-radius: 9px; }
+  .acad-logo img { height: 22px; width: auto; max-width: 120px; object-fit: contain; display: block; }
+  @media (max-width: 560px) { .acad-inst { flex-direction: row-reverse; text-align: left; } }
   .acad h3 { margin: 4px 0 0; font-size: 1.375rem; font-weight: 600; letter-spacing: -.01em; }
   .acad .acad-sub { margin: -6px 0 0; font-size: .9375rem; color: var(--muted); }
   .acad p { margin: 0; color: var(--ink-2); line-height: 1.65; }
@@ -382,13 +393,47 @@
   <div class="in">
     <a class="brand" href="#inicio">Yury Cavalcante</a>
     <nav aria-label="Seções">
-      <a href="#sobre">Sobre</a>
-      <a href="#experiencia">Experiência</a>
-      <a href="#projetos">Projetos</a>
-      <a href="#open-source">Open source</a>
-      <a href="#formacao">Formação</a>
-      <a href="#textos">Textos</a>
-      <a href="#contato">Contato</a>
+      <div class="nav-item">
+        <a href="#sobre" aria-haspopup="true">Sobre</a>
+        <div class="nav-sub">
+          <a href="#sobre">Sobre mim</a>
+          <a href="#experiencia">Experiência</a>
+          <a href="#habilidades">Habilidades</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#projetos" aria-haspopup="true">Projetos</a>
+        <div class="nav-sub">
+          <a href="#projetos">Projetos em destaque</a>
+          <a href="/voos/">Painel de atrasos de voos</a>
+          <a href="/comercio-exterior-brasileiro/">Painel de comércio exterior</a>
+          <a href="#estudos">Mais no GitHub</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#open-source" aria-haspopup="true">Open source</a>
+        <div class="nav-sub">
+          <a href="#open-source">Pesquisa aplicada</a>
+          <a href="#bibliotecas">Bibliotecas Python</a>
+          <a href="#human-autonomy">Technology for Human Autonomy</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#formacao" aria-haspopup="true">Formação</a>
+        <div class="nav-sub">
+          <a href="#formacao">Formação e estudos</a>
+          <a href="#certificacoes">Certificações</a>
+          <a href="#academico">Trabalhos acadêmicos</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#textos" aria-haspopup="true">Textos</a>
+        <div class="nav-sub">
+          <a href="#textos">Artigos e contos</a>
+          <a href="/python/">Trilha: Python para dados</a>
+        </div>
+      </div>
+      <div class="nav-item"><a href="#contato">Contato</a></div>
     </nav>
     <div class="top-end">
       <div class="lang" role="group" aria-label="Idioma">
@@ -946,7 +991,7 @@
         <li><time>jun</time><b>v1.0 Research Release</b><span>benchmarks e relatório</span></li>
       </ol>
     </div>
-    <div class="libs-head">
+    <div class="libs-head" id="bibliotecas">
       <h3>Bibliotecas<small>Open Data Engineering Toolkit</small></h3>
       <p>Dez pacotes Python pequenos e independentes, um a cada uma ou duas semanas, cada um com repositório, testes e publicação próprios no PyPI. Correm em paralelo aos projetos maiores.</p>
       <div class="actions">
@@ -966,7 +1011,7 @@
       <a class="lib" href="https://github.com/YUCAVALCANTE/open-data-engineering-toolkit/issues/9"><span class="lib-n">09</span><b>Mnemosyne</b><code>ode-mnemosyne</code><span class="lib-d">Mede quando recuperação e memória preservam a qualidade de LLMs com contexto longo</span><span class="lib-q">v0.1 · 21 mar 2027</span></a>
       <a class="lib" href="https://github.com/YUCAVALCANTE/open-data-engineering-toolkit/issues/10"><span class="lib-n">10</span><b>VectorScope</b><code>ode-vectorscope</code><span class="lib-d">Benchmark de índices vetoriais: recall, latência e memória em coleções reais</span><span class="lib-q">v0.1 · 4 abr 2027</span></a>
     </div>
-    <div class="libs-head">
+    <div class="libs-head" id="human-autonomy">
       <h3>Technology for Human Autonomy<small>Impacto humano</small></h3>
       <p>Cinco pacotes e cinco plataformas para ampliar autonomia, compreensão e acesso a serviços: gráficos e documentos acessíveis, linguagem simples, proteção de dados pessoais, segurança do consumidor, direitos, medicamentos, carreira, conhecimento offline e análise de dados assistiva. Execução local, privacidade por padrão e teste com pessoas antes de qualquer piloto.</p>
       <div class="actions">
@@ -1121,7 +1166,7 @@
     <article class="acad">
       <div class="acad-top">
         <span class="status">em desenvolvimento</span>
-        <span class="acad-inst">Unicamp · Faculdade de Tecnologia · 2026</span>
+        <span class="acad-inst"><span class="acad-logo"><img src="/img/logos/unicamp.svg" alt="Unicamp" loading="lazy" decoding="async"></span><span>Unicamp · Faculdade de Tecnologia · 2026</span></span>
       </div>
       <h3>A Geometria dos Dados</h3>
       <p class="acad-sub">Pós-graduação em Engenharia e Administração de Banco de Dados</p>
@@ -1131,7 +1176,7 @@
     <article class="acad">
       <div class="acad-top">
         <span class="status">em andamento</span>
-        <span class="acad-inst">ESPM · 2026</span>
+        <span class="acad-inst"><span class="acad-logo"><img src="/img/logos/espm.png" alt="ESPM" loading="lazy" decoding="async"></span><span>ESPM · 2026</span></span>
       </div>
       <h3>Inteligência de Mercado & Tomada de Decisão</h3>
       <p class="acad-sub">Pós-graduação · trabalhos das disciplinas, na ordem em que foram feitos</p>
@@ -1165,7 +1210,7 @@
     <article class="acad">
       <div class="acad-top">
         <span class="status">concluído</span>
-        <span class="acad-inst">ITAérea Aeronautical Business School</span>
+        <span class="acad-inst"><span class="acad-logo"><img src="/img/logos/itaerea-claro.svg" alt="ITAérea" loading="lazy" decoding="async"></span><span>ITAérea Aeronautical Business School</span></span>
       </div>
       <h3>Beyond Minimum Guarantees: A Cannibalization-Aware Framework for Airport Commercial Concession Planning</h3>
       <p class="acad-sub">Trabalho final do MBA em Gestão da Aviação (MBAAM)</p>
@@ -1176,7 +1221,7 @@
     <article class="acad">
       <div class="acad-top">
         <span class="status">concluído</span>
-        <span class="acad-inst">The Wharton School · University of Pennsylvania · jan–ago/2024</span>
+        <span class="acad-inst"><span class="acad-logo"><img src="/img/logos/wharton.png" alt="The Wharton School" loading="lazy" decoding="async"></span><span>The Wharton School · University of Pennsylvania · jan–ago/2024</span></span>
       </div>
       <h3>Financial Feasibility of Airport Food Court Redevelopment</h3>
       <p class="acad-sub">Capstone da Business and Financial Modeling Specialization · nota 9,1</p>
@@ -1187,7 +1232,7 @@
     <article class="acad">
       <div class="acad-top">
         <span class="status">concluído</span>
-        <span class="acad-inst">IBM · Coursera · jan/2024</span>
+        <span class="acad-inst"><span class="acad-logo"><img src="/img/logos/ibm.svg" alt="IBM" loading="lazy" decoding="async"></span><span>IBM · Coursera · jan/2024</span></span>
       </div>
       <h3>Pouso do Falcon 9: o capstone da IBM, revisitado</h3>
       <p class="acad-sub">Projeto final do IBM Data Science Professional Certificate</p>
@@ -1198,7 +1243,7 @@
     <article class="acad">
       <div class="acad-top">
         <span class="status">concluído</span>
-        <span class="acad-inst">Universidad Isabel I · jan/2023 – ago/2023</span>
+        <span class="acad-inst"><span class="acad-logo"><img src="/img/logos/isabel.png" alt="Universidad Isabel I" loading="lazy" decoding="async"></span><span>Universidad Isabel I · jan/2023 – ago/2023</span></span>
       </div>
       <h3>Critical Analysis of Financial Projects: From Quantitative Mathematics and Predictive Models to Economic Understanding</h3>
       <p class="acad-sub">Dissertação do Mestrado em Gestão de Projetos · nota 10 · média do curso 9,66</p>
@@ -1209,7 +1254,7 @@
     <article class="acad">
       <div class="acad-top">
         <span class="status">concluído</span>
-        <span class="acad-inst">ENEB · Escuela de Negocios Europea de Barcelona · jul/2022 – jul/2023</span>
+        <span class="acad-inst"><span class="acad-logo"><img src="/img/logos/eneb.png" alt="ENEB" loading="lazy" decoding="async"></span><span>ENEB · Escuela de Negocios Europea de Barcelona · jul/2022 – jul/2023</span></span>
       </div>
       <h3>Entrepreneurship, Innovation, and Digital Strategies in Spain's Luxury Accessories Market</h3>
       <p class="acad-sub">Projeto final do MBA em Business Administration and Management · nota 10 · média do curso 9,23</p>
@@ -1455,7 +1500,7 @@
   </div>
 </footer>
 
-<script src="/i18n.js?v=20261206i"></script>
+<script src="/i18n.js?v=20261206j"></script>
 <script>
   // Mini gráficos dos cards, a partir de dados/vitrine.json (gerado por scripts/atualizar_vitrine.py)
   (function () {
