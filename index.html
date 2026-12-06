@@ -279,6 +279,16 @@
   .acad p { margin: 0; color: var(--ink-2); line-height: 1.65; }
   .acad + .acad { margin-top: 20px; }
   .acad-acoes { margin-top: 4px; }
+  .trabs { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; counter-reset: trab; }
+  .trab { position: relative; padding: 18px 18px 18px 52px; border: 1px solid var(--line); border-radius: 12px; background: var(--band); display: flex; flex-direction: column; gap: 10px; counter-increment: trab; }
+  .trab::before { content: counter(trab); position: absolute; left: 16px; top: 18px; width: 24px; height: 24px; border-radius: 9999px; background: var(--ink); color: var(--panel); font-size: .75rem; font-weight: 600; display: grid; place-items: center; }
+  .trab-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+  .trab h4 { margin: 0; font-size: 1.0625rem; font-weight: 600; letter-spacing: -.01em; }
+  .trab-data { font-size: .8125rem; color: var(--muted); }
+  .trab-nota b { color: var(--ink); font-weight: 600; }
+  .trab p { font-size: .9375rem; }
+  .trab .tags { margin: 0; }
+  @media (max-width: 600px) { .trab { padding: 16px; } .trab::before { position: static; } }
 
   /* Experiência: linha do tempo */
   .linha-tempo { list-style: none; margin: 0 auto; padding: 0; max-width: 860px; position: relative; }
@@ -1102,7 +1112,7 @@
   <div class="in">
     <div class="sec-head">
       <h2 id="academico-titulo">Trabalhos acadêmicos</h2>
-      <p>A pesquisa da pós em andamento e o projeto final da formação em ciência de dados da IBM.</p>
+      <p>A pesquisa da pós na Unicamp, os trabalhos da pós na ESPM e o projeto final da formação em ciência de dados da IBM.</p>
     </div>
     <article class="acad">
       <div class="acad-top">
@@ -1113,6 +1123,40 @@
       <p class="acad-sub">Pós-graduação em Engenharia e Administração de Banco de Dados</p>
       <p>Como a geometria dos dados (dimensionalidade intrínseca e espaços métricos) pode reduzir o custo das consultas em bancos de dados vetoriais sem perder qualidade na recuperação. A avaliação experimental usa 2,68 milhões de textos da Wikipédia (Natural Questions / BEIR) representados em vetores de 384 dimensões.</p>
       <ul class="tags"><li>Bancos de dados vetoriais</li><li>Espaços métricos</li><li>Redução de dimensionalidade</li><li>Python</li></ul>
+    </article>
+    <article class="acad">
+      <div class="acad-top">
+        <span class="status">em andamento</span>
+        <span class="acad-inst">ESPM · 2026</span>
+      </div>
+      <h3>Inteligência de Mercado & Tomada de Decisão</h3>
+      <p class="acad-sub">Pós-graduação · trabalhos das disciplinas, na ordem em que foram feitos</p>
+      <ol class="trabs">
+        <li class="trab">
+          <div class="trab-top"><h4>Análise de Mercado e Posicionamento Competitivo</h4><span class="trab-data"><time>set–out/2026</time> · <span class="trab-nota">nota <b>8,8</b>/10</span></span></div>
+          <p><b>O desafio:</b> uma consultoria de marketing estratégico recebe investidores que querem entrar no mercado de cervejas premium e pedem análise do macroambiente, do setor, um mapa perceptual dos concorrentes e um posicionamento vencedor.</p>
+          <p><b>O que entreguei:</b> relatório de 19 páginas com PESTEL focado em economia e sociedade (IPCA, renda, Selic, envelhecimento), leitura cuidadosa dos dados do MAPA e da Ambev (produção, premium, importadas, sem álcool), grupos estratégicos, mapa perceptual exploratório e a marca-conceito ENTRE, uma cerveja premium brasileira para encontros urbanos de pequena escala, com piloto de 6 a 9 meses e painel de indicadores para os investidores.</p>
+          <p><b>Avaliação:</b> o professor destacou a profundidade dos indicadores econômicos, as conexões do PESTEL com as decisões, o cuidado metodológico na análise de mercado e a criatividade e coerência da proposta ENTRE; como melhoria, eixos mais distintos no mapa perceptual, mais cervejarias locais e referências padronizadas.</p>
+          <ul class="tags"><li>PESTEL</li><li>Análise setorial</li><li>Grupos estratégicos</li><li>Mapa perceptual</li><li>Posicionamento</li></ul>
+          <div class="acad-acoes"><a class="btn" href="/academico/espm/analise-de-mercado-cervejas-premium.pdf">Ler o relatório (PDF)</a></div>
+        </li>
+        <li class="trab">
+          <div class="trab-top"><h4>Estratégia Integrada para Performance em Vendas</h4><span class="trab-data"><time>out–nov/2026</time> · <span class="trab-nota">nota <b>10</b>/10</span></span></div>
+          <p><b>O desafio:</b> a MedSupply, distribuidora de insumos hospitalares, cresceu 34% em receita em três anos enquanto a margem líquida caiu de 11% para 6,2% e a inadimplência subiu de 4% para 11%; a diretoria quer crescer mais 20%. O plano de ação precisava cobrir problemas, segmentação de clientes, estrutura de vendas, venda consultiva e pós-venda.</p>
+          <p><b>O que entreguei:</b> 14 slides com a cadeia de falhas, uma simulação econômica mostrando que crescer 20% com margem abaixo de 5,17% reduz o lucro, score de atratividade de 0 a 100 com cobertura A, B e C, estrutura com KAMs, consultores, SDRs e inside sales sem aumentar o quadro, matriz de responsabilidades para preço, crédito e serviço, roteiro de venda consultiva, plano para a conta de R$ 3,1 milhões em risco, pós-venda com alertas no CRM e implantação em quatro ondas com metas e indicadores.</p>
+          <p><b>Avaliação:</b> nota máxima. O professor considerou o trabalho acima das expectativas: diagnóstico preciso, simulação econômica que mostra por que crescer sem mudar o modelo destrói valor, segmentação sofisticada e prática, estrutura bem dimensionada e plano em ondas como diferencial, sem pontos a melhorar.</p>
+          <ul class="tags"><li>Segmentação de clientes</li><li>Key Account Management</li><li>Venda consultiva</li><li>Pós-venda</li><li>Governança comercial</li></ul>
+          <div class="acad-acoes"><a class="btn" href="/academico/espm/estrategia-comercial-medsupply.pdf">Ver a apresentação (PDF)</a></div>
+        </li>
+        <li class="trab">
+          <div class="trab-top"><h4>Cenários de Riscos e Trade-Offs de Mercado</h4><span class="trab-data"><time>nov/2026</time> · <span class="trab-nota">nota <b>9,2</b>/10</span></span></div>
+          <p><b>O desafio:</b> escolher uma empresa, de preferência ligada à realidade profissional, e montar um plano estratégico até 2040 com objetivos no tripé da sustentabilidade, pelo menos três cenários construídos com o método GBN ou Godet e o portfólio projetado em números para 2030 e 2040.</p>
+          <p><b>O que entreguei:</b> 23 slides sobre a VINCI Airports, onde trabalhei de 2021 a 2024: diagnóstico da rede (73 aeroportos, 334 milhões de passageiros) e de cinco anos de finanças, comparação com a Aena, objetivos econômicos, ambientais e sociais, matriz GBN 2×2 (demanda × fricção da transição) com análise de atores de Godet, quatro cenários quantificados até 2040 e decisões de portfólio (manter, expandir, transformar, desenvolver, reduzir, desinvestir) com gatilhos e CAPEX indicativo. Estudo independente, só com fontes públicas.</p>
+          <p><b>Avaliação:</b> o professor destacou o rigor ao aplicar GBN e Godet, os quatro cenários bem contrastados, a quantificação matemática, a leitura da dependência do tráfego e da receita aeronáutica, a série financeira 2021–2025 e a coerência entre diversificação, resiliência climática e disciplina de capital; como melhoria, explicitar as premissas da receita não aeronáutica e harmonizar alguns valores entre quadros.</p>
+          <ul class="tags"><li>Cenários GBN</li><li>Godet</li><li>Planejamento estratégico</li><li>Portfólio 2030–2040</li><li>ESG</li></ul>
+          <div class="acad-acoes"><a class="btn" href="/academico/espm/cenarios-vinci-airports-2040.pdf">Ver a apresentação (PDF)</a></div>
+        </li>
+      </ol>
     </article>
     <article class="acad">
       <div class="acad-top">
