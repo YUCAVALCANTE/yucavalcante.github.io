@@ -176,7 +176,11 @@
   .libs-head .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
   .libs-head .actions .btn { flex: 0 0 auto; width: auto; }
   .libs-head p { margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.6; max-width: 720px; text-wrap: pretty; }
-  .libs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 12px; margin-top: 18px; }
+  .libs { display: flex; gap: 12px; margin-top: 18px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: 4px; padding: 4px 4px 14px; margin-inline: -4px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .libs > .lib { flex: 0 0 200px; scroll-snap-align: start; }
+  .libs::-webkit-scrollbar { height: 8px; }
+  .libs::-webkit-scrollbar-thumb { background: var(--line); border-radius: 9999px; }
+  @media (max-width: 600px) { .libs > .lib { flex-basis: 72%; } }
   .lib { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 4px; box-shadow: var(--shadow); color: inherit; text-decoration: none; transition: transform .15s ease, border-color .15s ease; }
   .lib:hover { transform: translateY(-2px); border-color: var(--ink-2); }
   .lib b { font-size: 1.0625rem; letter-spacing: -.01em; padding-right: 24px; overflow-wrap: anywhere; }
