@@ -15,8 +15,9 @@
   ];
   const CORES = {
     // Cores do sistema do HIG Designer. A 3ª (vermelho) marca "pior que a média" na página.
-    claro: ['#007aff', '#ff9500', '#ff3b30', '#af52de', '#00c7be', '#34c759', '#5856d6', '#ff2d55'],
-    escuro: ['#0a84ff', '#ff9f0a', '#ff453a', '#bf5af2', '#63e6e2', '#30d158', '#5e5ce6', '#ff375f'],
+    // paleta editorial do site: vermelho, ocre, tinta, verde-acinzentado e tons terrosos
+    claro: ['#cf2a15', '#c9932a', '#151515', '#5f7f72', '#8c6f5a', '#9aa5a0', '#6b4a3a', '#e07a5f'],
+    escuro: ['#e0432a', '#e3a21a', '#f1ede4', '#8fb3a4', '#b89a84', '#c3cbc7', '#a9846f', '#f09a80'],
   };
 
   const store = {};
