@@ -537,6 +537,7 @@ def _figuras():
 `;
   const status = document.getElementById("status");
   let pronto = null;
+  let seabornOk = false;
 
   function aviso(txt) {
     status.textContent = txt;
@@ -607,6 +608,11 @@ def _figuras():
         const py = await iniciar();
         if (/seaborn|statsmodels|sklearn/.test(area.value)) aviso("Instalando bibliotecas deste exemplo…");
         await py.loadPackagesFromImports(area.value);
+        if (/^\s*(import|from)\s+seaborn/m.test(area.value) && !seabornOk) {
+          await py.loadPackage("micropip");
+          await py.runPythonAsync("import micropip\nawait micropip.install('seaborn')");
+          seabornOk = true;
+        }
         aviso("");
         py.setStdout({ batched: (s) => { texto += s + "\n"; } });
         py.setStderr({ batched: (s) => { texto += s + "\n"; } });
