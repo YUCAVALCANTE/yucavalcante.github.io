@@ -392,6 +392,8 @@
     'Risco-país': 'Country risk',
     'Ler a dissertação (PDF em inglês, revisado em 2026)': 'Read the dissertation (PDF, revised in 2026)',
     'A pesquisa da pós na Unicamp, os trabalhos da pós na ESPM, o projeto final da formação em ciência de dados da IBM, a dissertação do mestrado na Universidad Isabel I e o projeto final do MBA na ENEB.': 'My graduate research at Unicamp, coursework from my graduate program at ESPM, the capstone of IBM\'s data science certificate, my master\'s dissertation at Universidad Isabel I and the final project of my MBA at ENEB.',
+    'Ver a página do mestrado →': 'View the master's page →',
+    'Código no GitHub': 'Code on GitHub',
     // Rodapé
     'Ciência de dados, machine learning e IA aplicados a problemas reais do Brasil, com dados públicos, avaliação honesta e código aberto.': 'Data science, machine learning and AI applied to real Brazilian problems, with public data, honest evaluation and open code.',
     'Pesquisa, bibliotecas Python e tecnologia para autonomia, desenvolvidas em público.': 'Research, Python libraries and technology for autonomy, built in public.',

@@ -278,7 +278,7 @@
   .acad .acad-sub { margin: -6px 0 0; font-size: .9375rem; color: var(--muted); }
   .acad p { margin: 0; color: var(--ink-2); line-height: 1.65; }
   .acad + .acad { margin-top: 20px; }
-  .acad-acoes { margin-top: 4px; }
+  .acad-acoes { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 8px; }
   .trabs { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; counter-reset: trab; }
   .trab { position: relative; padding: 18px 18px 18px 52px; border: 1px solid var(--line); border-radius: 12px; background: var(--band); display: flex; flex-direction: column; gap: 10px; counter-increment: trab; }
   .trab::before { content: counter(trab); position: absolute; left: 16px; top: 18px; width: 24px; height: 24px; border-radius: 9999px; background: var(--ink); color: var(--panel); font-size: .75rem; font-weight: 600; display: grid; place-items: center; }
@@ -1178,7 +1178,7 @@
       <p class="acad-sub">Dissertação do Mestrado em Gestão de Projetos · nota 10 · média do curso 9,66</p>
       <p>Riscos e retornos de projetos em mercados emergentes: compara três modelos de previsão de câmbio para Brasil, México e Índia (2000–2022, séries do Federal Reserve), avalia um investimento hipotético de cinco anos em dólar com fluxo de caixa descontado, prêmio de risco-país e 50 mil simulações de Monte Carlo, e propõe um critério que liga a previsão à decisão: quanto capital comprometer conforme a exposição cambial e os limites de perda.</p>
       <ul class="tags"><li>Gestão de projetos</li><li>Fluxo de caixa descontado</li><li>Previsão de câmbio</li><li>Monte Carlo</li><li>Risco-país</li></ul>
-      <div class="acad-acoes"><a class="btn" href="/academico/isabel/masters-project-management-financial-projects-revised-2026.pdf">Ler a dissertação (PDF em inglês, revisado em 2026)</a></div>
+      <div class="acad-acoes"><a class="btn primary" href="/mestrado-projetos-financeiros/">Ver a página do mestrado →</a> <a class="btn" href="/academico/isabel/masters-project-management-financial-projects-revised-2026.pdf">Ler a dissertação (PDF em inglês, revisado em 2026)</a> <a class="btn" href="https://github.com/YUCAVALCANTE/mestrado-projetos-financeiros">Código no GitHub</a></div>
     </article>
     <article class="acad">
       <div class="acad-top">
@@ -1427,7 +1427,7 @@
   </div>
 </footer>
 
-<script src="/i18n.js?v=20261206e"></script>
+<script src="/i18n.js?v=20261206f"></script>
 <script>
   // Mini gráficos dos cards, a partir de dados/vitrine.json (gerado por scripts/atualizar_vitrine.py)
   (function () {
