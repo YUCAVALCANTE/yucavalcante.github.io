@@ -520,6 +520,8 @@ crescer(X, y)</textarea></div>
 import sys, io, base64, json
 from pyodide.http import open_url
 import pandas as _pd
+import matplotlib.pyplot as _plt
+_plt.show = lambda *a, **k: None  # a página mostra as figuras sozinha
 def ler_csv(url, **kw):
     return _pd.read_csv(open_url(url), **kw)
 def ler_json(url, **kw):
