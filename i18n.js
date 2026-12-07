@@ -435,6 +435,10 @@
     'Mestrado em Gestão de Projetos': 'Master\'s in Project Management',
     'Ver a dissertação →': 'See the dissertation →',
     // Contribuições (dez/2026)
+    "Plataforma aberta de preparação para entrevistas técnicas. A biblioteca de exercícios passou a mostrar a dificuldade de cada problema de algoritmos ao lado do tema, conferida nos 30 rótulos, no celular e pelo teclado": "Open platform for technical-interview practice. The exercise library now shows each algorithms problem’s difficulty beside its topic, checked across all 30 labels, on mobile and by keyboard",
+    "Cada página de exercício ganhou um título próprio na aba do navegador, gerado a partir do catálogo, para o estudante distinguir os exercícios abertos. Conferido nos 32 exercícios": "Each exercise page now has its own browser-tab title, generated from the catalog, so learners can tell open exercises apart. Checked across all 32 exercises",
+    "7 dez 2026": "Dec 7, 2026",
+    "aceito": "merged",
     "Contribuições": "Contributions",
     "Em projetos de outras pessoas": "To other people’s projects",
     "Correções enviadas a projetos abertos de outras pessoas, revisadas e aceitas por quem os mantém. A ideia é seguir ajudando: escolher um problema real, resolver com testes e deixar o projeto melhor do que encontrei.": "Fixes sent to other people’s open projects, reviewed and accepted by their maintainers. The plan is to keep helping: pick a real problem, solve it with tests and leave the project better than I found it.",
