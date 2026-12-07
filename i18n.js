@@ -434,6 +434,14 @@
     'mestrado': 'master\'s',
     'Mestrado em Gestão de Projetos': 'Master\'s in Project Management',
     'Ver a dissertação →': 'See the dissertation →',
+    // Contribuições (dez/2026)
+    "Contribuições": "Contributions",
+    "Em projetos de outras pessoas": "To other people’s projects",
+    "Correções enviadas a projetos abertos de outras pessoas, revisadas e aceitas por quem os mantém. A ideia é seguir ajudando: escolher um problema real, resolver com testes e deixar o projeto melhor do que encontrei.": "Fixes sent to other people’s open projects, reviewed and accepted by their maintainers. The plan is to keep helping: pick a real problem, solve it with tests and leave the project better than I found it.",
+    "Todas as contribuições aceitas": "All accepted contributions",
+    "Automação open source de atendimento no WhatsApp. Imagens do chat ficaram acessíveis: texto alternativo a partir da legenda, link para o arquivo original e foco visível pelo teclado, com 11 testes": "Open-source WhatsApp customer-service automation. Made chat images accessible: alt text from the caption, a link to the original file and visible keyboard focus, with 11 tests",
+    "6 dez 2026": "Dec 6, 2026",
+    "aceito e publicado": "merged and deployed",
     // Habilidades (dez/2026)
     "comércio exterior e todos os empregos desde 2007": "foreign trade and every job since 2007",
     "estudos, artigos e trilha Python": "studies, articles and the Python track",
