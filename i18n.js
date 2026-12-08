@@ -435,6 +435,7 @@
     'Mestrado em Gestão de Projetos': 'Master\'s in Project Management',
     'Ver a dissertação →': 'See the dissertation →',
     // Contribuições (dez/2026)
+    "Aplicativo de desktop local-first que reúne documentos, conversas, tabelas e agenda. Os três cálculos de tamanho repetidos na interface (barra lateral, painéis e colunas de tabela) passaram a usar a função compartilhada clamp, mantendo o comportamento de cada um, com 17 casos de teste novos": "Local-first desktop app that brings docs, threads, tables and a calendar together. The three repeated sizing calculations in the interface (sidebar, panes and table columns) now use the shared clamp helper, keeping each one’s behavior, with 17 new test cases",
     "Plataforma aberta de preparação para entrevistas técnicas. A biblioteca de exercícios passou a mostrar a dificuldade de cada problema de algoritmos ao lado do tema, conferida nos 30 rótulos, no celular e pelo teclado": "Open platform for technical-interview practice. The exercise library now shows each algorithms problem’s difficulty beside its topic, checked across all 30 labels, on mobile and by keyboard",
     "Cada página de exercício ganhou um título próprio na aba do navegador, gerado a partir do catálogo, para o estudante distinguir os exercícios abertos. Conferido nos 32 exercícios": "Each exercise page now has its own browser-tab title, generated from the catalog, so learners can tell open exercises apart. Checked across all 32 exercises",
     "7 dez 2026": "Dec 7, 2026",
