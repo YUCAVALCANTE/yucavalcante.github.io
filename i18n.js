@@ -505,6 +505,7 @@
     'Gráficos e tabelas navegáveis por teclado e leitor de tela, com resumo estatístico exato': 'Charts and tables navigable by keyboard and screen reader, with exact statistical summaries',
     'v0.1 · 2 mai 2027': 'v0.1 · May 2, 2027',
     'alpha 0.1.0a3 · 9 dez 2026': 'alpha 0.1.0a3 · Dec 9, 2026',
+    'alpha 0.1.0a1 · 9 dez 2026': 'alpha 0.1.0a1 · Dec 9, 2026',
     'alpha publicado': 'alpha released',
     'Audita PDFs e DOCX e gera HTML acessível sem perder a origem nem esconder lacunas': 'Audits PDFs and DOCX and produces accessible HTML without losing provenance or hiding gaps',
     'Mede a complexidade de textos públicos e confere se a revisão preservou fatos e prazos': 'Measures the complexity of public texts and checks that a rewrite kept facts and deadlines',
