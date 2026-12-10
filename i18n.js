@@ -527,6 +527,13 @@
     'v0.1 · 23 jul 2028': 'v0.1 · Jul 23, 2028',
     'Assistente local para profissionais com deficiência analisarem dados com autonomia': 'Local assistant that helps professionals with disabilities analyse data independently',
     'pacote': 'package',
+    'planejado': 'planned',
+    'alpha no PyPI': 'alpha on PyPI',
+    '2 de 10 no PyPI': '2 of 10 on PyPI',
+    '1 de 10 no PyPI': '1 of 10 on PyPI',
+    '5 aceitas': '5 merged',
+    'Cards anteriores': 'Previous cards',
+    'Próximos cards': 'Next cards',
     'plataforma': 'platform',
     'Cinco pacotes e cinco plataformas para ampliar autonomia, compreensão e acesso a serviços: gráficos e documentos acessíveis, linguagem simples, proteção de dados pessoais, segurança do consumidor, direitos, medicamentos, carreira, conhecimento offline e análise de dados assistiva. Execução local, privacidade por padrão e teste com pessoas antes de qualquer piloto.': 'Five packages and five platforms that expand autonomy, understanding and access to services: accessible charts and documents, plain language, personal data protection, consumer safety, civic rights, medicines, careers, offline knowledge and assistive data analysis. Local-first, private by default and tested with people before any pilot.',
     'Impacto humano': 'Human impact',
@@ -692,6 +699,8 @@
   const mes = (m, a) => `${MESES[m] || m} ${a}`;
   // Textos com números que mudam sempre que os artigos são atualizados
   const REGRAS = [
+    [/^meta (\d+) (\w{3}) (\d{4})$/, (_, d, m, a) => `target ${MESES[m] || m} ${d}, ${a}`],
+    [/^lançado em (\d+) (\w{3}) (\d{4}) · (.+)$/, (_, d, m, a, v) => `released ${MESES[m] || m} ${d}, ${a} · ${v}`],
     [/^(\w{3})\/(\d{4})$/, (_, m, a) => mes(m, a)],
     [/^Coursera · IBM · (\w{3})\/(\d{4})$/, (_, m, a) => `Coursera · IBM · ${mes(m, a)}`],
     [/^(\w{3})\/(\d{4}) · (português|inglês)(?: · (\d+) partes)?$/, (_, m, a, l, p) =>
