@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 670" width="1600" height="670">
+  <rect width="1600" height="670" fill="#f2ede4"/>
+  <rect width="1600" height="44" fill="#111"/>
+  <rect y="626" width="1600" height="44" fill="#f4c20d"/>
+  <rect x="150" y="190" width="330" height="360" fill="#1f4fbf" stroke="#111" stroke-width="12"/>
+  <circle cx="470" cy="245" r="150" fill="#f4c20d" stroke="#111" stroke-width="12"/>
+  <polygon points="380,550 660,550 520,320" fill="#d62828" stroke="#111" stroke-width="12" stroke-linejoin="round"/>
+  <g font-family="Consolas, 'Space Mono', monospace" font-size="44" font-weight="700">
+    <rect x="800" y="150" width="660" height="370" fill="#111" stroke="#111" stroke-width="12"/>
+    <rect x="812" y="162" width="660" height="370" fill="none" stroke="#1f4fbf" stroke-width="12" transform="translate(12 12)"/>
+    <text x="850" y="240" fill="#f4c20d">&lt;table&gt;</text>
+    <text x="900" y="310" fill="#ffffff">&lt;tr&gt;&lt;td&gt;Sul&lt;/td&gt;</text>
+    <text x="900" y="380" fill="#9ec5ff">.kpi { display: flex }</text>
+    <text x="900" y="450" fill="#ff8a8a">vendas.reduce(...)</text>
+  </g>
+</svg>
