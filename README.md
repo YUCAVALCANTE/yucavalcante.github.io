@@ -45,6 +45,26 @@ git add -A && git commit -m "Atualiza dados do dashboard" && git push
 
 `voos/dash.js` reproduz, sobre arquivos JSON, a interface `dash` que a página do dashboard espera. Por isso o corpo da página (`dashboard/index.html`) é o mesmo do repositório atrasos-voos-brasil.
 
+## Jogo Trilha Python (`/python/jogo/`)
+
+Um jogo de lições curtas (estilo app de idiomas), do `print` aos pacotes de dados. As lições ficam no array `UNITS` em `python/jogo/index.html`; cada exercício é `M` (múltipla escolha, resposta certa no índice indicado), `T` (digitar o resultado) ou `B` (montar com blocos).
+
+Quem joga entra com o GitHub e o progresso fica salvo no Supabase. Enquanto `NUVEM.url` e `NUVEM.chave` estiverem vazios, o jogo abre sem cadastro e guarda o progresso só no navegador.
+
+Para ligar o cadastro:
+
+1. Em [supabase.com](https://supabase.com), crie um projeto (região São Paulo).
+2. **SQL Editor → New query**: cole `python/jogo/supabase.sql` e clique em **Run**. Isso cria a tabela `progresso`, em que cada pessoa só lê e grava a própria linha.
+3. No GitHub: **Settings → Developer settings → OAuth Apps → New OAuth App**.
+   - Homepage URL: `https://yucavalcante.com`
+   - Authorization callback URL: `https://<id-do-projeto>.supabase.co/auth/v1/callback`
+   - Copie o **Client ID** e gere um **Client secret**.
+4. No Supabase: **Authentication → Sign In / Providers → GitHub**: ative e cole o Client ID e o secret.
+5. **Authentication → URL Configuration**: em Site URL, `https://yucavalcante.com/python/jogo/`; em Redirect URLs, acrescente também `http://localhost:8790/python/jogo/` para testar localmente.
+6. **Project Settings → API**: copie a **Project URL** e a chave **anon / publishable** para `NUVEM` no começo do script de `python/jogo/index.html`. Essa chave é feita para ficar no navegador. **Nunca** use a `service_role`.
+
+Para aceitar também login com Google, ative o provedor no Supabase e troque `provedores:['github']` por `provedores:['github','google']`.
+
 ## Domínio próprio
 
 1. No DNS do domínio, crie quatro registros **A** para `@` apontando para `185.199.108.153`, `185.199.109.153`, `185.199.110.153` e `185.199.111.153`, e um **CNAME** `www` → `yucavalcante.github.io`.

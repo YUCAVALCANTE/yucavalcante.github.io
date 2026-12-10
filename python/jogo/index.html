@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trilha Python: o jogo · Yury Cavalcante</title>
+<meta name="description" content="Aprenda Python do zero jogando: 21 lições curtas, de print e tipos até funções, NumPy, pandas, Matplotlib, Seaborn e Polars. Em português e inglês.">
+<meta name="claude:search" content="Um jogo para aprender Python do zero, em português e inglês, no estilo de app de idiomas: uma trilha de lições que vão sendo liberadas, com XP, sequência de dias e corações. Cada lição traz uma ideia nova e exercícios de múltipla escolha, digitar o resultado e montar código com blocos, de print e tipos até dicionários, funções e os pacotes de dados (NumPy, pandas, Matplotlib, Seaborn e Polars). Quem joga entra com a conta do GitHub para guardar o progresso. Tem uma cobrinha azul e amarela como mascote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, playful like a game but clear
+   IDEA a trail map in a kids' activity book: stops you unlock one by one, painted in Python's blue and yellow
+   PICTURE the winding trail of round lesson stops, plus a blue-and-yellow snake guide
+   COLOUR white / night navy ground, Python blue #3776ab leads, yellow #ffd43b support, coral for hearts; each unit its own band colour
+   TYPE Baloo 2 display + Nunito text + JetBrains Mono for code
+   LAYOUT one 640px column; top stats bar, blue hero, trail below; lessons are a full screen with a fixed action bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1826);--ink:light-dark(#14212e,#e8eff7);--mute:light-dark(#5a6a7a,#97a8ba);--line:light-dark(#e2e8ef,#233548);--card:light-dark(#f3f6fa,#14233a);--blue:#3776ab;--deep:#24527c;--yel:#ffd43b;--ok:#24a35f;--bad:#e5483a;--okbg:light-dark(#e2f6ea,#10301e);--badbg:light-dark(#fde7e3,#3a1612);--okink:light-dark(#17703f,#7fe0a6);--badink:light-dark(#b02a1d,#ff9c8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.wrap{width:100%;max-width:640px;margin:0 auto;padding:0 16px}
+.ic{width:22px;height:22px;flex:none}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.brand{font:800 22px "Baloo 2",sans-serif;color:var(--blue);margin-right:auto;white-space:nowrap;text-decoration:none}
+.stat{display:flex;align-items:center;gap:6px;font-weight:800;white-space:nowrap}
+.lang{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.lang button{padding:6px 10px;font-weight:800;font-size:14px;min-height:36px}
+.lang button[aria-pressed=true]{background:var(--blue);color:#fff}
+.hero{background:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding-block:24px 22px}
+.hero h1{font-size:clamp(34px,7vw,48px)}
+.hero p{margin:6px 0 14px;opacity:.92;font-size:17px}
+.hero .snake{width:clamp(100px,22vw,140px)}
+.meter{height:14px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--yel);border-radius:99px;transition:width .5s}
+.small{font-size:14px;font-weight:700;margin-top:6px}
+.unit{margin:28px 0 8px;border-radius:20px;padding:16px 18px;box-shadow:0 5px 0 color-mix(in srgb,var(--u) 65%,#000)}
+.unit small{font-weight:800;opacity:.85}
+.unit h2{font-size:28px;margin-top:2px}
+.unit p{margin:2px 0 0;font-weight:700;opacity:.9}
+.path{display:flex;flex-direction:column;align-items:center;gap:26px;padding:28px 0 8px}
+.stop{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}
+.node{width:76px;height:70px;border-radius:50%;display:grid;place-items:center;background:var(--u);color:var(--uf);box-shadow:0 7px 0 color-mix(in srgb,var(--u) 62%,#000);transition:transform .1s}
+.node svg{width:32px;height:32px}
+.node:active{transform:translateY(4px);box-shadow:0 3px 0 color-mix(in srgb,var(--u) 62%,#000)}
+.node.lock{background:var(--line);color:var(--mute);box-shadow:0 7px 0 color-mix(in srgb,var(--line) 70%,#000)}
+.node.done{background:var(--yel);color:#7a5a00;box-shadow:0 7px 0 #c99a00}
+.stop .lbl{font-weight:800;font-size:14px;color:var(--mute);text-align:center;max-width:150px}
+.stop.cur .lbl{color:var(--ink)}
+.bub{position:absolute;bottom:calc(100% + 8px);background:var(--bg);border:2px solid var(--line);color:var(--blue);font-weight:800;padding:4px 12px;border-radius:12px;white-space:nowrap;animation:bob 1.6s ease-in-out infinite}
+.bub::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--line)}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.soon{margin:30px 0;padding:18px;border:2px solid var(--line);border-radius:20px;color:var(--mute);display:flex;gap:14px;align-items:center;text-decoration:none;box-shadow:0 5px 0 var(--line)}
+.soon h3{font-size:22px;color:var(--ink)}
+.foot{padding:8px 0 40px;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.link{color:var(--mute);text-decoration:underline;font-weight:700;min-height:44px;padding:0 4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:16px;font-weight:800;font-size:17px;background:var(--blue);color:#fff;box-shadow:0 5px 0 var(--deep);width:100%}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--deep)}
+.btn:disabled{background:var(--line);color:var(--mute);box-shadow:none;cursor:default;transform:none}
+.btn.alt{background:var(--bg);color:var(--blue);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.ok{background:var(--ok);box-shadow:0 5px 0 #157341}
+.btn.bad{background:var(--bad);box-shadow:0 5px 0 #a52b20}
+.lesson{min-height:100%;display:flex;flex-direction:column}
+.lhead{display:flex;align-items:center;gap:14px;height:64px}
+.xbtn{width:44px;height:44px;display:grid;place-items:center;color:var(--mute);border-radius:12px}
+.xbtn svg{width:24px;height:24px}
+.track{flex:1;height:16px;border-radius:99px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .4s;box-shadow:inset 0 -5px 0 rgba(0,0,0,.12)}
+.lbody{flex:1;padding:12px 0 200px}
+.lbody h2{font-size:clamp(26px,5vw,32px);margin:6px 0 16px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--blue)}
+.intro{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start;margin:12px 0 18px}
+.intro .say{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;font-size:17px;position:relative}
+.code{margin:0 0 18px;background:#13233a;color:#e6eef8;border-radius:16px;padding:14px 16px 16px;font:500 15px/1.6 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto;white-space:pre;border-bottom:5px solid #0a1524}
+.code::before{content:"python";display:block;font:700 12px Nunito,sans-serif;color:#7d93ad;margin-bottom:6px}
+.kw{color:#ff9e64}.st{color:#a6e07a}.cm{color:#7d93ad;font-style:italic}.bi{color:#7cc7ff}.nu{color:#ffd43b}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px;min-height:58px;border:2px solid var(--line);border-radius:16px;box-shadow:0 4px 0 var(--line);background:var(--bg)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--mute)}
+.opt code{font:600 16px/1.45 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.opt.sel{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--bg));box-shadow:0 4px 0 var(--blue)}
+.opt.sel .k{border-color:var(--blue);color:var(--blue)}
+.opt.right{border-color:var(--ok);background:var(--okbg);box-shadow:0 4px 0 var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg);box-shadow:0 4px 0 var(--bad)}
+.field{width:100%;font:600 20px "JetBrains Mono",monospace;padding:14px 16px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink)}
+.hint{color:var(--mute);font-weight:700;font-size:14px;margin:0 0 10px}
+.line{min-height:66px;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;padding:10px 0 14px;border-bottom:2px solid var(--line);margin-bottom:18px}
+.bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{font:700 17px "JetBrains Mono",monospace;padding:8px 14px;min-height:46px;border:2px solid var(--line);border-radius:14px;box-shadow:0 4px 0 var(--line);background:var(--bg)}
+.chip.used{color:transparent;background:var(--line);box-shadow:none}
+.bar{position:fixed;left:0;right:0;bottom:0;border-top:2px solid var(--line);background:var(--bg);padding:16px 0 calc(16px + env(safe-area-inset-bottom,0px));z-index:6}
+.bar .wrap{display:flex;flex-direction:column;gap:12px}
+.bar.ok{background:var(--okbg);border-color:transparent;color:var(--okink)}
+.bar.bad{background:var(--badbg);border-color:transparent;color:var(--badink)}
+.fb h3{font-size:24px;display:flex;align-items:center;gap:8px}
+.fb p{margin:2px 0 0;color:var(--ink);font-weight:600}
+.fb code{font:700 15px "JetBrains Mono",monospace;white-space:pre-wrap}
+.center{text-align:center;padding:40px 0 60px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.center .snake{width:170px}
+.center h2{font-size:clamp(32px,7vw,44px)}
+.center p{margin:0;color:var(--mute);font-size:17px;max-width:30em}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;margin:10px 0}
+.tile{border:2px solid var(--line);border-radius:16px;padding:10px 6px}
+.tile b{display:flex;justify-content:center;align-items:center;gap:6px;font:800 26px "Baloo 2",sans-serif}
+.tile span{font-size:13px;font-weight:800;color:var(--mute)}
+.btns{display:grid;gap:12px;width:100%;max-width:360px}
+.btn svg{width:22px;height:22px;margin-right:10px;flex:none}
+.btn.gh{background:#1f2328;box-shadow:0 5px 0 #000}
+.btn.gh:active{box-shadow:0 2px 0 #000}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:540px}
+.pills span{padding:4px 12px;border-radius:99px;font-weight:800;font-size:14px}
+.ava{width:32px;height:32px;border-radius:50%;flex:none;border:2px solid var(--line);background:var(--card)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;z-index:9;max-width:90vw;text-align:center}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8}
+.conf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.bub,.conf{animation:none;display:none}.meter i,.track i{transition:none}}
+@media(max-width:600px){.brand{font-size:19px}.top .wrap{gap:10px}.intro{grid-template-columns:64px minmax(0,1fr)}.code{font-size:14px}}
+@media(max-width:380px){.brand span{display:none}}
+</style>
+</head>
+<body>
+<div id="app"><p class="wrap" style="padding-top:40px">Carregando a trilha…</p></div>
+<script>
+{
+const L=(pt,en)=>[pt,en];
+const M=(p,code,opts,a,ex)=>({k:'mc',p,code,opts,a,ex});
+const T=(p,code,ans,ex)=>({k:'tx',p,code,ans,ex});
+const B=(p,ans,extra,ex)=>({k:'bd',p,ans,extra,ex});
+const P={out:L('O que aparece na tela?','What does this print?'),tp:L('Qual é o tipo deste valor?','What is the type of this value?'),pick:L('Qual opção está correta?','Which option is correct?'),typ:L('Digite o que aparece na tela','Type what gets printed')};
+const NADA=L('Nada','Nothing'),ERRO=L('Dá erro','Error');
+const UNITS=[
+{c:'#3776ab',f:'#fff',t:L('Primeiros passos','First steps'),d:L('print, textos e contas','print, text and math'),ls:[
+ {id:'u1a',t:L('Olá, mundo','Hello, world'),intro:{tx:L('A função print() mostra coisas na tela. Texto vai sempre entre aspas: é assim que o Python sabe onde ele começa e termina.','The print() function shows things on screen. Text always goes inside quotes: that is how Python knows where it starts and ends.'),code:`print("Olá, mundo!")`},qs:[
+  M('out',`print("Olá")`,['Olá','"Olá"','print',ERRO],0,L('As aspas só marcam o texto; elas não aparecem na tela.','Quotes only mark the text; they are not printed.')),
+  B(L('Monte o código que mostra Oi','Build the code that prints Oi'),['print','(','"Oi"',')'],['Print','Oi'],L('Nome da função, parênteses e o texto entre aspas.','Function name, parentheses, and the text in quotes.')),
+  M('pick',null,['print("Python")','print(Python")','Print("Python")','print "Python"'],0,L('Python diferencia maiúsculas de minúsculas, e aspas e parênteses precisam fechar.','Python is case-sensitive, and quotes and parentheses must be closed.')),
+  T('typ',`print(2 + 3)`,'5',L('Sem aspas, o Python faz a conta antes de mostrar.','Without quotes, Python does the math before printing.')),
+  M('out',`print("2 + 3")`,['2 + 3','5','"2 + 3"','23'],0,L('Entre aspas é texto: o Python mostra exatamente como está.','In quotes it is text: Python prints it exactly as written.'))]},
+ {id:'u1b',t:L('Contas e comentários','Math and comments'),intro:{tx:L('Tudo depois de # é comentário: o Python ignora, serve para explicar o código. E o Python é uma ótima calculadora: + - * /','Everything after # is a comment: Python ignores it; it explains your code. Python is also a great calculator: + - * /'),code:`# isto é um comentário\nprint(10 * 2)  # mostra 20`},qs:[
+  M('out',`# print("a")\nprint("b")`,['b','a\nb','a',NADA],0,L('A primeira linha é comentário, então só a segunda roda.','The first line is a comment, so only the second runs.')),
+  T('typ',`print(10 - 4)`,'6',L('10 menos 4 é 6.','10 minus 4 is 6.')),
+  M('out',`print(3 * 4)`,['12','34','7','3 * 4'],0,L('O asterisco * é multiplicação.','The asterisk * means multiplication.')),
+  M('out',`print(2 + 3 * 4)`,['14','20','24','9'],0,L('Como na matemática: multiplicação antes da soma.','Like in math: multiplication before addition.')),
+  B(L('Monte o código que mostra o resultado de 7 + 1','Build the code that prints the result of 7 + 1'),['print','(','7','+','1',')'],['"','#'],L('Números sem aspas, para o Python calcular.','Numbers without quotes, so Python calculates.'))]}]},
+{c:'#ffc61a',f:'#3d2c00',t:L('Tipos','Types'),d:L('int, float, str e bool','int, float, str and bool'),ls:[
+ {id:'u2a',t:L('int e float','int and float'),intro:{tx:L('Todo valor tem um tipo. int é número inteiro (7). float é número com casas decimais (7.5). Atenção: no Python o decimal usa ponto, não vírgula! A função type() conta o tipo.','Every value has a type. int is a whole number (7). float has decimal places (7.5). Python uses a point for decimals, never a comma. The type() function tells you the type.'),code:`print(type(7))    # <class 'int'>\nprint(type(7.5))  # <class 'float'>`},qs:[
+  M('tp',`42`,['int','float','str','bool'],0,L('42 é um número inteiro.','42 is a whole number.')),
+  M('tp',`3.14`,['float','int','str','bool'],0,L('Tem ponto decimal, então é float.','It has a decimal point, so it is a float.')),
+  M('out',`print(type(2.0))`,["<class 'float'>","<class 'int'>",'2.0','float'],0,L('2.0 tem ponto, então é float, mesmo valendo dois.','2.0 has a point, so it is a float even though it equals two.')),
+  M(L('Como escrever dois e meio em Python?','How do you write two and a half in Python?'),null,['2.5','2,5','"2.5"','2_5'],0,L('Decimal usa ponto. "2.5" com aspas seria texto.','Decimals use a point. "2.5" in quotes would be text.')),
+  T('typ',`print(7 / 2)`,'3.5',L('A divisão com / sempre dá um float.','Division with / always gives a float.')),
+  M('out',`print(7 // 2)`,['3','3.5','4','1'],0,L('// é a divisão inteira: descarta a parte decimal.','// is floor division: it drops the decimal part.'))]},
+ {id:'u2b',t:L('str e bool','str and bool'),intro:{tx:L('str é texto, sempre entre aspas: "42" é texto, não número. bool tem só dois valores, True e False, com a primeira letra maiúscula.','str is text, always in quotes: "42" is text, not a number. bool has only two values, True and False, capitalized.'),code:`nome = "Ana"   # str\nativo = True   # bool`},qs:[
+  M('tp',`"42"`,['str','int','float','bool'],0,L('Com aspas, é texto.','In quotes, it is text.')),
+  M(L('Qual destes é um bool?','Which of these is a bool?'),null,['True','"True"','true','1.0'],0,L('True sem aspas e com T maiúsculo.','True with no quotes and a capital T.')),
+  M('out',`print("5" + "5")`,['55','10','"55"',ERRO],0,L('Somar textos junta um no outro.','Adding text joins the pieces.')),
+  T('typ',`print(int("5") + 5)`,'10',L('int() transforma o texto "5" no número 5.','int() turns the text "5" into the number 5.')),
+  M('out',`print(type(3 > 2))`,["<class 'bool'>","<class 'int'>",'True',"<class 'str'>"],0,L('Uma comparação sempre dá um bool.','A comparison always gives a bool.')),
+  M('out',`print("5" + 5)`,[L('Dá erro (TypeError)','Error (TypeError)'),'55','10','"55"'],0,L('Não dá para somar texto com número. Converta antes com int() ou str().','You cannot add text and a number. Convert first with int() or str().'))]}]},
+{c:'#13958f',f:'#fff',t:L('Variáveis','Variables'),d:L('guardar valores e brincar com texto','store values and play with text'),ls:[
+ {id:'u3a',t:L('Guardar valores','Storing values'),intro:{tx:L('Uma variável é um nome que guarda um valor. O sinal = guarda (atribui); ele não compara. Você pode trocar o valor depois.','A variable is a name that holds a value. The = sign stores (assigns); it does not compare. You can change the value later.'),code:`idade = 30\nidade = idade + 1\nprint(idade)  # 31`},qs:[
+  B(L('Guarde 30 na variável idade','Store 30 in the variable idade'),['idade','=','30'],['==','"idade"'],L('Nome, depois =, depois o valor.','Name, then =, then the value.')),
+  M('out',`x = 5\nx = x + 1\nprint(x)`,['6','5','x + 1',ERRO],0,L('x passa a valer 5 + 1.','x becomes 5 + 1.')),
+  M(L('Qual é um nome de variável válido?','Which is a valid variable name?'),null,['minha_idade','2nome','minha-idade','minha idade'],0,L('Use letras, números e _; não comece com número; nada de espaço ou hífen.','Use letters, numbers and _; do not start with a number; no spaces or hyphens.')),
+  T('typ',`a = 3\nb = 4\nprint(a * b)`,'12',L('3 vezes 4.','3 times 4.')),
+  M('out',`a = 1\nb = a\na = 2\nprint(b)`,['1','2','a',ERRO],0,L('b recebeu o valor que a tinha naquele momento: 1.','b got the value a had at that moment: 1.'))]},
+ {id:'u3b',t:L('Brincando com texto','Playing with text'),intro:{tx:L('Strings têm superpoderes: len() conta os caracteres, .upper() deixa tudo maiúsculo e a f-string coloca variáveis dentro do texto com {chaves}.','Strings have superpowers: len() counts characters, .upper() makes everything uppercase, and an f-string puts variables inside text with {braces}.'),code:`nome = "Ana"\nprint(f"Oi, {nome}!")  # Oi, Ana!`},qs:[
+  M('out',`nome = "Ana"\nprint(f"Oi, {nome}")`,['Oi, Ana','Oi, {nome}','Oi, nome','f"Oi, Ana"'],0,L('O f antes das aspas troca {nome} pelo valor.','The f before the quotes swaps {nome} for its value.')),
+  T('typ',`print(len("Python"))`,'6',L('P-y-t-h-o-n: 6 caracteres.','P-y-t-h-o-n: 6 characters.')),
+  M('out',`palavra = "casa"\nprint(palavra.upper())`,['CASA','casa','Casa','PALAVRA'],0,L('.upper() devolve tudo em maiúsculas.','.upper() returns everything in uppercase.')),
+  M('out',`print("Py" * 3)`,['PyPyPy','Py3','Py * 3',ERRO],0,L('Texto vezes número repete o texto.','Text times a number repeats the text.')),
+  M('out',`s = "Python"\nprint(s[0])`,['P','y','n','Python'],0,L('A contagem de posições começa no 0.','Position counting starts at 0.'))]}]},
+{c:'#e8603c',f:'#fff',t:L('Decisões','Decisions'),d:L('comparações, if e else','comparisons, if and else'),ls:[
+ {id:'u4a',t:L('Comparações','Comparisons'),intro:{tx:L('Comparações respondem True ou False. == pergunta "é igual?", != pergunta "é diferente?", e há também > < >= <=. Para juntar condições: and, or e not.','Comparisons answer True or False. == asks "is it equal?", != asks "is it different?", and there are also > < >= <=. To combine conditions: and, or and not.'),code:`print(5 > 3)   # True\nprint(5 == 3)  # False`},qs:[
+  M('out',`print(5 == 5.0)`,['True','False',ERRO,'5'],0,L('O Python compara o valor: 5 e 5.0 valem o mesmo.','Python compares the value: 5 and 5.0 are equal.')),
+  M('out',`print(3 != 3)`,['False','True','3',ERRO],0,L('3 não é diferente de 3, então False.','3 is not different from 3, so False.')),
+  T('typ',`print(10 > 3 and 2 > 5)`,'False',L('and só é True se os dois lados forem True.','and is only True if both sides are True.')),
+  M(L('Qual operador pergunta "é igual?"','Which operator asks "is it equal?"'),null,['==','=','===','=>'],0,L('Um = guarda valor; dois == comparam.','One = stores a value; two == compare.')),
+  M('out',`print(not True or False)`,['False','True',ERRO,'None'],0,L('not True é False; False or False é False.','not True is False; False or False is False.'))]},
+ {id:'u4b',t:L('if e else','if and else'),intro:{tx:L('if roda um bloco só quando a condição é True. O bloco começa depois dos dois-pontos e é marcado pela indentação (4 espaços). elif testa outra condição; else pega o resto.','if runs a block only when the condition is True. The block starts after the colon and is marked by indentation (4 spaces). elif tests another condition; else catches the rest.'),code:`idade = 20\nif idade >= 18:\n    print("Adulto")\nelse:\n    print("Menor")`},qs:[
+  M('out',`x = 7\nif x > 5:\n    print("grande")\nelse:\n    print("pequeno")`,['grande','pequeno','grande\npequeno',NADA],0,L('7 > 5 é True, então roda o bloco do if.','7 > 5 is True, so the if block runs.')),
+  M(L('O que falta neste código?','What is missing in this code?'),`if x > 5\n    print(x)`,[':',';','{','then'],0,L('Toda linha de if termina com dois-pontos.','Every if line ends with a colon.')),
+  B(L('Monte o if: se nota for 7 ou mais','Build the if: when nota is 7 or more'),['if','nota','>=','7',':'],['=','then'],L('if, a condição e dois-pontos.','if, the condition, and a colon.')),
+  M('out',`t = 25\nif t > 30:\n    print("quente")\nelif t > 20:\n    print("agradável")\nelse:\n    print("frio")`,['agradável','quente','frio','agradável\nfrio'],0,L('25 não passa de 30, mas passa de 20. Só um bloco roda.','25 is not above 30 but is above 20. Only one block runs.'))]}]},
+{c:'#7356d1',f:'#fff',t:L('Listas','Lists'),d:L('vários valores e o laço for','many values and the for loop'),ls:[
+ {id:'u5a',t:L('Criar listas','Making lists'),intro:{tx:L('Uma lista guarda vários valores em ordem, entre colchetes. O primeiro item fica na posição 0 e o -1 é o último. .append() adiciona no fim.','A list holds several values in order, inside square brackets. The first item is at position 0, and -1 is the last. .append() adds to the end.'),code:`frutas = ["maçã", "uva", "kiwi"]\nprint(frutas[0])  # maçã`},qs:[
+  M('out',`frutas = ["maçã", "uva", "kiwi"]\nprint(frutas[1])`,['uva','maçã','kiwi',ERRO],0,L('A posição 1 é o segundo item.','Position 1 is the second item.')),
+  M('out',`frutas = ["maçã", "uva", "kiwi"]\nprint(frutas[-1])`,['kiwi','maçã','uva',ERRO],0,L('-1 conta de trás para frente.','-1 counts from the end.')),
+  T('typ',`print(len([4, 8, 15, 16]))`,'4',L('len() conta os itens da lista.','len() counts the items in the list.')),
+  M('out',`nums = [1, 2]\nnums.append(3)\nprint(nums)`,['[1, 2, 3]','[3, 1, 2]','[1, 2]','3'],0,L('.append() coloca no final.','.append() puts it at the end.')),
+  M('out',`print([1, 2] + [3])`,['[1, 2, 3]','[4, 2]','6',ERRO],0,L('Somar listas junta as duas.','Adding lists joins them.'))]},
+ {id:'u5b',t:L('Repetir com for','Looping with for'),intro:{tx:L('for passa por cada item, um de cada vez. range(3) gera 0, 1 e 2 (para antes do 3). Assim você repete tarefas sem copiar código.','for goes through each item, one at a time. range(3) gives 0, 1 and 2 (it stops before 3). That lets you repeat work without copying code.'),code:`for fruta in ["maçã", "uva"]:\n    print(fruta)`},qs:[
+  M('out',`for i in range(3):\n    print(i)`,['0\n1\n2','1\n2\n3','0\n1\n2\n3','3'],0,L('range(3) começa no 0 e para antes do 3.','range(3) starts at 0 and stops before 3.')),
+  T('typ',`total = 0\nfor n in [2, 3, 5]:\n    total = total + n\nprint(total)`,'10',L('0 + 2 + 3 + 5 = 10.','0 + 2 + 3 + 5 = 10.')),
+  B(L('Monte a linha que percorre a lista frutas','Build the line that loops over the list frutas'),['for','fruta','in','frutas',':'],['of','='],L('for, o nome do item, in, a lista e dois-pontos.','for, the item name, in, the list, and a colon.')),
+  M('out',`print(list(range(2, 5)))`,['[2, 3, 4]','[2, 3, 4, 5]','[2, 5]','[3, 4, 5]'],0,L('Começa no 2 e para antes do 5.','Starts at 2 and stops before 5.')),
+  M('out',`for letra in "oi":\n    print(letra)`,['o\ni','oi','"oi"','o i'],0,L('for também percorre texto, letra por letra.','for also walks through text, one letter at a time.'))]}]},
+{c:'#2f8a4c',f:'#fff',t:L('Dicionários','Dictionaries'),d:L('chaves, valores e consultas','keys, values and lookups'),ls:[
+ {id:'u6a',t:L('Chave e valor','Key and value'),intro:{tx:L('Um dicionário liga cada chave a um valor, como um contato na agenda. Usa chaves {} e dois-pontos. Para ler, coloque a chave entre colchetes.','A dictionary links each key to a value, like a contact in a phone book. It uses braces {} and colons. To read a value, put the key in square brackets.'),code:`pessoa = {"nome": "Ana", "idade": 30}\nprint(pessoa["nome"])  # Ana`},qs:[
+  M('out',`pessoa = {"nome": "Ana", "idade": 30}\nprint(pessoa["idade"])`,['30','"idade"','Ana',ERRO],0,L('A chave "idade" leva ao valor 30.','The key "idade" leads to the value 30.')),
+  M(L('Qual cria um dicionário corretamente?','Which one creates a dictionary correctly?'),null,['{"a": 1}','["a": 1]','("a" = 1)','{"a" = 1}'],0,L('Chaves {} por fora e dois-pontos entre chave e valor.','Braces {} outside and a colon between key and value.')),
+  B(L('Monte o código que lê o nome de pessoa','Build the code that reads the name from pessoa'),['pessoa','[','"nome"',']'],['(','.nome'],L('Variável, colchete, chave entre aspas, colchete.','Variable, bracket, key in quotes, bracket.')),
+  M('out',`pessoa = {"nome": "Ana", "idade": 30}\npessoa["cidade"] = "Recife"\nprint(len(pessoa))`,['3','2','1',ERRO],0,L('Atribuir a uma chave nova adiciona um par.','Assigning to a new key adds a pair.')),
+  M('out',`d = {"a": 1}\nd["a"] = 5\nprint(d)`,["{'a': 5}","{'a': 1}","{'a': 1, 'a': 5}",'5'],0,L('Chaves não se repetem: a que já existe recebe o novo valor.','Keys never repeat: the existing key gets the new value.'))]},
+ {id:'u6b',t:L('Explorar dicionários','Exploring dictionaries'),intro:{tx:L('Use in para saber se uma chave existe, .get() para ler sem erro quando ela falta e .items() no for para pegar chave e valor juntos.','Use in to check whether a key exists, .get() to read without an error when it is missing, and .items() in a for to get key and value together.'),code:`estoque = {"maçã": 3, "uva": 0}\nfor fruta, qtd in estoque.items():\n    print(fruta, qtd)`},qs:[
+  M('out',`estoque = {"maçã": 3}\nestoque["maçã"] += 2\nprint(estoque["maçã"])`,['5','3','2','32'],0,L('+= 2 soma 2 ao valor atual.','+= 2 adds 2 to the current value.')),
+  M('out',`print("uva" in {"maçã": 3})`,['False','True','0',ERRO],0,L('in procura entre as chaves.','in looks among the keys.')),
+  T('typ',`d = {"a": 1, "b": 2}\nprint(d.get("c", 0))`,'0',L('.get() devolve o valor padrão quando a chave não existe.','.get() returns the default when the key does not exist.')),
+  M('out',`for k, v in {"x": 1, "y": 2}.items():\n    print(k, v)`,['x 1\ny 2','x\ny','1\n2',"('x', 1)"],0,L('.items() entrega chave e valor a cada volta.','.items() gives key and value on each loop.')),
+  M(L('O que acontece aqui?','What happens here?'),`notas = {"Ana": 9}\nprint(notas["Zé"])`,['KeyError','None','0','Zé'],0,L('Chave que não existe dá KeyError. Use .get() para evitar.','A missing key raises KeyError. Use .get() to avoid it.'))]}]},
+{c:'#d14a8b',f:'#fff',t:L('Funções','Functions'),d:L('def, return e parâmetros','def, return and parameters'),ls:[
+ {id:'u7a',t:L('def e return','def and return'),intro:{tx:L('Uma função é uma receita com nome: você escreve uma vez com def e usa quantas vezes quiser. return devolve o resultado para quem chamou.','A function is a named recipe: write it once with def and use it as often as you like. return sends the result back to the caller.'),code:`def dobro(x):\n    return x * 2\n\nprint(dobro(4))  # 8`},qs:[
+  M('out',`def dobro(x):\n    return x * 2\nprint(dobro(5))`,['10','5','x * 2','dobro'],0,L('A função recebe 5 e devolve 5 * 2.','The function gets 5 and returns 5 * 2.')),
+  B(L('Monte a primeira linha da função soma, que recebe a e b','Build the first line of a function soma that takes a and b'),['def','soma','(','a',',','b',')',':'],['function','return'],L('def, nome, parâmetros entre parênteses e dois-pontos.','def, the name, parameters in parentheses, and a colon.')),
+  M(L('Qual palavra devolve um valor da função?','Which word sends a value back from a function?'),null,['return','print','def','give'],0,L('print só mostra na tela; return devolve o valor para ser usado depois.','print only shows it; return hands the value back to be used.')),
+  T('typ',`def area(l, a):\n    return l * a\nprint(area(3, 4))`,'12',L('3 vezes 4.','3 times 4.')),
+  M('out',`def oi():\n    print("oi")\nx = oi()\nprint(x)`,['oi\nNone','oi','None','oi\noi'],0,L('A função mostra "oi", mas sem return ela devolve None.','The function prints "oi", but without return it gives back None.'))]},
+ {id:'u7b',t:L('Parâmetros','Parameters'),intro:{tx:L('Parâmetros podem ter valor padrão, usado quando ninguém passa nada. Você também pode passar pelo nome, o que deixa o código mais claro.','Parameters can have a default value, used when nothing is passed. You can also pass them by name, which makes code clearer.'),code:`def saudar(nome, saudacao="Oi"):\n    return f"{saudacao}, {nome}!"\n\nprint(saudar("Ana"))         # Oi, Ana!\nprint(saudar("Ana", "Olá"))  # Olá, Ana!`},qs:[
+  M('out',`def saudar(nome, s="Oi"):\n    return f"{s}, {nome}"\nprint(saudar("Bia"))`,['Oi, Bia','Bia, Oi',', Bia',ERRO],0,L('s não foi passado, então vale o padrão "Oi".','s was not passed, so the default "Oi" is used.')),
+  M('out',`def potencia(b, e=2):\n    return b ** e\nprint(potencia(3, e=3))`,['27','9','6','3'],0,L('** é potência: 3 elevado a 3.','** is power: 3 to the 3rd.')),
+  M('out',`def media(lista):\n    return sum(lista) / len(lista)\nprint(media([4, 6, 8]))`,['6.0','6','18','3'],0,L('sum dá 18, len dá 3, e / sempre gera float.','sum is 18, len is 3, and / always gives a float.')),
+  T('typ',`def maior(a, b):\n    if a > b:\n        return a\n    return b\nprint(maior(7, 9))`,'9',L('7 não é maior que 9, então a função devolve b.','7 is not greater than 9, so the function returns b.'))]}]},
+{c:'#f0a020',f:'#2b1a00',t:L('Pacotes','Packages'),d:L('o que são, pip, import e quem faz o quê','what they are, pip, import and who does what'),ls:[
+ {id:'u8a',t:L('pip e import','pip and import'),intro:{tx:L('Pacotes são código pronto que outras pessoas escreveram. Você instala uma vez no terminal com pip e traz para o seu programa com import. Quase todos ganham um apelido curto com as.','Packages are ready-made code written by other people. Install once in the terminal with pip, then bring it into your program with import. Most get a short nickname with as.'),code:`# no terminal: pip install pandas\nimport pandas as pd\nimport numpy as np`},qs:[
+  M(L('Onde se instala um pacote?','Where do you install a package?'),null,[L('No terminal, com pip install','In the terminal, with pip install'),L('Dentro do print()','Inside print()'),L('Com def','With def'),L('Não precisa instalar nada','Nothing needs installing')],0,L('pip baixa e instala. O import só usa o que já está instalado.','pip downloads and installs. import only uses what is already installed.')),
+  B(L('Importe o pandas com o apelido pd','Import pandas with the nickname pd'),['import','pandas','as','pd'],['from','='],L('import, nome do pacote, as e o apelido.','import, the package name, as, and the nickname.')),
+  M(L('Depois de import numpy as np, como chamar a função mean?','After import numpy as np, how do you call the mean function?'),null,['np.mean(x)','numpy(mean)','mean.np(x)','import mean'],0,L('Apelido, ponto e o nome da função.','Nickname, a dot, and the function name.')),
+  M(L('Qual apelido todo mundo usa para o pandas?','What nickname does everyone use for pandas?'),null,['pd','pa','pnd','pan'],0,L('É convenção: np para NumPy, pd para pandas, plt para Matplotlib, sns para Seaborn e pl para Polars.','It is a convention: np for NumPy, pd for pandas, plt for Matplotlib, sns for Seaborn and pl for Polars.'))]},
+ {id:'u8b',t:L('Mapa dos pacotes','Package map'),intro:{tx:L('Cada pacote tem um papel. NumPy: contas rápidas com muitos números. pandas: tabelas, como planilhas. Matplotlib: qualquer gráfico. Seaborn: gráficos estatísticos com pouco código. Polars: tabelas como o pandas, só que muito mais rápido. scikit-learn: modelos de machine learning.','Each package has a role. NumPy: fast math on lots of numbers. pandas: tables, like spreadsheets. Matplotlib: any chart. Seaborn: statistical charts with little code. Polars: tables like pandas, only much faster. scikit-learn: machine learning models.'),code:`import numpy as np               # números\nimport pandas as pd              # tabelas\nimport matplotlib.pyplot as plt  # gráficos\nimport seaborn as sns            # gráficos estatísticos\nimport polars as pl              # tabelas rápidas`},qs:[
+  M(L('Você quer abrir uma planilha CSV e filtrar linhas. Qual pacote?','You want to open a CSV spreadsheet and filter rows. Which package?'),null,['pandas','Matplotlib','NumPy','Seaborn'],0,L('pandas é o pacote das tabelas.','pandas is the table package.')),
+  M(L('Você quer desenhar um gráfico de linha, peça por peça. Qual pacote?','You want to draw a line chart, piece by piece. Which package?'),null,['Matplotlib','pandas','Polars','pip'],0,L('Matplotlib desenha qualquer gráfico.','Matplotlib draws any chart.')),
+  M(L('Você precisa fazer contas com 1 milhão de números de uma vez. Qual pacote?','You need to do math on 1 million numbers at once. Which package?'),null,['NumPy','Seaborn','Matplotlib','pip'],0,L('NumPy faz contas em arrays inteiros de uma vez.','NumPy does math on whole arrays at once.')),
+  M(L('Sua tabela é enorme e o pandas ficou lento. O que tentar?','Your table is huge and pandas got slow. What do you try?'),null,['Polars','Seaborn','Matplotlib','NumPy'],0,L('Polars foi feito para ser rápido em tabelas grandes.','Polars was built to be fast on large tables.')),
+  M(L('Qual pacote faz um gráfico estatístico bonito em uma linha?','Which package makes a nice statistical chart in one line?'),null,['Seaborn','NumPy','Polars','pip'],0,L('Seaborn funciona em cima do Matplotlib e já vem com bom visual.','Seaborn sits on top of Matplotlib and looks good by default.'))]}]},
+{c:'#4d77cf',f:'#fff',t:L('NumPy','NumPy'),d:L('contas com muitos números de uma vez','math on many numbers at once'),ls:[
+ {id:'u9a',t:L('Arrays','Arrays'),intro:{tx:L('O NumPy guarda números num array. A grande vantagem: uma conta vale para todos os itens de uma vez, sem precisar de for.','NumPy stores numbers in an array. The big win: one operation applies to every item at once, no for loop needed.'),code:`import numpy as np\nv = np.array([1, 2, 3])\nprint(v * 10)  # [10 20 30]`},qs:[
+  M('out',`v = np.array([1, 2, 3])\nprint(v * 2)`,['[2 4 6]','[1 2 3 1 2 3]','12','[1, 2, 3, 1, 2, 3]'],0,L('No array, * multiplica cada item. Numa lista comum, * repetiria a lista.','In an array, * multiplies each item. On a plain list, * would repeat the list.')),
+  M('out',`v = np.array([2, 4, 6])\nprint(v.mean())`,['4.0','12','6','2'],0,L('.mean() é a média: 12 dividido por 3.','.mean() is the average: 12 divided by 3.')),
+  M('out',`a = np.array([1, 2])\nb = np.array([10, 20])\nprint(a + b)`,['[11 22]','[1 2 10 20]','33','[11, 22]'],0,L('Soma item com item, na mesma posição.','Adds item to item, position by position.')),
+  M('out',`v = np.array([1, 5, 9])\nprint(v.max())`,['9','1','15','5'],0,L('.max() devolve o maior valor.','.max() returns the largest value.')),
+  T('typ',`v = np.array([3, 8, 1])\nprint(v.sum())`,'12',L('3 + 8 + 1.','3 + 8 + 1.'))]}]},
+{c:'#150458',f:'#fff',t:L('pandas','pandas'),d:L('tabelas como planilhas','tables like spreadsheets'),ls:[
+ {id:'u10a',t:L('DataFrame','DataFrame'),intro:{tx:L('No pandas, uma tabela é um DataFrame: linhas e colunas com nome, como uma planilha. pd.read_csv() abre um arquivo e .head() mostra as primeiras linhas.','In pandas, a table is a DataFrame: rows and named columns, like a spreadsheet. pd.read_csv() opens a file and .head() shows the first rows.'),code:`import pandas as pd\ndf = pd.DataFrame({\n    "cidade": ["Recife", "Natal"],\n    "voos": [120, 80]\n})\nprint(df["voos"].sum())  # 200`},qs:[
+  M(L('Qual função abre um arquivo CSV?','Which function opens a CSV file?'),null,['pd.read_csv("dados.csv")','pd.open("dados.csv")','print("dados.csv")','pd.csv()'],0,L('read_csv lê o arquivo e devolve um DataFrame.','read_csv reads the file and returns a DataFrame.')),
+  M(L('Como pegar só a coluna cidade?','How do you get just the cidade column?'),null,['df["cidade"]','df(cidade)','df.get[cidade]','cidade.df'],0,L('Nome da coluna entre colchetes, como num dicionário.','Column name in square brackets, like a dictionary.')),
+  M('out',`df = pd.DataFrame({"voos": [120, 80]})\nprint(df["voos"].sum())`,['200','120','[120, 80]','2'],0,L('.sum() soma a coluna inteira.','.sum() adds up the whole column.')),
+  M(L('O que df.head() mostra?','What does df.head() show?'),null,[L('As primeiras linhas','The first rows'),L('Os nomes dos pacotes','Package names'),L('Só a última linha','Only the last row'),L('Um gráfico','A chart')],0,L('head mostra o começo da tabela (5 linhas por padrão).','head shows the start of the table (5 rows by default).')),
+  T('typ',`df = pd.DataFrame({"x": [1, 2, 3]})\nprint(len(df))`,'3',L('len() conta as linhas.','len() counts the rows.'))]},
+ {id:'u10b',t:L('Filtrar e agrupar','Filter and group'),intro:{tx:L('Para filtrar, escreva a condição dentro dos colchetes. Para resumir por grupo, use groupby: ele junta as linhas iguais e calcula algo para cada grupo.','To filter, put the condition inside the brackets. To summarise by group, use groupby: it gathers matching rows and computes something for each group.'),code:`grandes = df[df["voos"] > 100]\npor_uf = df.groupby("uf")["voos"].sum()`},qs:[
+  M(L('Como ficar só com as linhas em que atraso é maior que 30?','How do you keep only rows where atraso is above 30?'),null,['df[df["atraso"] > 30]','df["atraso" > 30]','df.atraso(30)','if df > 30'],0,L('A condição gera True/False por linha e os colchetes ficam com as True.','The condition gives True/False per row and the brackets keep the True ones.')),
+  M('out',`df = pd.DataFrame({"voos": [50, 150, 200]})\nprint(len(df[df["voos"] > 100]))`,['2','1','3','350'],0,L('150 e 200 passam de 100.','150 and 200 are above 100.')),
+  M(L('Para somar voos por estado, use:','To sum flights by state, use:'),null,['df.groupby("uf")["voos"].sum()','df.sum("uf")','df["uf"] + df["voos"]','df.group("voos")'],0,L('Agrupe por uf, escolha a coluna e diga o cálculo.','Group by uf, pick the column, and name the calculation.')),
+  M('out',`df = pd.DataFrame({"uf": ["PE", "PE", "RN"], "voos": [1, 2, 5]})\nprint(df.groupby("uf")["voos"].sum()["PE"])`,['3','1','5','8'],0,L('As duas linhas de PE somam 1 + 2.','The two PE rows add up to 1 + 2.'))]}]},
+{c:'#11829b',f:'#fff',t:L('Gráficos','Charts'),d:L('Matplotlib e Seaborn','Matplotlib and Seaborn'),ls:[
+ {id:'u11a',t:L('Matplotlib e Seaborn','Matplotlib and Seaborn'),intro:{tx:L('O Matplotlib desenha qualquer gráfico, peça por peça: plt.plot() faz linha, plt.bar() faz barras, plt.show() mostra. O Seaborn é construído em cima dele e faz gráficos estatísticos com uma linha, direto de um DataFrame.','Matplotlib draws any chart, piece by piece: plt.plot() for lines, plt.bar() for bars, plt.show() to display. Seaborn is built on top of it and makes statistical charts in one line, straight from a DataFrame.'),code:`import matplotlib.pyplot as plt\nplt.plot([1, 2, 3], [10, 30, 20])\nplt.title("Voos por mês")\nplt.show()`},qs:[
+  B(L('Importe o Matplotlib do jeito de sempre','Import Matplotlib the usual way'),['import','matplotlib.pyplot','as','plt'],['pandas','pd'],L('O módulo usado é matplotlib.pyplot, apelidado de plt.','The module is matplotlib.pyplot, nicknamed plt.')),
+  M(L('Qual comando faz um gráfico de barras no Matplotlib?','Which command makes a bar chart in Matplotlib?'),null,['plt.bar(x, y)','plt.barras(x, y)','pd.bar()','np.bar(x)'],0,L('bar é barra em inglês.','bar is the English word for it.')),
+  M(L('Qual linha coloca um título no gráfico?','Which line adds a chart title?'),null,['plt.title("Voos")','plt.name("Voos")','print("Voos")','plt.head("Voos")'],0,L('title define o título.','title sets the title.')),
+  M(L('Com Seaborn, qual linha desenha um histograma dos atrasos?','With Seaborn, which line draws a histogram of delays?'),null,['sns.histplot(data=df, x="atraso")','sns.hist(df)','plt.seaborn(df)','df.sns()'],0,L('histplot recebe a tabela em data e a coluna em x.','histplot takes the table in data and the column in x.')),
+  M(L('O Seaborn funciona sozinho ou em cima de outro pacote?','Does Seaborn work alone or on top of another package?'),null,[L('Em cima do Matplotlib','On top of Matplotlib'),L('Em cima do Polars','On top of Polars'),L('Sozinho, sem nada','On its own'),L('Em cima do pip','On top of pip')],0,L('Por isso dá para ajustar um gráfico do Seaborn com comandos plt.','That is why you can tweak a Seaborn chart with plt commands.'))]}]},
+{c:'#b8432f',f:'#fff',t:L('Polars','Polars'),d:L('tabelas grandes, rápido','big tables, fast'),ls:[
+ {id:'u12a',t:L('Polars','Polars'),intro:{tx:L('O Polars faz o trabalho do pandas, só que muito mais rápido em tabelas grandes. O estilo é encadear passos, como filter() e group_by(), usando pl.col() para falar de uma coluna.','Polars does the job of pandas, only much faster on large tables. The style is to chain steps such as filter() and group_by(), using pl.col() to refer to a column.'),code:`import polars as pl\ndf = pl.read_csv("voos.csv")\n(df.filter(pl.col("atraso") > 30)\n   .group_by("uf")\n   .agg(pl.len()))`},qs:[
+  B(L('Importe o Polars com o apelido pl','Import Polars with the nickname pl'),['import','polars','as','pl'],['pd','from'],L('import, polars, as e pl.','import, polars, as, and pl.')),
+  M(L('Qual a principal vantagem do Polars sobre o pandas?','What is the main advantage of Polars over pandas?'),null,[L('Velocidade em tabelas grandes','Speed on large tables'),L('Faz gráficos','It draws charts'),L('Não precisa instalar','No install needed'),L('Substitui o Python','It replaces Python')],0,L('Ele usa todos os núcleos do processador e só calcula o necessário.','It uses every CPU core and computes only what is needed.')),
+  M(L('Como o Polars se refere a uma coluna dentro de filter()?','How does Polars refer to a column inside filter()?'),null,['pl.col("atraso")','col.atraso','atraso()','pl["atraso"]'],0,L('pl.col("nome") aponta para a coluna.','pl.col("name") points to the column.')),
+  M(L('No Polars, agrupar se escreve:','In Polars, grouping is written:'),null,['group_by("uf")','groupby("uf")','agrupar("uf")','by.group("uf")'],0,L('No Polars é group_by, com sublinhado; no pandas é groupby, tudo junto.','In Polars it is group_by, with an underscore; in pandas it is groupby, one word.'))]}]}
+];
+const UI={pt:{sub:'Do primeiro print aos pacotes de dados, uma lição por vez.',of:'de',lessons:'lições concluídas',unit:'Unidade',start:'Começar',lock:'Termine a lição anterior para liberar esta.',newIdea:'Nova ideia',got:'Entendi',check:'Verificar',cont:'Continuar',right:['Isso aí!','Mandou bem!','Perfeito!','Boa!'],wrong:'Quase!',ans:'Resposta certa:',typeHere:'Digite aqui',tap:'Toque nos blocos na ordem certa',done:'Lição completa!',doneTx:'Cada lição feita deixa a próxima liberada.',fail:'Acabaram os corações',failTx:'Sem problema: revise a ideia e tente de novo.',retry:'Tentar de novo',back:'Voltar à trilha',xp:'XP',acc:'Acertos',streak:'Sequência',soon:'Próxima fase: código de verdade',soonTx:'Na trilha Python para dados você escreve e roda código no navegador, com dados reais da ANAC e do comércio exterior.',reset:'Apagar progresso',resetQ:'Toque de novo para apagar tudo',saved:'O progresso fica salvo neste navegador.',quit:'Sair da lição',all:'Trilha completa! Pratique de novo quando quiser.',welT:'Crie sua conta e não perca a trilha',welTx:'Entre com o GitHub: é de graça e leva um clique. Suas lições, seu XP e sua sequência ficam guardados na sua conta, em qualquer aparelho.',withGh:'Entrar com GitHub',withGo:'Entrar com Google',priv:'Guardamos só o seu progresso no jogo.',units:'12 unidades, 21 lições',loading:'Carregando sua trilha…',cloud:'Progresso salvo na sua conta',logout:'Sair',offline:'Sem conexão com a conta agora: o progresso fica neste aparelho e sobe quando voltar.'},
+en:{sub:'From your first print to the data packages, one lesson at a time.',of:'of',lessons:'lessons done',unit:'Unit',start:'Start',lock:'Finish the previous lesson to unlock this one.',newIdea:'New idea',got:'Got it',check:'Check',cont:'Continue',right:['Nice!','Well done!','Perfect!','Great!'],wrong:'Almost!',ans:'Correct answer:',typeHere:'Type here',tap:'Tap the blocks in the right order',done:'Lesson complete!',doneTx:'Every lesson you finish unlocks the next one.',fail:'Out of hearts',failTx:'No problem: review the idea and try again.',retry:'Try again',back:'Back to the trail',xp:'XP',acc:'Accuracy',streak:'Streak',soon:'Next stage: real code',soonTx:'In the Python for data trail you write and run code in the browser, with real Brazilian aviation and trade data.',reset:'Reset progress',resetQ:'Tap again to erase everything',saved:'Progress is saved in this browser.',quit:'Leave lesson',all:'Trail complete! Practise again any time.',welT:'Create your account and keep your trail',welTx:'Sign in with GitHub: it is free and takes one click. Your lessons, XP and streak are saved to your account, on any device.',withGh:'Sign in with GitHub',withGo:'Sign in with Google',priv:'We only store your progress in the game.',units:'12 units, 21 lessons',loading:'Loading your trail…',cloud:'Progress saved to your account',logout:'Sign out',offline:'Cannot reach your account right now: progress stays on this device and syncs when it is back.'}};
+const I={heart:'<svg viewBox="0 0 24 24" class="ic"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.5 1.1 4.3 2.4.8-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="#ef5a45"/></svg>',
+flame:'<svg viewBox="0 0 24 24" class="ic"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.3-5 .2 1.8 1 2.8 2 3 .3-3.2-.6-6.2.7-9z" fill="#ff8a1f"/><path d="M12 13c.6 1.6 2.2 2.3 2.2 4.2a2.2 2.2 0 0 1-4.4 0c0-1.3.9-2 2.2-4.2z" fill="#ffd43b"/></svg>',
+star:'<svg viewBox="0 0 24 24" class="ic"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd43b" stroke="#d9a300" stroke-width="1.2" stroke-linejoin="round"/></svg>',
+check:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+lock:'<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>',
+play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+gh:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg>',
+x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>'};
+const snake=mood=>{const sad=mood==='sad',b='M24 98 C24 76 100 90 98 66 C96 46 34 58 38 40';return `<svg viewBox="0 0 120 120" class="snake" aria-hidden="true"><ellipse cx="62" cy="110" rx="42" ry="6" fill="#000" opacity=".14"/><path d="${b}" fill="none" stroke="#2b5f8e" stroke-width="20" stroke-linecap="round"/><path d="${b}" fill="none" stroke="#ffd43b" stroke-width="20" stroke-dasharray="5 15"/><path d="M28 94 C32 80 92 88 91 68" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="4" stroke-linecap="round"/><ellipse cx="43" cy="32" rx="24" ry="19" fill="#3776ab"/><ellipse cx="38" cy="22" rx="12" ry="4.5" fill="#fff" opacity=".2"/><circle cx="34" cy="29" r="7" fill="#fff"/><circle cx="52" cy="29" r="7" fill="#fff"/><circle cx="35.5" cy="${sad?31:30}" r="3.6" fill="#13242e"/><circle cx="53.5" cy="${sad?31:30}" r="3.6" fill="#13242e"/><circle cx="27" cy="39" r="3.5" fill="#ff8fa3" opacity=".75"/><circle cx="59" cy="39" r="3.5" fill="#ff8fa3" opacity=".75"/><path d="${sad?'M36 45 Q43 39 50 45':'M35 40 Q43 47 51 40'}" fill="none" stroke="#13242e" stroke-width="2.6" stroke-linecap="round"/>${sad?'':'<path d="M43 45 v6 l-3 3 M43 51 l3 3" stroke="#e5483a" stroke-width="2" fill="none" stroke-linecap="round"/>'}</svg>`};
+
+const ALL=[];UNITS.forEach((u,ui)=>u.ls.forEach(l=>ALL.push(Object.assign(l,{u,ui,g:ALL.length}))));
+// Cadastro e progresso na nuvem (Supabase). Vazio = o jogo funciona só com o progresso local.
+// A chave aqui é a "anon"/"publishable", feita para ficar no navegador. Nunca use a service_role.
+const NUVEM={url:'https://mssudkzjvzbbdnlwnxso.supabase.co',chave:'sb_publishable_PSiSjHw3-xnuczAaKUvrOg_B0oe5wuR',provedores:['github']};
+const usaNuvem=!!(NUVEM.url&&NUVEM.chave);
+const KEY='trilha-python-v1';
+let S={lang:'pt',done:{},xp:0,streak:0,last:''},R=null,resetArm=false,sb=null,U=null,auth=usaNuvem?'carregando':'off',nuvemT;
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t=k=>UI[S.lang][k];
+const tr=x=>Array.isArray(x)?x[S.lang==='pt'?0:1]:(P[x]?tr(P[x]):x);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const dstr=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+const today=()=>dstr(new Date());
+const yest=()=>{const d=new Date();d.setDate(d.getDate()-1);return dstr(d)};
+const liveStreak=()=>(S.last===today()||S.last===yest())?S.streak:0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(sb&&U){clearTimeout(nuvemT);nuvemT=setTimeout(enviar,600)}};
+async function enviar(){if(!sb||!U)return;const {error}=await sb.from('progresso').upsert({user_id:U.id,dados:S,atualizado:new Date().toISOString()});if(error)toast(t('offline'))}
+const dnum=x=>{if(!x)return 0;const [y,m,d]=x.split('-').map(Number);return y*10000+m*100+d};
+function juntar(a,b){if(!b||typeof b!=='object')return a;const done=Object.assign({},b.done||{},a.done||{});const na=dnum(a.last),nb=dnum(b.last);const w=na>nb?a:nb>na?b:((a.streak||0)>=(b.streak||0)?a:b);return {lang:a.lang,done,xp:Math.max(a.xp||0,b.xp||0),streak:w.streak||0,last:w.last||''}}
+const carregarLib=()=>new Promise((ok,no)=>{if(window.supabase)return ok();const el=document.createElement('script');el.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js';el.onload=ok;el.onerror=no;document.head.appendChild(el)});
+async function conectar(){
+  try{await carregarLib();sb=window.supabase.createClient(NUVEM.url,NUVEM.chave);
+    const {data}=await sb.auth.getSession();await entrou(data.session);
+    sb.auth.onAuthStateChange((ev,ses)=>{if(ev==='SIGNED_OUT'){U=null;auth='fora';render()}else if(ses&&(!U||U.id!==ses.user.id))entrou(ses)});
+  }catch(e){sb=null;auth='off';render();toast(t('offline'))}
+}
+async function entrou(ses){
+  if(!ses){U=null;auth='fora';render();return}
+  U=ses.user;auth='dentro';
+  const {data,error}=await sb.from('progresso').select('dados').eq('user_id',U.id).maybeSingle();
+  if(error)toast(t('offline'));S=juntar(S,data&&data.dados);save();render();
+}
+function entrar(p){if(!sb)return;sb.auth.signInWithOAuth({provider:p,options:{redirectTo:location.origin+location.pathname}})}
+async function sair(){clearTimeout(nuvemT);if(sb&&U)await enviar();U=null;S={lang:S.lang,done:{},xp:0,streak:0,last:''};save();auth='fora';if(sb)await sb.auth.signOut();render()}
+const nomeU=()=>U?(U.user_metadata&&(U.user_metadata.user_name||U.user_metadata.name))||U.email||'':'';
+const cur=()=>ALL.findIndex(l=>!S.done[l.id]);
+const norm=s=>String(s).trim().replace(/\s+/g,' ').replace(/^['"](.*)['"]$/,'$1');
+function hl(src){const re=/(#.*$)|(f?"[^"\n]*"|'[^'\n]*')|\b(if|elif|else|for|in|and|or|not|True|False|None|while|def|return|import|as|from)\b|\b(print|type|len|int|float|str|range|list|sum)\b|\b(\d+(?:\.\d+)?)\b/gm;let out='',i=0;src.replace(re,(m,c,s,k,b,n,off)=>{out+=esc(src.slice(i,off));out+=`<span class="${c?'cm':s?'st':k?'kw':b?'bi':'nu'}">${esc(m)}</span>`;i=off+m.length;return m});return out+esc(src.slice(i))}
+const codeBlock=c=>c?`<pre class="code"><code>${hl(c)}</code></pre>`:'';
+const optHtml=o=>Array.isArray(o)?`<span>${esc(tr(o))}</span>`:`<code>${esc(o)}</code>`;
+
+function topBar(){const pt=S.lang==='pt';return `<header class="top"><div class="wrap"><a class="brand" href="/python/" title="Python para dados">Trilha <span>Python</span></a><div class="stat" title="${t('streak')}">${I.flame}${liveStreak()}</div><div class="stat" title="XP">${I.star}${S.xp}</div><div class="lang" role="group" aria-label="Idioma / Language"><button data-act="lang" data-v="pt" aria-pressed="${pt}">PT</button><button data-act="lang" data-v="en" aria-pressed="${!pt}">EN</button></div>${U&&U.user_metadata&&U.user_metadata.avatar_url?`<img class="ava" src="${esc(U.user_metadata.avatar_url)}" alt="${esc(nomeU())}" title="${esc(nomeU())}">`:''}</div></header>`}
+
+function renderMap(){
+  const c=cur(),n=ALL.filter(l=>S.done[l.id]).length,OFF=[0,54,82,54,0,-54,-82,-54];
+  let h=topBar()+`<section class="hero"><div class="wrap"><div><h1>${S.lang==='pt'?'Python do zero':'Python from zero'}</h1><p>${t('sub')}</p><div class="meter"><i style="width:${n/ALL.length*100}%"></i></div><div class="small">${n} ${t('of')} ${ALL.length} ${t('lessons')}</div></div>${snake()}</div></section><main class="wrap">`;
+  if(c===-1)h+=`<p class="small" style="margin-top:20px">${t('all')}</p>`;
+  UNITS.forEach((u,ui)=>{
+    h+=`<div class="unit" style="--u:${u.c};background:${u.c};color:${u.f}"><small>${t('unit')} ${ui+1}</small><h2>${esc(tr(u.t))}</h2><p>${esc(tr(u.d))}</p></div><div class="path">`;
+    u.ls.forEach(l=>{const done=S.done[l.id],isCur=l.g===c,lock=c!==-1&&l.g>c;
+      h+=`<div class="stop${isCur?' cur':''}" style="transform:translateX(${OFF[l.g%8]}px)">${isCur?`<span class="bub">${t('start')}</span>`:''}<button class="node${done?' done':''}${lock?' lock':''}" style="--u:${u.c};--uf:${u.f}" data-act="open" data-g="${l.g}" aria-label="${esc(tr(l.t))}">${done?I.check:lock?I.lock:I.play}</button><span class="lbl">${esc(tr(l.t))}</span></div>`});
+    h+='</div>'});
+  h+=`<a class="soon" href="/python/"><div class="node" style="--u:#3776ab;--uf:#fff;width:64px;height:60px">${I.play}</div><div><h3>${t('soon')}</h3><div>${t('soonTx')}</div></div></a><div class="foot"><span>${U?`${t('cloud')} (${esc(nomeU())}) · <button class="link" data-act="sair">${t('logout')}</button>`:t('saved')}</span><button class="link" data-act="reset">${resetArm?t('resetQ'):t('reset')}</button></div></main>`;
+  app.innerHTML=h;
+}
+
+function startLesson(g){const l=ALL[g];R={l,q:[{intro:1}].concat(l.qs.map(q=>({q}))),total:l.qs.length+1,n:0,hearts:3,wrong:0};prep();render();window.scrollTo(0,0)}
+function prep(){const it=R.q[0];Object.assign(R,{sel:null,txt:'',built:[],phase:'ask',ok:null});if(it&&it.q){if(it.q.k==='mc')R.ord=shuffle(it.q.opts.map((_,i)=>i));if(it.q.k==='bd')R.bank=shuffle(it.q.ans.concat(it.q.extra))}}
+function canCheck(){const q=R.q[0].q;if(!q)return true;return q.k==='mc'?R.sel!==null:q.k==='tx'?R.txt.trim()!=='':R.built.length>0}
+function answerText(q){return q.k==='mc'?(Array.isArray(q.opts[q.a])?tr(q.opts[q.a]):q.opts[q.a]):q.k==='tx'?q.ans:q.ans.join(' ')}
+function check(){const q=R.q[0].q;let ok;if(q.k==='mc')ok=R.sel===q.a;else if(q.k==='tx')ok=norm(R.txt)===norm(q.ans);else ok=R.built.map(i=>R.bank[i]).join(' ')===q.ans.join(' ');R.phase='fb';R.ok=ok;R.praise=t('right')[Math.floor(Math.random()*4)];if(!ok){R.hearts--;R.wrong++}render()}
+function next(){const it=R.q[0];
+  if(it.intro||R.ok){R.q.shift();R.n++}else if(R.hearts<=0){R.fail=true;render();return}else R.q.push(R.q.shift());
+  if(!R.q.length){finish();return}prep();render();window.scrollTo(0,0)}
+function finish(){const id=R.l.id,first=!S.done[id],gain=first?10+(R.wrong?0:5):5;S.xp+=gain;S.done[id]=true;
+  const d=today();if(S.last!==d){S.streak=S.last===yest()?S.streak+1:1;S.last=d}save();
+  const nq=R.l.qs.length;R.end={gain,acc:Math.round(100*nq/(nq+R.wrong))};render();confetti()}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('div');c.className='conf';const cols=['#3776ab','#ffd43b','#e8603c','#13958f','#7356d1'];
+  c.innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${Math.random()*.6}s;animation-duration:${1.6+Math.random()}s"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}
+
+function renderLesson(){
+  const head=`<div class="wrap lhead"><button class="xbtn" data-act="quit" aria-label="${t('quit')}">${I.x}</button><div class="track"><i style="width:${R.n/R.total*100}%"></i></div><div class="stat">${I.heart}${R.hearts}</div></div>`;
+  if(R.end){app.innerHTML=`<div class="lesson"><div class="wrap center">${snake()}<h2>${t('done')}</h2><p>${t('doneTx')}</p><div class="tiles"><div class="tile"><b>${I.star}+${R.end.gain}</b><span>${t('xp')}</span></div><div class="tile"><b>${R.end.acc}%</b><span>${t('acc')}</span></div><div class="tile"><b>${I.flame}${liveStreak()}</b><span>${t('streak')}</span></div></div><div class="btns"><button class="btn" data-act="home" autofocus>${t('cont')}</button></div></div></div>`;return}
+  if(R.fail){app.innerHTML=`<div class="lesson">${head}<div class="wrap center">${snake('sad')}<h2>${t('fail')}</h2><p>${t('failTx')}</p><div class="btns"><button class="btn" data-act="retry">${t('retry')}</button><button class="btn alt" data-act="home">${t('back')}</button></div></div></div>`;return}
+  const it=R.q[0];let body='',main='',bar='';
+  if(it.intro){const x=R.l.intro;body=`<span class="kicker">${I.star}${t('newIdea')}</span><h2>${esc(tr(R.l.t))}</h2><div class="intro">${snake()}<div class="say">${esc(tr(x.tx))}</div></div>${codeBlock(x.code)}`;main=`<button class="btn" data-act="main">${t('got')}</button>`}
+  else{const q=it.q,fb=R.phase==='fb';body=`<h2>${esc(tr(q.p))}</h2>${codeBlock(q.code)}`;
+    if(q.k==='mc')body+=`<div class="opts">${R.ord.map((oi,n)=>{let cls='';if(fb){if(oi===q.a)cls=' right';else if(oi===R.sel)cls=' wrong'}else if(oi===R.sel)cls=' sel';return `<button class="opt${cls}" data-act="opt" data-i="${oi}" ${fb?'disabled':''}><span class="k">${n+1}</span>${optHtml(q.opts[oi])}</button>`}).join('')}</div>`;
+    if(q.k==='tx')body+=`<input class="field" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t('typeHere')}" value="${esc(R.txt)}" ${fb?'disabled':''}>`;
+    if(q.k==='bd')body+=`<p class="hint">${t('tap')}</p><div class="line">${R.built.map((bi,n)=>`<button class="chip" data-act="unb" data-i="${n}" ${fb?'disabled':''}>${esc(R.bank[bi])}</button>`).join('')}</div><div class="bank">${R.bank.map((tk,i)=>{const used=R.built.includes(i);return `<button class="chip${used?' used':''}" data-act="bank" data-i="${i}" ${used||fb?'disabled':''}>${esc(tk)}</button>`}).join('')}</div>`;
+    if(fb){bar=R.ok?' ok':' bad';main=`<div class="fb"><h3>${R.ok?I.check+R.praise:t('wrong')}</h3>${R.ok?'':`<p>${t('ans')} <code>${esc(answerText(q))}</code></p>`}<p>${esc(tr(q.ex))}</p></div><button class="btn${R.ok?' ok':' bad'}" data-act="main">${t('cont')}</button>`}
+    else main=`<button class="btn" data-act="main" id="go" ${canCheck()?'':'disabled'}>${t('check')}</button>`}
+  app.innerHTML=`<div class="lesson">${head}<div class="wrap lbody">${body}</div><div class="bar${bar}"><div class="wrap">${main}</div></div></div>`;
+  const f=document.getElementById('ans');if(f&&!f.disabled)f.focus();
+}
+function renderBoasVindas(){
+  const pt=S.lang==='pt',lang=`<div class="lang" role="group" aria-label="Idioma / Language"><button data-act="lang" data-v="pt" aria-pressed="${pt}">PT</button><button data-act="lang" data-v="en" aria-pressed="${!pt}">EN</button></div>`;
+  const head=`<header class="top"><div class="wrap"><a class="brand" href="/python/">Trilha <span>Python</span></a>${lang}</div></header>`;
+  if(auth==='carregando'){app.innerHTML=head+`<main class="wrap center">${snake()}<p>${t('loading')}</p></main>`;return}
+  app.innerHTML=head+`<main class="wrap center">${snake()}<h2>${t('welT')}</h2><p>${t('welTx')}</p><div class="pills">${UNITS.map(u=>`<span style="background:${u.c};color:${u.f}">${esc(tr(u.t))}</span>`).join('')}</div><p class="small">${t('units')}</p><div class="btns">${NUVEM.provedores.map(p=>p==='github'?`<button class="btn gh" data-act="entrar" data-v="github">${I.gh}${t('withGh')}</button>`:`<button class="btn alt" data-act="entrar" data-v="${esc(p)}">${p==='google'?t('withGo'):esc(p)}</button>`).join('')}</div><p class="small">${t('priv')}</p></main>`;
+}
+function render(){if(R)renderLesson();else if(auth==='carregando'||auth==='fora')renderBoasVindas();else renderMap();document.documentElement.lang=S.lang==='pt'?'pt-BR':'en'}
+let toastT;function toast(m){let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';document.body.appendChild(el)}el.textContent=m;clearTimeout(toastT);toastT=setTimeout(()=>el.remove(),2200)}
+function main(){if(!R||R.end||R.fail)return;if(R.q[0].intro||R.phase==='fb')next();else if(canCheck())check()}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,i=+b.dataset.i;
+  if(a==='lang'){S.lang=b.dataset.v;save();render()}
+  else if(a==='open'){const g=+b.dataset.g,c=cur();if(c!==-1&&g>c)toast(t('lock'));else startLesson(g)}
+  else if(a==='reset'){if(resetArm){S={lang:S.lang,done:{},xp:0,streak:0,last:''};save();resetArm=false}else{resetArm=true;setTimeout(()=>{if(resetArm){resetArm=false;if(!R)render()}},4000)}render()}
+  else if(a==='quit'||a==='home'){R=null;render();window.scrollTo(0,0)}
+  else if(a==='retry')startLesson(R.l.g);
+  else if(a==='main')main();
+  else if(a==='entrar')entrar(b.dataset.v);
+  else if(a==='sair')sair();
+  else if(a==='opt'){R.sel=i;render()}
+  else if(a==='bank'){R.built.push(i);render()}
+  else if(a==='unb'){R.built.splice(i,1);render()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='ans'&&R){R.txt=e.target.value;const g=document.getElementById('go');if(g)g.disabled=!canCheck()}});
+document.addEventListener('keydown',e=>{if(!R)return;if(e.key==='Enter'){e.preventDefault();if(R.end||R.fail){R.end?(R=null,render()):startLesson(R.l.g);return}main()}
+  else if(e.key==='Escape'){R=null;render()}
+  else if(/^[1-4]$/.test(e.key)&&R.phase==='ask'&&R.q[0].q&&R.q[0].q.k==='mc'&&document.activeElement.id!=='ans'){R.sel=R.ord[+e.key-1];render()}});
+
+function start(d){let x=d&&d.S;if(!x){try{x=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}if(x&&typeof x==='object')S=Object.assign(S,x);render();if(usaNuvem)conectar()}
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
