@@ -440,6 +440,8 @@
     "Cada página de exercício ganhou um título próprio na aba do navegador, gerado a partir do catálogo, para o estudante distinguir os exercícios abertos. Conferido nos 32 exercícios": "Each exercise page now has its own browser-tab title, generated from the catalog, so learners can tell open exercises apart. Checked across all 32 exercises",
     "7 dez 2026": "Dec 7, 2026",
     "aceito": "merged",
+    "A descoberta, o empacotamento e o registro de ferramentas e hooks deixaram de apagar uma cópia antiga do SDK, sem uso desde que ele passou a ser embutido em cada pacote. Aprovado pela mantenedora, que abriu uma issue de continuação a partir da revisão": "Discovering, bundling and registering tools and hooks no longer deletes an old copy of the SDK, unused since the SDK became embedded in each bundle. Approved by the maintainer, who opened a follow-up issue from the review",
+    "10 dez 2026": "Dec 10, 2026",
     "Contribuições": "Contributions",
     "Em projetos de outras pessoas": "To other people’s projects",
     "Correções enviadas a projetos abertos de outras pessoas, revisadas e aceitas por quem os mantém. A ideia é seguir ajudando: escolher um problema real, resolver com testes e deixar o projeto melhor do que encontrei.": "Fixes sent to other people’s open projects, reviewed and accepted by their maintainers. The plan is to keep helping: pick a real problem, solve it with tests and leave the project better than I found it.",
