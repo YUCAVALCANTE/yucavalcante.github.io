@@ -45,11 +45,11 @@ git add -A && git commit -m "Atualiza dados do dashboard" && git push
 
 `voos/dash.js` reproduz, sobre arquivos JSON, a interface `dash` que a página do dashboard espera. Por isso o corpo da página (`dashboard/index.html`) é o mesmo do repositório atrasos-voos-brasil.
 
-## Jogo Trilha Python (`/python/jogo/`)
+## Jogo Coral.py (`/python/jogo/`)
 
-Um jogo de lições curtas (estilo app de idiomas), do `print` aos pacotes de dados. As lições ficam no array `UNITS` em `python/jogo/index.html`; cada exercício é `M` (múltipla escolha, resposta certa no índice indicado), `T` (digitar o resultado) ou `B` (montar com blocos).
+Um jogo de lições curtas (estilo app de idiomas, visual 8 bits), do `print` aos pacotes de dados e a uma árvore de decisão. O endereço antigo `/python/` só redireciona para o jogo. O nome do jogo e da mascote ficam na constante `JOGO`. As lições ficam no array `UNITS` em `python/jogo/index.html`; cada lição tem `cards` (explicações em sequência, com `tx`, `code` opcional e `fig` opcional, um gráfico de `FIG` desenhado com os dados reais em `DADOS`) e `qs` (exercícios); cada exercício é `M` (múltipla escolha, resposta certa no índice indicado), `T` (digitar o resultado) ou `B` (montar com blocos).
 
-Quem joga entra com o GitHub e o progresso fica salvo no Supabase. Enquanto `NUVEM.url` e `NUVEM.chave` estiverem vazios, o jogo abre sem cadastro e guarda o progresso só no navegador.
+O login é opcional: quem preferir joga sem conta e o progresso fica no navegador. Depois da 2ª lição, a Coral convida (uma vez, e de novo só 5 lições depois de um "agora não") a entrar com Google ou GitHub; ao entrar, o progresso do navegador se junta ao da conta, no Supabase. Enquanto `NUVEM.url` e `NUVEM.chave` estiverem vazios, o jogo abre sem cadastro e guarda o progresso só no navegador.
 
 Para ligar o cadastro:
 
@@ -63,7 +63,7 @@ Para ligar o cadastro:
 5. **Authentication → URL Configuration**: em Site URL, `https://yucavalcante.com/python/jogo/`; em Redirect URLs, acrescente também `http://localhost:8790/python/jogo/` para testar localmente.
 6. **Project Settings → API**: copie a **Project URL** e a chave **anon / publishable** para `NUVEM` no começo do script de `python/jogo/index.html`. Essa chave é feita para ficar no navegador. **Nunca** use a `service_role`.
 
-Para aceitar também login com Google, ative o provedor no Supabase e troque `provedores:['github']` por `provedores:['github','google']`.
+Para o login com Google: no [Google Cloud Console](https://console.cloud.google.com/), configure a tela de consentimento OAuth (tipo externo) e crie um **ID do cliente OAuth** do tipo **Aplicativo da Web**, com origens `https://yucavalcante.com` e `http://localhost:8790` e URI de redirecionamento `https://<id-do-projeto>.supabase.co/auth/v1/callback`. Depois ative **Google** em **Authentication → Sign In / Providers** no Supabase com o Client ID e o secret. O jogo só mostra os botões dos provedores que estiverem ativos no Supabase.
 
 ## Domínio próprio
 
