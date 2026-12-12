@@ -49,9 +49,9 @@ git add -A && git commit -m "Atualiza dados do dashboard" && git push
 
 O jogo mudou para o próprio repositório, [YUCAVALCANTE/coral-py](https://github.com/YUCAVALCANTE/coral-py), publicado em https://yucavalcante.com/coral-py/. Lá ficam o código, as lições, os testes, o banco de dados e as instruções de login. Aqui ficam só o cartão na seção Open source da página inicial e os endereços antigos `/python/` e `/python/jogo/`, que redirecionam para o novo (mantendo `?` e `#`, para o retorno do login continuar funcionando). O progresso de quem já jogava não se perde: fica no mesmo domínio.
 
-## Jogo Coral Web
+## Jogo Silk.web
 
-O irmão do Coral.py, para HTML, CSS e JavaScript, fica em [YUCAVALCANTE/coral-web](https://github.com/YUCAVALCANTE/coral-web), publicado em https://yucavalcante.com/coral-web/. Aqui fica só o cartão na seção Open source (`img/coral-web-capa.svg`).
+O irmão do Coral.py, para HTML, CSS e JavaScript, fica em [YUCAVALCANTE/silk-web](https://github.com/YUCAVALCANTE/silk-web), publicado em https://yucavalcante.com/silk-web/. Ele substituiu o Coral Web: o repositório [YUCAVALCANTE/coral-web](https://github.com/YUCAVALCANTE/coral-web) agora só redireciona `/coral-web/...` para o mesmo caminho no Silk.web. Aqui fica só o cartão na seção Open source (`img/silk-web-capa.png`).
 
 ## Domínio próprio
 
