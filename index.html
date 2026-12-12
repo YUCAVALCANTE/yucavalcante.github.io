@@ -257,6 +257,7 @@
   .oss { background: var(--panel); border: 1px solid var(--fio); border-top: 2px solid var(--red); border-radius: 2px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
   .oss-capa { background: #14273e; display: flex; align-items: center; margin: 0; min-height: 260px; }
   .oss-capa img { display: block; width: 100%; height: auto; }
+  .oss-capa.capa-floresta { background: #0d1611; }
   .oss-corpo { padding: 30px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .oss-corpo h3 { margin: 0; font-weight: 700; font-size: 1.85rem; letter-spacing: -.03em; line-height: 1.05; }
   .oss-corpo h3 small { display: block; font-size: .86rem; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-top: 8px; }
@@ -1028,7 +1029,7 @@
       <p>Projetos maiores, abertos e em público: a proposta, a arquitetura e os prazos ficam no GitHub desde o primeiro dia.</p>
     </div>
     <article class="oss" id="code-fauna">
-      <figure class="oss-capa"><img src="img/code-fauna-capa.svg" alt="Code Fauna: painéis com os jogos da coleção" width="1600" height="670" loading="lazy"></figure>
+      <figure class="oss-capa capa-floresta"><img src="img/code-fauna-capa.webp" alt="Code Fauna: os onze jogos da coleção, cada mascote num medalhão, sobre uma floresta à noite" width="1200" height="1080" loading="lazy"></figure>
       <div class="oss-corpo">
         <div class="oss-selos"><span class="status">5 jogos no ar</span><span class="status">6 com ementa no ar</span><span class="status">1 experiência especial</span><span class="status">grátis</span><span class="status">português e inglês</span></div>
         <h3>Code Fauna<small>Different worlds. Different languages. One journey.</small></h3>
@@ -1045,7 +1046,7 @@
         </div>
       </div>
     </article>
-    <div class="oss-motores">
+    <div class="oss-motores quatro">
       <div class="oss-motor" id="coral"><b>Coral.py</b><span>Python e dados · <a href="/coral-py/">jogar</a></span></div>
       <div class="oss-motor" id="silk-web"><b>Silk.web</b><span>HTML, CSS e JavaScript · <a href="/silk-web/">jogar</a></span></div>
       <div class="oss-motor" id="sepia-lab"><b>Sepia.lab</b><span>Lógica, dados e IA · <a href="/sepia-lab/">jogar</a></span></div>
@@ -1866,7 +1867,7 @@
   }
 })();
 </script>
-<script src="/i18n.js?v=20261212g"></script>
+<script src="/i18n.js?v=20261212h"></script>
 <script>
   // Mini gráficos dos cards, a partir de dados/vitrine.json (gerado por scripts/atualizar_vitrine.py)
   (function () {
