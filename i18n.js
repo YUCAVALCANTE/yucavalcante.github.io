@@ -468,7 +468,7 @@
     'Segurança cibernética · em breve': 'Cybersecurity · coming soon',
     'Matemática computacional · em breve': 'Computational mathematics · coming soon',
     'Code Fauna: dez painéis, um para cada jogo da coleção': 'Code Fauna: ten panels, one for each game in the collection',
-    'Code Fauna: painéis com os jogos da coleção': 'Code Fauna: panels with the games in the collection',
+    'Code Fauna: os onze jogos da coleção, cada mascote num medalhão, sobre uma floresta à noite': 'Code Fauna: the eleven games in the collection, each mascot in a medallion, over a forest at night',
     'Coral.py: jogo de Python': 'Coral.py: Python game',
     'no ar': 'live',
     'grátis': 'free',
