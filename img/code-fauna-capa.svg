@@ -1,32 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 670" width="1600" height="670" role="img" aria-labelledby="t">
-  <title id="t">Code Fauna: Coral.py, Silk.web, Sepia.lab e Hermit.rs</title>
+  <title id="t">Code Fauna: dez jogos</title>
   <rect width="1600" height="670" fill="#14273e"/>
   <g font-family="Inter Tight, Helvetica, Arial, sans-serif">
-    <text x="80" y="118" fill="#f1ede4" font-size="84" font-weight="700" letter-spacing="-2">Code Fauna</text>
-    <text x="82" y="172" fill="#c9c1ae" font-size="30" font-weight="500">Different worlds. Different languages. One journey.</text>
-    <g transform="translate(80 250)">
-      <rect width="330" height="340" rx="6" fill="#1b1b2e"/>
-      <g fill="#e0432a"><rect x="40" y="70" width="30" height="30"/><rect x="70" y="70" width="30" height="30" fill="#f1ede4"/><rect x="100" y="70" width="30" height="30"/><rect x="130" y="100" width="30" height="30" fill="#111"/><rect x="160" y="100" width="30" height="30"/><rect x="190" y="100" width="30" height="30" fill="#f1ede4"/><rect x="220" y="70" width="30" height="30"/><rect x="250" y="70" width="30" height="30" fill="#111"/></g>
-      <text x="40" y="250" fill="#f1ede4" font-size="44" font-weight="700">Coral.py</text>
-      <text x="40" y="292" fill="#c9c1ae" font-size="24">Python</text>
-    </g>
-    <g transform="translate(450 250)">
-      <rect width="330" height="340" rx="6" fill="#2a2648"/>
-      <g fill="none" stroke="#b4a9f0" stroke-width="3"><path d="M165 40v130M95 105h140M115 55l100 100M215 55l-100 100"/><circle cx="165" cy="105" r="30"/><circle cx="165" cy="105" r="58"/></g>
-      <text x="40" y="250" fill="#f1ede4" font-size="44" font-weight="700">Silk.web</text>
-      <text x="40" y="292" fill="#c9c1ae" font-size="24">HTML · CSS · JavaScript</text>
-    </g>
-    <g transform="translate(820 250)">
-      <rect width="330" height="340" rx="6" fill="#2b2418"/>
-      <g fill="none" stroke="#d9b27a" stroke-width="3"><ellipse cx="165" cy="95" rx="70" ry="42"/><path d="M110 125q-10 40 10 60M140 132q-5 40 5 60M190 132q5 40-5 60M220 125q10 40-10 60"/><circle cx="140" cy="88" r="7" fill="#d9b27a"/></g>
-      <text x="40" y="250" fill="#f1ede4" font-size="44" font-weight="700">Sepia.lab</text>
-      <text x="40" y="292" fill="#c9c1ae" font-size="24">Lógica · Dados · IA</text>
-    </g>
-    <g transform="translate(1190 250)">
-      <rect width="330" height="340" rx="6" fill="#16302f"/>
-      <g><path d="M165 30l75 40v70l-75 40-75-40V70z" fill="#d6844c"/><path d="M165 30l75 40-75 40-75-40z" fill="#ecc482"/><path d="M165 110v70l75-40V70z" fill="#a85f38"/></g>
-      <text x="40" y="250" fill="#f1ede4" font-size="44" font-weight="700">Hermit.rs</text>
-      <text x="40" y="292" fill="#c9c1ae" font-size="24">Rust</text>
-    </g>
+    <text x="80" y="112" fill="#f1ede4" font-size="80" font-weight="700" letter-spacing="-2">Code Fauna</text>
+    <text x="82" y="164" fill="#c9c1ae" font-size="28" font-weight="500">Different worlds. Different languages. One journey.</text>
+    <g transform="translate(80 226)"><rect width="264" height="180" rx="6" fill="#1b1b2e"/><rect width="264" height="6" rx="3" fill="#e0432a"/><circle cx="224" cy="48" r="16" fill="none" stroke="#e0432a" stroke-width="3"/><text x="24" y="122" fill="#f1ede4" font-size="32" font-weight="700">Coral.py</text><text x="24" y="156" fill="#e0432a" font-size="22">Python</text></g>
+    <g transform="translate(364 226)"><rect width="264" height="180" rx="6" fill="#2a2648"/><rect width="264" height="6" rx="3" fill="#b4a9f0"/><circle cx="224" cy="48" r="16" fill="none" stroke="#b4a9f0" stroke-width="3"/><text x="24" y="122" fill="#f1ede4" font-size="32" font-weight="700">Silk.web</text><text x="24" y="156" fill="#b4a9f0" font-size="22">Web</text></g>
+    <g transform="translate(648 226)"><rect width="264" height="180" rx="6" fill="#2b2418"/><rect width="264" height="6" rx="3" fill="#d9b27a"/><circle cx="224" cy="48" r="16" fill="none" stroke="#d9b27a" stroke-width="3"/><text x="24" y="122" fill="#f1ede4" font-size="32" font-weight="700">Sepia.lab</text><text x="24" y="156" fill="#d9b27a" font-size="22">Dados e IA</text></g>
+    <g transform="translate(932 226)"><rect width="264" height="180" rx="6" fill="#2b2116"/><rect width="264" height="6" rx="3" fill="#e0a95a"/><circle cx="224" cy="48" r="16" fill="none" stroke="#e0a95a" stroke-width="3"/><text x="24" y="122" fill="#f1ede4" font-size="32" font-weight="700">Mole.sql</text><text x="24" y="156" fill="#e0a95a" font-size="22">SQL</text></g>
+    <g transform="translate(1216 226)"><rect width="264" height="180" rx="6" fill="#15283a"/><rect width="264" height="6" rx="3" fill="#7cc0e6"/><circle cx="224" cy="48" r="16" fill="none" stroke="#7cc0e6" stroke-width="3"/><text x="24" y="122" fill="#f1ede4" font-size="32" font-weight="700">Beaver.flow</text><text x="24" y="156" fill="#7cc0e6" font-size="22">Pipelines</text></g>
+    <g transform="translate(80 426)"><rect width="264" height="180" rx="6" fill="#16302f"/><rect width="264" height="6" rx="3" fill="#ecc482"/><circle cx="224" cy="48" r="16" fill="none" stroke="#ecc482" stroke-width="3"/><text x="24" y="122" fill="#f1ede4" font-size="32" font-weight="700">Hermit.rs</text><text x="24" y="156" fill="#ecc482" font-size="22">Rust</text></g>
+    <g transform="translate(364 426)"><rect width="264" height="180" rx="6" fill="#1c2216"/><rect width="264" height="6" rx="3" fill="#c5e08a"/><circle cx="224" cy="48" r="16" fill="none" stroke="#c5e08a" stroke-width="3"/><text x="24" y="122" fill="#f1ede4" font-size="32" font-weight="700">Raven.sh</text><text x="24" y="156" fill="#c5e08a" font-size="22">Linux e Git</text></g>
+    <g transform="translate(648 426)"><rect width="264" height="180" rx="6" fill="#14243d"/><rect width="264" height="6" rx="3" fill="#8fbaf0"/><circle cx="224" cy="48" r="16" fill="none" stroke="#8fbaf0" stroke-width="3"/><text x="24" y="122" fill="#f1ede4" font-size="32" font-weight="700">Tern.net</text><text x="24" y="156" fill="#8fbaf0" font-size="22">Redes</text></g>
+    <g transform="translate(932 426)"><rect width="264" height="180" rx="6" fill="#16261d"/><rect width="264" height="6" rx="3" fill="#6fe0a0"/><circle cx="224" cy="48" r="16" fill="none" stroke="#6fe0a0" stroke-width="3"/><text x="24" y="122" fill="#f1ede4" font-size="32" font-weight="700">Mantis.sec</text><text x="24" y="156" fill="#6fe0a0" font-size="22">Segurança</text></g>
+    <g transform="translate(1216 426)"><rect width="264" height="180" rx="6" fill="#1e1a2e"/><rect width="264" height="6" rx="3" fill="#e8c46a"/><circle cx="224" cy="48" r="16" fill="none" stroke="#e8c46a" stroke-width="3"/><text x="24" y="122" fill="#f1ede4" font-size="32" font-weight="700">Nautilus.math</text><text x="24" y="156" fill="#e8c46a" font-size="22">Matemática</text></g>
   </g>
 </svg>
