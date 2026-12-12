@@ -423,6 +423,8 @@
     'Code Fauna: jogos para aprender tecnologia': 'Code Fauna: games to learn tech',
     '4 jogos no ar': '4 games live',
     '5 jogos no ar': '5 games live',
+    '6 jogos no ar': '6 games live',
+    '5 com ementa no ar': '5 with syllabus live',
     '6 em breve': '6 coming soon',
     '6 com ementa no ar': '6 with syllabus live',
     '7 com ementa no ar': '7 with syllabus live',
