@@ -423,8 +423,9 @@
     'Code Fauna: jogos para aprender tecnologia': 'Code Fauna: games to learn tech',
     '3 jogos no ar': '3 games live',
     '7 em breve': '7 coming soon',
-    'Dez universos interativos, gratuitos e open source para aprender ciência da computação, da lógica à inteligência artificial, da programação à infraestrutura e à matemática. Cada jogo tem seu próprio mascote e sua linguagem artística, e os novos chegam aos poucos. Sem vidas, sem relógio e sem conta obrigatória.':
-      'Ten free, open source interactive worlds to learn computer science, from logic to AI, from programming to infrastructure and mathematics. Each game has its own mascot and art style, and new ones arrive gradually. No lives, no timers and no account required.',
+    '1 experiência especial': '1 special experience',
+    'Dez universos interativos, gratuitos e open source para aprender ciência da computação, da lógica à inteligência artificial, da programação à infraestrutura e à matemática. Cada jogo tem seu próprio mascote e sua linguagem artística, e os novos chegam aos poucos. Sem vidas, sem relógio e sem conta obrigatória. Fora das trilhas, o Morpho.ux abre as Studio Experiences: um projeto especial de design de interfaces e experiência, sem exigir código.':
+      'Ten free, open source interactive worlds to learn computer science, from logic to AI, from programming to infrastructure and mathematics. Each game has its own mascot and art style, and new ones arrive gradually. No lives, no timers and no account required. Outside the tracks, Morpho.ux opens Studio Experiences: a special project on interface and experience design, no code required.',
     'Dados e IA': 'Data and AI',
     'Linux e Git': 'Linux and Git',
     'Redes': 'Networks',
