@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: contribuicoes
@@ -28,6 +29,8 @@ jobs:
           PERFIL_USUARIO: ${{ github.repository_owner }}
         run: python3 scripts/atualizar_contribuicoes.py
       - name: Commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if git diff --quiet; then
             echo "Contribuições sem mudanças." >> "$GITHUB_STEP_SUMMARY"
@@ -35,7 +38,13 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # A main exige pull request (regra "Proteger main", 0 aprovações): a atualização
+          # vai num branch, vira PR e entra por squash merge.
+          ramo="auto/contribuicoes-${GITHUB_RUN_ID}"
+          git switch -c "$ramo"
           git add index.html i18n.js capstone-spacex/index.html
           git commit -m "Contribuições: atualização automática"
-          git push
-          echo "Contribuições atualizadas." >> "$GITHUB_STEP_SUMMARY"
+          git push -u origin "$ramo"
+          url=$(gh pr create --base main --head "$ramo" --title "Contribuições: atualização automática" --body "Atualização automática do workflow ${GITHUB_WORKFLOW} (execução ${GITHUB_RUN_ID}).")
+          gh pr merge "$url" --squash --delete-branch
+          echo "Contribuições atualizadas: $url" >> "$GITHUB_STEP_SUMMARY"

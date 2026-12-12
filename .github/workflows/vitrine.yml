@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   vitrine:
@@ -23,6 +24,8 @@ jobs:
       - name: Atualizar
         run: python scripts/atualizar_vitrine.py
       - name: Commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if git diff --quiet -- dados/vitrine.json; then
             echo "Vitrine sem mudanças." >> "$GITHUB_STEP_SUMMARY"
@@ -30,7 +33,13 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # A main exige pull request (regra "Proteger main", 0 aprovações): a atualização
+          # vai num branch, vira PR e entra por squash merge.
+          ramo="auto/vitrine-${GITHUB_RUN_ID}"
+          git switch -c "$ramo"
           git add dados/vitrine.json
           git commit -m "Vitrine: dados atualizados automaticamente"
-          git push
-          echo "Vitrine atualizada." >> "$GITHUB_STEP_SUMMARY"
+          git push -u origin "$ramo"
+          url=$(gh pr create --base main --head "$ramo" --title "Vitrine: dados atualizados automaticamente" --body "Atualização automática do workflow ${GITHUB_WORKFLOW} (execução ${GITHUB_RUN_ID}).")
+          gh pr merge "$url" --squash --delete-branch
+          echo "Vitrine atualizada: $url" >> "$GITHUB_STEP_SUMMARY"
