@@ -264,6 +264,8 @@
   .oss-selos { display: flex; flex-wrap: wrap; gap: 6px; }
   .oss-motores { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin-top: 18px; border-top: 1.5px solid var(--ink); }
   .oss-motores.quatro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .oss-motores.studio { grid-template-columns: 1fr; margin-top: 0; border-top: 0; }
+  .oss-motores.studio .oss-motor b small { margin-left: 10px; font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .oss-linha + .oss { margin-top: 64px; }
   .libs-head { margin-top: 80px; display: flex; flex-direction: column; gap: 10px; padding-top: 28px; border-top: 1.5px solid var(--ink); }
   .libs-head h3 { margin: 0; font-weight: 700; font-size: 1.85rem; letter-spacing: -.03em; line-height: 1.05; }
@@ -325,6 +327,7 @@
     .oss { grid-template-columns: 1fr; }
     .oss-capa { min-height: 0; }
     .oss-motores, .oss-motores.quatro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .oss-motores.studio { grid-template-columns: 1fr; }
     .oss-motor, .oss-motor + .oss-motor { padding-left: 0; border-left: 0; }
     .oss-motores:not(.quatro) .oss-motor:last-child { grid-column: 1 / -1; }
     .marcos, .marcos.sete, .marcos.dez { grid-template-columns: 1fr; gap: 16px; }
@@ -1053,6 +1056,9 @@
       <div class="oss-motor"><b>Tern.net</b><span>Redes de computadores · em breve</span></div>
       <div class="oss-motor"><b>Mantis.sec</b><span>Segurança cibernética · em breve</span></div>
       <div class="oss-motor"><b>Nautilus.math</b><span>Matemática computacional · em breve</span></div>
+    </div>
+    <div class="oss-motores studio">
+      <div class="oss-motor" id="morpho-ux"><b>Morpho.ux<small>Studio Experiences · 01</small></b><span>Design de interfaces e experiência (UI/UX) · <a href="/morpho-ux/">jogar</a></span></div>
     </div>
     <div class="oss-linha"></div>
     <article class="oss">
@@ -1859,7 +1865,7 @@
   }
 })();
 </script>
-<script src="/i18n.js?v=cbf4d909d"></script>
+<script src="/i18n.js?v=e20510fdf"></script>
 <script>
   // Mini gráficos dos cards, a partir de dados/vitrine.json (gerado por scripts/atualizar_vitrine.py)
   (function () {

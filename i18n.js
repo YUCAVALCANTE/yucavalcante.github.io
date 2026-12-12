@@ -443,6 +443,7 @@
     'jogar': 'play',
     'Lógica, dados e IA ·': 'Logic, data and AI ·',
     'Rust e engenharia de software ·': 'Rust and software engineering ·',
+    'Design de interfaces e experiência (UI/UX) ·': 'Interface and experience design (UI/UX) ·',
     'Bancos de dados e SQL · em breve': 'Databases and SQL · coming soon',
     'Engenharia de dados · em breve': 'Data engineering · coming soon',
     'Rust e engenharia de software · em breve': 'Rust and software engineering · coming soon',
