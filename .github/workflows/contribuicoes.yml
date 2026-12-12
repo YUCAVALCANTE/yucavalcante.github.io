@@ -1,0 +1,41 @@
+name: Contribuições
+
+# A cada 6 horas (e à mão, em Actions > Contribuições > Run workflow), busca os PRs aceitos em
+# projetos de outras pessoas e refaz os cards da seção Contribuições e as traduções deles.
+# Os textos vêm de assets/contribuicoes.json no repositório do perfil (YUCAVALCANTE/YUCAVALCANTE).
+
+on:
+  schedule:
+    - cron: "27 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contribuicoes
+  cancel-in-progress: false
+
+jobs:
+  contribuicoes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Atualizar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PERFIL_USUARIO: ${{ github.repository_owner }}
+        run: python3 scripts/atualizar_contribuicoes.py
+      - name: Commit
+        run: |
+          if git diff --quiet; then
+            echo "Contribuições sem mudanças." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html i18n.js capstone-spacex/index.html
+          git commit -m "Contribuições: atualização automática"
+          git push
+          echo "Contribuições atualizadas." >> "$GITHUB_STEP_SUMMARY"
