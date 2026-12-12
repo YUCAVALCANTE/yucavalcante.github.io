@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yucavalcante.com/sitemap.xml
