@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Gabi Town 2027</title>
+<meta name="claude:search" content="Página de festival fictício chamado The Gabi Town e colorido com contagem regressiva até 7 de julho, quando a amiga homenageada volta a poder beber. Tem cartaz de line-up com drinks como atrações, um copo que enche conforme o tempo passa, regras engraçadas do festival e um modo tonto que faz a página balançar. Parece um pôster de festival de música psicodélico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Shade&family=Rubik:wght@500;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festa, zoeira carinhosa, cartaz de festival exagerado
+   IDEA: pôster de line-up de festival de verão + pulseira VIP
+   PICTURE: foto da Gabi como sticker "headliner" com contagem gigante, copo enchendo
+   COLOUR and TYPE: rosa choque dominante, amarelo elétrico, ciano de acento; Bungee + Rubik
+   LAYOUT: bandas cheias de cor, uma por seção, empilham no celular */
+:root{color-scheme:light dark;--pk:#ff2e93;--yl:#ffe600;--cy:#00e1ff;--or:#ff7a00;--pu:#6a1bff;--ink:#1a0730;--bg:light-dark(#ff2e93,#2a0838);--card:light-dark(#fff,#1a0730);--tx:light-dark(#1a0730,#fff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--tx);font:500 17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Bungee,Impact,sans-serif;font-weight:400;margin:0;line-height:1.05;text-wrap:balance}
+.band{padding:clamp(28px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:repeating-conic-gradient(from 0deg at 50% 110%,var(--pk) 0 10deg,#ff4fa8 10deg 20deg);position:relative;overflow:hidden;color:#fff}
+:root[data-theme=dark] .hero{background:repeating-conic-gradient(from 0deg at 50% 110%,#3a0a50 0 10deg,#2a0838 10deg 20deg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:repeating-conic-gradient(from 0deg at 50% 110%,#3a0a50 0 10deg,#2a0838 10deg 20deg)}}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center}
+.pre{display:inline-block;background:var(--yl);color:var(--ink);font-weight:800;padding:6px 14px;border-radius:99px;transform:rotate(-3deg);margin-bottom:14px}
+.logo{font-family:'Bungee Shade',Bungee,sans-serif;font-size:clamp(44px,9vw,120px);line-height:.92;color:var(--yl);text-shadow:4px 4px 0 var(--pu),8px 8px 0 var(--cy)}
+.logo span{display:inline-block;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(4deg)}}
+.sub{font-size:clamp(17px,2vw,22px);margin:18px 0 22px;max-width:30em}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:560px}
+.cd div{background:var(--ink);border:3px solid var(--yl);border-radius:18px;padding:12px 4px;text-align:center;box-shadow:6px 6px 0 var(--cy)}
+.cd b{display:block;font-family:Bungee,sans-serif;font-size:clamp(30px,5vw,54px);color:var(--yl);font-variant-numeric:tabular-nums;line-height:1}
+.cd small{font-size:13px;color:#fff}
+.photo{position:relative;justify-self:center;width:min(100%,400px)}
+.photo .pic{border:10px solid #fff;border-radius:24px;transform:rotate(4deg);box-shadow:12px 12px 0 var(--yl);overflow:hidden;aspect-ratio:4/5;background:#ddd}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.25) saturate(1.2)}
+.photo .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,46,147,.35),rgba(0,225,255,.25));mix-blend-mode:color}
+.stk{position:absolute;font-family:Bungee,sans-serif;padding:10px 14px;border-radius:14px;font-size:clamp(14px,1.8vw,18px);box-shadow:4px 4px 0 var(--ink)}
+.s1{top:-14px;left:-14px;background:var(--cy);color:var(--ink);transform:rotate(-10deg)}
+.s2{bottom:18px;right:-16px;background:var(--yl);color:var(--ink);transform:rotate(8deg)}
+.bubble{position:absolute;top:34%;left:-26px;background:#fff;color:var(--ink);font-weight:800;padding:10px 14px;border-radius:18px;transform:rotate(-6deg);max-width:150px;font-size:15px;box-shadow:4px 4px 0 var(--pu)}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.photo{order:-1;width:min(80%,320px)}.bubble{left:-10px}.cd b{font-size:28px}}
+</style>
+<header class="band hero">
+  <div class="wrap hgrid">
+    <div>
+      <span class="pre">08.07.2027 · ingressos esgotados</span>
+      <h1 class="logo" id="logo">THE GABI TOWN</h1>
+      <p class="sub">O maior festival da cidade da Gabi: um dia, um palco, uma lenda voltando aos drinks com tudo. Previsão do tempo: 100% de chance de Gabi trançando as pernas. Faltam:</p>
+      <div class="cd" id="cd">
+        <div><b id="d">–</b><small>dias</small></div>
+        <div><b id="h">–</b><small>horas</small></div>
+        <div><b id="m">–</b><small>min</small></div>
+        <div><b id="s">–</b><small>seg</small></div>
+      </div>
+    </div>
+    <div class="photo">
+      <div class="pic"><img src="g4.jpg" alt="Gabi, a headliner"></div>
+      <span class="stk s1">HEADLINER</span>
+      <span class="stk s2">VOLTA AOS PALCOS</span>
+      <span class="bubble" id="fala">só mais um pouquinho…</span>
+    </div>
+  </div>
+</header>
+
+<style>
+.tk{background:var(--yl);color:var(--ink);overflow:hidden;border-block:4px solid var(--ink);white-space:nowrap}
+.tk div{display:inline-block;padding:12px 0;font-family:Bungee,sans-serif;font-size:clamp(16px,2.2vw,22px);animation:mq 40s linear infinite}
+.tk span{margin:0 22px}.tk span:nth-child(3n+1){color:var(--pk)}.tk span:nth-child(3n+2){color:var(--pu)}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="tk" aria-hidden="true"><div id="tkx"></div></div>
+
+<style>
+.iv{background:var(--cy);color:var(--ink)}
+.iv h2{font-size:clamp(28px,4vw,44px);margin-bottom:18px}
+.qa{max-width:760px;display:grid;gap:12px}
+.qa p{margin:0;padding:12px 18px;border:3px solid var(--ink);border-radius:20px;font-weight:800;max-width:85%}
+.qa .q{background:#fff;justify-self:start;border-bottom-left-radius:4px}
+.qa .a{background:var(--pk);color:#fff;justify-self:end;border-bottom-right-radius:4px}
+</style>
+<section class="band iv">
+  <div class="wrap">
+    <h2>Entrevista exclusiva com a headliner</h2>
+    <div class="qa">
+      <p class="q">Gabi, qual é a sua bebida favorita?</p>
+      <p class="a">Caipirinha de limão.</p>
+      <p class="q">Com cachaça?</p>
+      <p class="a">Com vodka. Caipirosca.</p>
+      <p class="q">Qual vodka?</p>
+      <p class="a">Qualquer vodka… Absolut.</p>
+      <p class="q">"Qualquer", então.</p>
+      <p class="a">Qualquer uma. Desde que seja Absolut.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.ficha{background:var(--pk);color:#fff}
+.fgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.ficha h2{font-size:clamp(30px,4.5vw,50px);color:var(--yl);text-shadow:4px 4px 0 var(--ink)}
+.drink{background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:24px;padding:22px;box-shadow:10px 10px 0 var(--yl);transform:rotate(-2deg)}
+.drink b{display:block;font-family:Bungee,sans-serif;font-size:clamp(28px,4.5vw,48px);color:var(--pk);line-height:1}
+.drink em{display:block;font-style:normal;font-weight:800;margin:8px 0 14px}
+.rec{display:flex;flex-wrap:wrap;gap:8px}
+.rec span{background:var(--cy);border:2px solid var(--ink);border-radius:99px;padding:4px 12px;font-weight:800;font-size:15px}
+.stats{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.stats li{display:flex;justify-content:space-between;gap:12px;border-bottom:2px dashed rgba(255,255,255,.5);padding:6px 0;font-weight:800}
+.stats li span:last-child{color:var(--yl);text-align:right}
+.est{margin-top:16px;background:var(--ink);border-radius:16px;padding:14px 16px;font-weight:800}
+.est b{font-family:Bungee,sans-serif;color:var(--cy);font-size:clamp(22px,3vw,30px);font-variant-numeric:tabular-nums}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr}}
+</style>
+<section class="band ficha">
+  <div class="wrap fgrid">
+    <div>
+      <h2>Ficha técnica da headliner</h2>
+      <ul class="stats">
+        <li><span>Nome artístico</span><span>Gabi</span></li>
+        <li><span>Gênero musical</span><span>Pagodão de mesa de bar</span></li>
+        <li><span>Hit do momento</span><span>"Garçom, mais um"</span></li>
+        <li><span>Exigência de camarim</span><span>Gelo. Muito gelo.</span></li>
+        <li><span>Habilidade especial</span><span>Some sem avisar e aparece com 3 amigas novas</span></li>
+        <li><span>Frase de efeito</span><span>"Só mais uma e a gente vai"</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="drink">
+        <small style="font-weight:800">BEBIDA OFICIAL DO FESTIVAL</small>
+        <b>CAIPIROSCA DE LIMÃO</b>
+        <em>Com vodka. Qual vodka? "Qualquer vodka… Absolut." Palavras da própria headliner.</em>
+        <div class="rec"><span>Absolut</span><span>limão espremido com amor</span><span>açúcar na medida</span><span>gelo até não caber</span></div>
+        <p style="margin:14px 0 0;font-weight:800">Reserva técnica: Skinny Bitch (vodka + água com gás + limão)</p>
+      </div>
+      <div class="est">Vodka reservada pro dia 8/7 até agora: <b id="vod">0,000 L</b></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.glass{background:var(--yl);color:var(--ink)}
+.ggrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
+.cup{width:min(100%,260px);justify-self:center}
+.glass h2{font-size:clamp(30px,4.5vw,48px)}
+.pct{font-family:Bungee,sans-serif;font-size:clamp(56px,10vw,110px);color:var(--pk);line-height:1;margin:10px 0;text-shadow:4px 4px 0 var(--ink)}
+.glass p{max-width:32em}
+@media(max-width:700px){.ggrid{grid-template-columns:1fr}}
+</style>
+<section class="band glass">
+  <div class="wrap ggrid">
+    <svg class="cup" viewBox="0 0 200 280" role="img" aria-label="Copo enchendo conforme o festival se aproxima">
+      <defs>
+        <clipPath id="cc"><path d="M30 20 L170 20 L150 260 L50 260 Z"/></clipPath>
+        <linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a00"/><stop offset="1" stop-color="#ff2e93"/></linearGradient>
+      </defs>
+      <g clip-path="url(#cc)">
+        <rect x="0" y="0" width="200" height="280" fill="#fff"/>
+        <rect id="liq" x="0" y="260" width="200" height="280" fill="url(#lq)"/>
+        <g id="bub" fill="#fff" opacity=".7"></g>
+      </g>
+      <path d="M30 20 L170 20 L150 260 L50 260 Z" fill="none" stroke="#1a0730" stroke-width="8" stroke-linejoin="round"/>
+      <circle cx="160" cy="26" r="22" fill="#9be15d" stroke="#1a0730" stroke-width="6"/>
+      <path d="M160 8 v36 M142 26 h36" stroke="#1a0730" stroke-width="3"/>
+      <rect x="112" y="-20" width="10" height="120" rx="5" fill="#00e1ff" stroke="#1a0730" stroke-width="4" transform="rotate(14 117 40)"/>
+    </svg>
+    <div>
+      <h2>O copo tá enchendo</h2>
+      <div class="pct" id="pct">0%</div>
+      <p id="pmsg">Cada segundo que passa, uma gotinha a mais. Quando chegar em 100%, a Gabi tá liberada.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.gal{background:var(--ink);color:#fff}
+.gal h2{font-size:clamp(28px,4vw,44px);color:var(--cy);margin-bottom:6px}
+.gal p{margin:0 0 20px;color:#ffd1ea}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.gl{flex:none;width:min(70vw,280px);aspect-ratio:3/4;scroll-snap-align:start;position:relative;border-radius:18px;overflow:hidden;border:4px solid var(--yl);background:var(--i) center/cover}
+.gl::before,.gl::after{content:"";position:absolute;inset:0;background:inherit;background-image:var(--i);background-size:cover;background-position:center;mix-blend-mode:screen;opacity:.75}
+.gl::before{filter:url(#r);animation:gx 2.2s steps(2) infinite}
+.gl::after{filter:url(#c);animation:gx 1.7s steps(2) infinite reverse}
+@keyframes gx{0%,86%,100%{transform:none;clip-path:inset(0 0 0 0)}88%{transform:translate(-8px,2px);clip-path:inset(20% 0 55% 0)}91%{transform:translate(9px,-3px);clip-path:inset(60% 0 12% 0)}94%{transform:translate(-5px,0);clip-path:inset(5% 0 80% 0)}}
+.gl span{position:absolute;left:10px;bottom:10px;z-index:2;background:var(--pk);font-weight:800;font-size:14px;padding:4px 10px;border-radius:99px}
+</style>
+<svg width="0" height="0" style="position:absolute"><filter id="r"><feColorMatrix values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter><filter id="c"><feColorMatrix values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter></svg>
+<section class="band gal">
+  <div class="wrap">
+    <h2>Arquivo do festival</h2>
+    <p>Registros históricos da headliner em turnês anteriores.</p>
+    <div class="strip">
+      <div class="gl" style="--i:url(g1.jpg)"><span>turnê 3h16 da manhã</span></div>
+      <div class="gl" style="--i:url(g2.jpg)"><span>passagem de som</span></div>
+      <div class="gl" style="--i:url(g3.jpg)"><span>bastidores</span></div>
+      <div class="gl" style="--i:url(ela.jpg)"><span>ensaio fotográfico oficial</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.lineup{background:var(--pu);color:#fff;text-align:center}
+.lineup h2{font-size:clamp(28px,4vw,44px);color:var(--yl)}
+.date{font-weight:800;margin:6px 0 28px;color:var(--cy)}
+.tier{margin:0 auto 14px;max-width:1000px}
+.t1{font-family:Bungee,sans-serif;font-size:clamp(38px,8vw,96px);color:var(--yl);line-height:1;text-shadow:5px 5px 0 var(--pk)}
+.t2{font-family:Bungee,sans-serif;font-size:clamp(22px,3.6vw,40px);color:#fff;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
+.t2 span:nth-child(odd){color:var(--cy)}
+.t3{font-size:clamp(15px,1.8vw,20px);font-weight:800;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;color:#ffd1ea}
+.t3 span::after{content:"✦";margin-left:16px;color:var(--yl)}
+.t3 span:last-child::after{content:""}
+.stage{display:inline-block;margin-top:22px;background:var(--pk);padding:8px 18px;border-radius:99px;font-weight:800}
+</style>
+<section class="band lineup">
+  <div class="wrap">
+    <h2>Line-up oficial</h2>
+    <div class="date">Quinta-feira · 08 de julho · Palco Cidade da Gabi · portões abrem 00h00</div>
+    <div class="tier t1">GABI</div>
+    <div class="tier t2"><span>Caipirosca de Limão c/ Absolut</span><span>Aperol Spritz</span><span>Gin Tônica</span><span>Chopp Gelado</span><span>Skinny Bitch</span></div>
+    <div class="tier t3"><span>Espumante (abertura)</span><span>Batida de Coco</span><span>Mojito</span><span>Tequila & Os Limões</span><span>Vinho Rosé</span><span>Sex on the Beach</span><span>Margarita</span></div>
+    <div class="tier t3" style="margin-top:10px;color:#fff;opacity:.85"><span>Tenda Fumacê: Pod de Melancia Ice</span><span>Pod de Uva</span><span>Pod de Menta Gelada</span></div>
+    <div class="tier t3" style="margin-top:10px;color:#fff;opacity:.85"><span>Drink secreto do Claude: Whisky Sour com espuminha</span><span>Participação especial: Copo d'Água entre cada atração</span><span>After: Coxinha da Madrugada</span></div>
+    <span class="stage">Classificação: maiores de 18 + amigas da Gabi</span>
+  </div>
+</section>
+
+<style>
+.agenda{background:var(--or);color:var(--ink)}
+.agenda h2{font-size:clamp(28px,4vw,44px);margin-bottom:18px}
+.ag{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:820px}
+.ag li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;align-items:baseline;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:12px 16px}
+.ag time{font-family:Bungee,sans-serif;font-size:clamp(18px,2.4vw,24px);color:var(--pk);white-space:nowrap}
+</style>
+<section class="band agenda">
+  <div class="wrap">
+    <h2>Programação do dia 8/7</h2>
+    <ol class="ag">
+      <li><time>00h00</time><span>Abertura dos portões. Primeira caipirosca de limão com Absolut servida à meia-noite em ponto, ao vivo.</span></li>
+      <li><time>00h05</time><span>Discurso emocionado da headliner. Duração estimada: 40 segundos de choro, 2 de texto.</span></li>
+      <li><time>00h30</time><span>Rodada de shots em homenagem a cada dia de abstinência (calma, é simbólico).</span></li>
+      <li><time>01h15</time><span>Gabi descobre que "ama muito" todas as amigas. Declarações individuais.</span></li>
+      <li><time>02h00</time><span>Momento karaokê. Ninguém lembra a letra, todo mundo canta alto.</span></li>
+      <li><time>02h47</time><span>Tentativa de mandar mensagem pro ex. Interceptada pela segurança do festival.</span></li>
+      <li><time>03h16</time><span>Foto oficial com flash estourado e olho fechado (tradição).</span></li>
+      <li><time>04h00</time><span>After oficial: coxinha, pão de queijo e água. Muita água.</span></li>
+      <li><time>12h00</time><span>Dia 9/7: ressaca coletiva e grupo de apoio no WhatsApp.</span></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.bar{background:var(--cy);color:var(--ink)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.bar h2{font-size:clamp(28px,4vw,44px);margin-bottom:16px}
+.btn{font:400 clamp(18px,2.4vw,24px) Bungee,sans-serif;background:var(--pk);color:#fff;border:4px solid var(--ink);border-radius:20px;padding:18px 26px;min-height:44px;cursor:pointer;box-shadow:6px 6px 0 var(--ink);transition:transform .1s}
+.btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+.btn:focus-visible{outline:4px solid var(--yl);outline-offset:4px}
+.resp{margin-top:20px;background:#fff;border:4px solid var(--ink);border-radius:18px;padding:16px 18px;font-weight:800;font-size:18px;min-height:76px}
+.rules{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.rules li{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:12px 16px 12px 54px;position:relative}
+.rules li::before{content:attr(data-n);position:absolute;left:12px;top:10px;width:32px;height:32px;border-radius:50%;background:var(--yl);display:grid;place-items:center;font-family:Bungee,sans-serif;font-size:15px;border:2px solid var(--ink)}
+@media(max-width:760px){.bgrid{grid-template-columns:1fr}}
+</style>
+<section class="band bar">
+  <div class="wrap bgrid">
+    <div>
+      <h2>Bar do festival</h2>
+      <p>Aperte pra pedir uma rodada pra Gabi.</p>
+      <button class="btn" id="pedir">PEDIR UMA RODADA 🍹</button>
+      <div class="resp" id="resp" aria-live="polite">O barman tá de olho.</div>
+    </div>
+    <div>
+      <h2>Regras do evento</h2>
+      <ol class="rules">
+        <li data-n="1">A Gabi não paga nenhuma bebida no dia. Nenhuma.</li>
+        <li data-n="2">Fica proibido dizer "nossa, mas você nem bebe" até o dia 8/7.</li>
+        <li data-n="3">Água entre os drinks é obrigatória. A produção fiscaliza.</li>
+        <li data-n="4">Quem chegar depois do primeiro brinde paga o segundo.</li>
+        <li data-n="5">Ninguém dirige. Uber já tá no orçamento.</li>
+        <li data-n="6">Fotos constrangedoras serão confiscadas pela organização (ou não).</li>
+        <li data-n="7">Meta oficial: Gabi dançando em cima da cadeira até o fim da noite. Responsável pela cadeira: a amiga mais sóbria.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.ticket{background:var(--or);color:var(--ink);text-align:center}
+.band-vip{max-width:820px;margin:0 auto;background:repeating-linear-gradient(90deg,var(--pk) 0 24px,var(--yl) 24px 48px,var(--cy) 48px 72px);border:4px solid var(--ink);border-radius:20px;padding:10px;box-shadow:8px 8px 0 var(--ink)}
+.band-vip div{background:var(--ink);color:#fff;border-radius:12px;padding:18px 16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+.band-vip b{font-family:Bungee,sans-serif;font-size:clamp(22px,3.5vw,34px);color:var(--yl)}
+.band-vip span{font-weight:800}
+.tonto{margin-top:30px;background:var(--ink);color:var(--yl);border-color:var(--yl);box-shadow:6px 6px 0 var(--pk)}
+footer{background:var(--ink);color:#ffd1ea;text-align:center;font-size:14px;padding:22px 16px}
+body.drunk main,body.drunk header{animation:sway 3s ease-in-out infinite;filter:blur(.6px) hue-rotate(40deg)}
+body.drunk h1,body.drunk h2{animation:sway 2s ease-in-out infinite reverse}
+@keyframes sway{25%{transform:rotate(1.4deg) translateX(10px)}75%{transform:rotate(-1.4deg) translateX(-10px)}}
+.conf{position:fixed;top:-20px;width:12px;height:18px;z-index:9;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+<main>
+<section class="band ticket">
+  <div class="band-vip"><div><b>PULSEIRA VIP</b><span>Acesso: todas as rodadas</span><span>Titular: GABI</span><span>Válida a partir de 08/07/2027</span></div></div>
+  <button class="btn tonto" id="tonto">MODO PÓS-FESTIVAL 🥴</button>
+</section>
+</main>
+<footer>The Gabi Town 2027 · produção: as amigas · beba com moderação (a partir do dia 8, claro)</footer>
+
+<script>
+{
+const ALVO=new Date(2027,6,8,0,0,0).getTime();
+const INICIO=new Date(2026,11,10,20,30,0).getTime();
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const logo=$('logo');
+logo.innerHTML=[...logo.textContent].map((c,i)=>c===' '?'<br>':`<span style="animation-delay:${i*.12}s">${c}</span>`).join('');
+const falas=['qualquer vodka… Absolut','cadê minha caipirosca?','cadê meu skinny?','vodka, me espera','água com gás eu já tenho','vou subir na mesa','tô com saudade do limão','alguém segura minha bolsa','me espera, The Town!','vou dar PT com classe','só mais um pouquinho…','tô treinando o brinde','já separei o copo','me espera, caipirinha','8/7 é feriado pra mim','hidratada e pronta','contando os segundos'];
+let fi=0;setInterval(()=>{fi=(fi+1)%falas.length;$('fala').textContent=falas[fi]},3500);
+const bub=$('bub');
+bub.innerHTML=Array.from({length:9},(_,i)=>`<circle cx="${60+(i*37)%90}" cy="${250-(i*29)%200}" r="${3+i%4}"/>`).join('');
+let liberada=false;
+function tick(){
+  const now=Date.now(),diff=Math.max(0,ALVO-now);
+  const d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,s=Math.floor(diff/1e3)%60;
+  $('d').textContent=d;$('h').textContent=pad(h);$('m').textContent=pad(m);$('s').textContent=pad(s);
+  const p=Math.min(1,Math.max(0,(now-INICIO)/(ALVO-INICIO)));
+  $('pct').textContent=(p*100).toFixed(p<.1?2:1)+'%';
+  const y=260-240*p;$('liq').setAttribute('y',y);bub.style.opacity=p>.02?1:0;
+  bub.querySelectorAll('circle').forEach(c=>c.style.display=+c.getAttribute('cy')>y?'':'none');
+  if(diff===0&&!liberada){liberada=true;$('pmsg').textContent='CHEGOU O DIA! A GABI TÁ OFICIALMENTE LIBERADA! 🎉';$('fala').textContent='SAÚDE!!!';chuva(120)}
+}
+tick();setInterval(tick,1000);
+const frases=['GABI VOLTOU','CAIPIROSCA LIBERADA EM 8/7','QUALQUER VODKA… ABSOLUT','GARÇOM, ANOTA AÍ','HIDRATA, GATA','THE GABI TOWN 2027','A LENDA RETORNA AO COPO','VODKA + ÁGUA COM GÁS + AMOR','NINGUÉM SEGURA','ÚLTIMA RODADA? NUNCA','A CIDADE É DELA'];
+$('tkx').innerHTML=[...frases,...frases].map(f=>`<span>★ ${f}</span>`).join('');
+setInterval(()=>{const p=Math.min(1,Math.max(0,(Date.now()-INICIO)/(ALVO-INICIO)));$('vod').textContent=(p*12).toFixed(3).replace('.',',')+' L'},200);
+
+const naos=['Calma, Gabi. Ainda faltam {d} dias.','O barman riu e te deu um suco de laranja.','Pedido anotado. Entrega prevista: 08/07.','Negado. Mas a gente guardou o limão.','Só água com gás e um canudinho fofo por enquanto.','O sistema diz: tente novamente em {d} dias.','Pedido em análise pela comissão de amigas.','Faltam {d} dias. Respira, dá um pega no pod e pede uma coxinha.','Pode ser só a água com gás? Sem a vodka? …ok, não chora.','O garçom anotou: 1 caipirosca de limão com Absolut pro dia 8/7, 00h00.','Bar fechado pra Gabi. Aberto pra todas as outras. 😈','A vodka mandou dizer que também tá com saudade.','Sistema fora do ar até julho. Obrigado pela compreensão.'];
+let ni=0;
+$('pedir').addEventListener('click',()=>{
+  const d=Math.max(0,Math.ceil((ALVO-Date.now())/864e5));
+  if(Date.now()>=ALVO){$('resp').textContent='SAINDO UMA RODADA PRA GABI! 🍹🍹🍹';chuva(60);return}
+  $('resp').textContent=naos[ni++%naos.length].replace('{d}',d);
+});
+function chuva(n){
+  const cores=['#ff2e93','#ffe600','#00e1ff','#ff7a00','#6a1bff','#9be15d'];
+  for(let i=0;i<n;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=cores[i%6];c.style.animationDuration=(2+Math.random()*2.5)+'s';c.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),5500)}
+}
+$('tonto').addEventListener('click',e=>{
+  const on=document.body.classList.toggle('drunk');
+  e.currentTarget.textContent=on?'VOLTAR AO NORMAL 😵‍💫':'MODO PÓS-FESTIVAL 🥴';
+  if(on)chuva(50);
+});
+}
+</script>
+</body>
+</html>

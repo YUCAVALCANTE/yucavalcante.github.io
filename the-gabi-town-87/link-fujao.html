@@ -1,0 +1,36 @@
+<!-- ===== LINK FUJÃO DA GABI: cole isto em qualquer página do site ===== -->
+<a href="https://yucavalcante.com/the-gabi-town-87/" id="gabi-fujao" data-text="???">???</a>
+<style>
+#gabi-fujao{position:fixed;left:70%;top:75%;z-index:9999;font:900 14px/1 monospace;letter-spacing:.1em;
+  color:#fff;background:#ff2e93;padding:10px 14px;border-radius:6px;text-decoration:none;
+  transition:left .18s ease-out,top .18s ease-out;user-select:none;-webkit-tap-highlight-color:transparent}
+#gabi-fujao::before,#gabi-fujao::after{content:attr(data-text);position:absolute;inset:0;padding:10px 14px;
+  background:inherit;border-radius:inherit;overflow:hidden}
+#gabi-fujao::before{color:#00e1ff;animation:gfj 1.3s infinite steps(2);left:2px}
+#gabi-fujao::after{color:#ffe600;animation:gfj 1s infinite steps(2) reverse;left:-2px}
+@keyframes gfj{0%{clip-path:inset(0 0 70% 0)}25%{clip-path:inset(60% 0 0 0);transform:translateX(-3px)}
+  50%{clip-path:inset(30% 0 40% 0);transform:translateX(3px)}75%{clip-path:inset(80% 0 5% 0)}100%{clip-path:inset(10% 0 60% 0)}}
+</style>
+<script>
+(function(){
+  var a=document.getElementById('gabi-fujao');if(!a)return;
+  var txt=['GABI','T0WN','???','8/7','Ǥ∆ßɨ','N4O','#@!%','TH3 T0WN'];
+  setInterval(function(){var t=txt[Math.random()*txt.length|0];a.textContent=t;a.dataset.text=t},180);
+  function foge(){
+    var w=innerWidth-a.offsetWidth-10,h=innerHeight-a.offsetHeight-10;
+    a.style.left=Math.max(10,Math.random()*w)+'px';a.style.top=Math.max(10,Math.random()*h)+'px';
+  }
+  // foge quando o mouse chega perto (raio de 140px)
+  document.addEventListener('mousemove',function(e){
+    var r=a.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+    if(dx*dx+dy*dy<140*140)foge();
+  });
+  // no celular: foge no primeiro toque
+  a.addEventListener('touchstart',function(e){e.preventDefault();foge()},{passive:false});
+  // e mesmo se alguém conseguir: o clique não funciona
+  a.addEventListener('click',function(e){e.preventDefault();foge()});
+  a.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();foge()}});
+  a.addEventListener('focus',foge);
+})();
+</script>
+<!-- ===== fim do link fujão ===== -->
