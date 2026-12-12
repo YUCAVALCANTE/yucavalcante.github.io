@@ -421,8 +421,8 @@
     'Bibliotecas Python': 'Python libraries',
     'Artigos e contos': 'Articles and stories',
     'Code Fauna: jogos para aprender tecnologia': 'Code Fauna: games to learn tech',
-    '3 jogos no ar': '3 games live',
-    '7 em breve': '7 coming soon',
+    '4 jogos no ar': '4 games live',
+    '6 em breve': '6 coming soon',
     '1 experiência especial': '1 special experience',
     'Dez universos interativos, gratuitos e open source para aprender ciência da computação, da lógica à inteligência artificial, da programação à infraestrutura e à matemática. Cada jogo tem seu próprio mascote e sua linguagem artística, e os novos chegam aos poucos. Sem vidas, sem relógio e sem conta obrigatória. Fora das trilhas, o Morpho.ux abre as Studio Experiences: um projeto especial de design de interfaces e experiência, sem exigir código.':
       'Ten free, open source interactive worlds to learn computer science, from logic to AI, from programming to infrastructure and mathematics. Each game has its own mascot and art style, and new ones arrive gradually. No lives, no timers and no account required. Outside the tracks, Morpho.ux opens Studio Experiences: a special project on interface and experience design, no code required.',
@@ -442,6 +442,7 @@
     'HTML, CSS e JavaScript ·': 'HTML, CSS and JavaScript ·',
     'jogar': 'play',
     'Lógica, dados e IA ·': 'Logic, data and AI ·',
+    'Rust e engenharia de software ·': 'Rust and software engineering ·',
     'Bancos de dados e SQL · em breve': 'Databases and SQL · coming soon',
     'Engenharia de dados · em breve': 'Data engineering · coming soon',
     'Rust e engenharia de software · em breve': 'Rust and software engineering · coming soon',
