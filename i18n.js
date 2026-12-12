@@ -201,7 +201,7 @@
     'métricas de cascata': 'cascade metrics',
     'API, SDK e interface': 'API, SDK and interface',
     'artigo e reprodução completa': 'paper and full reproduction',
-    'Rede temporal de dependências entre voos, com um ponto de origem de atraso irradiando para os vizinhos': 'Temporal network of flight dependencies, with a delay origin radiating to its neighbours',
+    'Céu azul com um avião branco e seu rastro sobre as nuvens; em traço fino, uma rede de rotas entre aeroportos com um ponto de atraso irradiando para os vizinhos': 'Blue sky with a white plane and its contrail above the clouds; in fine line art, a network of routes between airports with a delay point radiating to its neighbours',
 
     // Open source · Veritas
     'início jan/2028': 'starts Jan 2028',
