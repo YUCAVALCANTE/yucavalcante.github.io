@@ -427,6 +427,7 @@
     '7 jogos no ar': '7 games live',
     '9 jogos no ar': '9 games live',
     '10 jogos no ar': '10 games live',
+    '12 jogos no ar': '12 games live',
     '4 com ementa no ar': '4 with syllabus live',
     '5 com ementa no ar': '5 with syllabus live',
     '6 em breve': '6 coming soon',
@@ -439,8 +440,8 @@
       'Eleven free, open source interactive worlds to learn computer science, from logic to AI, from programming to infrastructure and mathematics. Each game has its own mascot and art style, and new ones arrive gradually. No lives, no timers and no account required. Outside the tracks, Morpho.ux opens Studio Experiences: a special project on interface and experience design, no code required.',
     '33 universos interativos, gratuitos e open source para aprender tecnologia: 23 jogos em cinco trilhas, dos fundamentos computacionais à inteligência artificial, da programação à infraestrutura e à eletrônica, e 10 Studio Experiences fora das trilhas. Cada jogo tem seu próprio mascote e sua linguagem artística, e os novos chegam aos poucos. Sem vidas, sem relógio e sem conta obrigatória. O Morpho.ux, de design de interfaces e experiência, já abre as Studio Experiences.':
       '33 free, open source interactive worlds to learn tech: 23 games across five tracks, from computational foundations to artificial intelligence, from programming to infrastructure and electronics, plus 10 Studio Experiences outside the tracks. Each game has its own mascot and art style, and new ones arrive gradually. No lives, no timer and no account required. Morpho.ux, on interface and experience design, already opens the Studio Experiences.',
-    '33 universos interativos, gratuitos e open source para aprender tecnologia: 23 jogos em cinco trilhas, dos fundamentos computacionais à inteligência artificial, da programação à infraestrutura e à eletrônica, e 10 Studio Experiences fora das trilhas. Cada jogo tem seu próprio mascote e sua linguagem artística, e os novos chegam aos poucos. Sem vidas, sem relógio e sem conta obrigatória. O Morpho.ux, de design de interfaces e experiência, e o Squirrel.sheet, um curso de Excel do zero, já abrem as Studio Experiences.':
-      '33 free, open source interactive worlds to learn tech: 23 games across five tracks, from computational foundations to artificial intelligence, from programming to infrastructure and electronics, plus 10 Studio Experiences outside the tracks. Each game has its own mascot and art style, and new ones arrive gradually. No lives, no timer and no account required. Morpho.ux, on interface and experience design, and Squirrel.sheet, an Excel course from zero, already open the Studio Experiences.',
+    '33 universos interativos, gratuitos e open source para aprender tecnologia: 23 jogos em cinco trilhas, dos fundamentos computacionais à inteligência artificial, da programação à infraestrutura e à eletrônica, e 10 Studio Experiences fora das trilhas. Cada jogo tem seu próprio mascote e sua linguagem artística, e os novos chegam aos poucos. Sem vidas, sem relógio e sem conta obrigatória. O Morpho.ux (design de interfaces), o Fox.fin (modelagem financeira), o Squirrel.sheet (Excel do zero) e o Penguin.money (educação financeira) já abrem as Studio Experiences.':
+      '33 free, open source interactive worlds to learn tech: 23 games across five tracks, from computational foundations to artificial intelligence, from programming to infrastructure and electronics, plus 10 Studio Experiences outside the tracks. Each game has its own mascot and art style, and new ones arrive gradually. No lives, no timer and no account required. Morpho.ux (interface design), Fox.fin (financial modelling), Squirrel.sheet (Excel from zero) and Penguin.money (financial literacy) already open the Studio Experiences.',
     '33 jogos no portfólio': '33 games in the portfolio',
     '33 jogos': '33 games',
     '23 nas trilhas e 10 Studio Experiences': '23 in the tracks and 10 Studio Experiences',
@@ -457,6 +458,9 @@
     'com o roteiro pronto ·': 'with the design ready ·',
     'o que vem aí': "what's coming",
     'Code Fauna: os onze jogos que já têm jogo ou ementa, cada mascote num medalhão, sobre uma floresta à noite': 'Code Fauna: the eleven games that already have a game or syllabus, each mascot in a medallion, over a forest at night',
+    '+ 17 jogos': '+ 17 games',
+    '+ 16 jogos': '+ 16 games',
+    'Educação financeira ·': 'Financial literacy ·',
     'Dados e IA': 'Data and AI',
     'Linux e Git': 'Linux and Git',
     'Redes': 'Networks',
@@ -487,6 +491,7 @@
     'Rust e engenharia de software ·': 'Rust and software engineering ·',
     'Design de interfaces e experiência (UI/UX) ·': 'Interface and experience design (UI/UX) ·',
     'Planilhas: Excel e Google Planilhas ·': 'Spreadsheets: Excel and Google Sheets ·',
+    'Modelagem financeira e Excel ·': 'Financial modelling and Excel ·',
     'Bancos de dados e SQL · em breve': 'Databases and SQL · coming soon',
     'Engenharia de dados · em breve': 'Data engineering · coming soon',
     'Rust e engenharia de software · em breve': 'Rust and software engineering · coming soon',
