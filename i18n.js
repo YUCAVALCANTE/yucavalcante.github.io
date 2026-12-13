@@ -424,6 +424,8 @@
     '4 jogos no ar': '4 games live',
     '5 jogos no ar': '5 games live',
     '6 jogos no ar': '6 games live',
+    '7 jogos no ar': '7 games live',
+    '4 com ementa no ar': '4 with syllabus live',
     '5 com ementa no ar': '5 with syllabus live',
     '6 em breve': '6 coming soon',
     '6 com ementa no ar': '6 with syllabus live',
