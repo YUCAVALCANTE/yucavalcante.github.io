@@ -453,6 +453,8 @@
     'com o roteiro pronto ·': 'with the design ready ·',
     'o que vem aí': "what's coming",
     'Code Fauna: os onze jogos que já têm jogo ou ementa, cada mascote num medalhão, sobre uma floresta à noite': 'Code Fauna: the eleven games that already have a game or syllabus, each mascot in a medallion, over a forest at night',
+    '+ 17 jogos': '+ 17 games',
+    'Educação financeira ·': 'Financial literacy ·',
     'Dados e IA': 'Data and AI',
     'Linux e Git': 'Linux and Git',
     'Redes': 'Networks',
