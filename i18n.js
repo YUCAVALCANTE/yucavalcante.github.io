@@ -547,9 +547,11 @@
     "Correções enviadas a projetos abertos de outras pessoas, revisadas e aceitas por quem os mantém. A ideia é seguir ajudando: escolher um problema real, resolver com testes e deixar o projeto melhor do que encontrei.": "Fixes sent to other people’s open projects, reviewed and accepted by their maintainers. The plan is to keep helping: pick a real problem, solve it with tests and leave the project better than I found it.",
     "Todas as contribuições aceitas": "All accepted contributions",
     // contribuicoes:inicio (gerado por scripts/atualizar_contribuicoes.py)
-    "7 aceitas": "7 merged",
-    "Aplicativo de finanças pessoais com cuotas, gastos fixos e espaços compartilhados. A tela de Analíticas ganhou um botão para exportar em CSV o resumo por cartão e a projeção dos próximos seis meses, com acentos preservados e proteção contra fórmulas, com 9 testes novos": "Personal finance app for instalments, fixed expenses and shared spaces. The Analytics screen gained a button that exports the per-card summary and the six-month projection as CSV, keeping accents and guarding against formula injection, with 9 new tests",
+    "8 aceitas": "8 merged",
+    "Ignora atalhos do editor durante a digitação": "Ignora atalhos do editor durante a digitação",
     "aceito": "merged",
+    "14 dez 2026": "Dec 14, 2026",
+    "Aplicativo de finanças pessoais com cuotas, gastos fixos e espaços compartilhados. A tela de Analíticas ganhou um botão para exportar em CSV o resumo por cartão e a projeção dos próximos seis meses, com acentos preservados e proteção contra fórmulas, com 9 testes novos": "Personal finance app for instalments, fixed expenses and shared spaces. The Analytics screen gained a button that exports the per-card summary and the six-month projection as CSV, keeping accents and guarding against formula injection, with 9 new tests",
     "12 dez 2026": "Dec 12, 2026",
     "Os comentários, a documentação e os testes passaram a dizer que o SDK é embutido em cada pacote de ferramentas e hooks, inclusive os dois TOOL.md que os agentes leem. Continuação do #195": "Comments, docs and tests now say the SDK is embedded in each tool and hook bundle, including the two TOOL.md files agents read. A follow-up to #195",
     "10 dez 2026": "Dec 10, 2026",
