@@ -7,7 +7,7 @@
 (function () {
   const EN = {
     // Project Resonance
-    "Nova York e São Paulo ligadas por ondas de mercado em torno de um dólar": "New York and São Paulo linked by market waves around a dollar sign",
+    "Composição abstrata de 37 planos sobre azul, um para cada queda de pelo menos 5% na amostra": "Abstract composition of 37 planes on blue, one per decline of at least 5% in the sample",
     "estudo interativo": "interactive study",
     "EUA e Brasil": "US and Brazil",
     "dados automáticos": "automatic updates",
