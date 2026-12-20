@@ -254,6 +254,10 @@
   .actions .btn.primary { box-shadow: 0 3px 0 var(--red-deep); }
 
   /* Open source */
+  .oss-capa.capa-asteria { align-items: stretch; background: #181727; }
+  .oss-capa.capa-asteria img { object-fit: cover; object-position: 60% 60%; }
+  #project-asteria .stat b { font-size: clamp(1rem, 1.4vw, 1.35rem); }
+  #project-asteria .stat { min-width: 0; overflow-wrap: anywhere; }
   .oss { background: var(--panel); border: 1px solid var(--fio); border-top: 2px solid var(--red); border-radius: 2px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
   .oss-capa { background: #14273e; display: flex; align-items: center; margin: 0; min-height: 260px; }
   .oss-capa img { display: block; width: 100%; height: auto; }
@@ -1086,6 +1090,25 @@
       <div class="oss-motor" id="squirrel-sheet"><b>Squirrel.sheet<small>Studio Experiences · 29</small></b><span>Planilhas: Excel e Google Planilhas · <a href="/squirrel-sheet/">jogar</a></span></div>
       <div class="oss-motor" id="penguin-money"><b>Penguin.money<small>Studio Experiences · 33</small></b><span>Educação financeira · <a href="/penguin-money/">jogar</a></span></div>
     </div>
+    <div class="oss-linha"></div>
+    <article class="oss" id="project-asteria">
+      <figure class="oss-capa capa-asteria"><img src="img/asteria.svg" alt="Um planeta cruza faixas de luz nas cores do espectro" width="600" height="600" loading="lazy"></figure>
+      <div class="oss-corpo">
+        <div class="oss-selos"><span class="status">laboratório interativo</span><span class="status">dados da NASA</span></div>
+        <h3>Project Asteria<small>Em busca de planetas na luz das estrelas</small></h3>
+        <p>Quando um planeta passa diante de uma estrela, parte da luz desaparece por algumas horas. Explore observações reais do Kepler e do TESS, procure quedas que se repetem e teste se o detector encontra um planeta que você mesmo simulou. Cada sinal é uma pista que precisa de revisão.</p>
+        <ul class="tags"><li>Kepler</li><li>TESS</li><li>Python</li><li>Astropy</li><li>PyTorch</li></ul>
+        <div class="stats">
+          <div class="stat"><b>17.230 estrelas</b><span>com eventos registrados pelo Kepler</span></div>
+          <div class="stat"><b>9.919 sinais</b><span>na fila de revisão</span></div>
+          <div class="stat"><b>272 curvas</b><span>observadas pelo Kepler e pelo TESS</span></div>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="/project-asteria/">Explorar o laboratório →</a>
+          <a class="btn" href="https://github.com/YUCAVALCANTE/project-asteria"><svg class="i fill"><use href="#i-github"/></svg>GitHub</a>
+        </div>
+      </div>
+    </article>
     <div class="oss-linha"></div>
     <article class="oss" id="project-resonance">
       <figure class="oss-capa capa-onda"><img src="img/resonance-37.svg" alt="Composição abstrata de 37 planos sobre azul, um para cada queda de pelo menos 5% na amostra" width="600" height="520" loading="lazy"></figure>
@@ -1929,7 +1952,7 @@
   }
 })();
 </script>
-<script src="/i18n.js?v=resonance3"></script>
+<script src="/i18n.js?v=asteria1"></script>
 <script>
   // Mini gráficos dos cards, a partir de dados/vitrine.json (gerado por scripts/atualizar_vitrine.py)
   (function () {

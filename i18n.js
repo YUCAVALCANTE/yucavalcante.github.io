@@ -6,6 +6,19 @@
 // Títulos dos artigos do Medium não são traduzidos (cada um já está no idioma em que foi escrito).
 (function () {
   const EN = {
+    // Project Asteria
+    "Um planeta cruza faixas de luz nas cores do espectro": "A planet crosses bands of light in the colors of the spectrum",
+    "laboratório interativo": "interactive lab",
+    "dados da NASA": "NASA data",
+    "Em busca de planetas na luz das estrelas": "Searching for planets in starlight",
+    "Quando um planeta passa diante de uma estrela, parte da luz desaparece por algumas horas. Explore observações reais do Kepler e do TESS, procure quedas que se repetem e teste se o detector encontra um planeta que você mesmo simulou. Cada sinal é uma pista que precisa de revisão.": "When a planet passes in front of a star, some of its light disappears for a few hours. Explore real Kepler and TESS observations, look for recurring dips and test whether the detector can find a planet you simulated. Each signal is a clue that needs review.",
+    "17.230 estrelas": "17,230 stars",
+    "com eventos registrados pelo Kepler": "with events recorded by Kepler",
+    "9.919 sinais": "9,919 signals",
+    "na fila de revisão": "in the review queue",
+    "272 curvas": "272 light curves",
+    "observadas pelo Kepler e pelo TESS": "observed by Kepler and TESS",
+    "Explorar o laboratório →": "Explore the lab →",
     // Project Resonance
     "Composição abstrata de 37 planos sobre azul, um para cada queda de pelo menos 5% na amostra": "Abstract composition of 37 planes on blue, one per decline of at least 5% in the sample",
     "estudo interativo": "interactive study",
