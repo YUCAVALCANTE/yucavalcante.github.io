@@ -492,7 +492,7 @@
     '7 jogos no ar': '7 games live',
     '9 jogos no ar': '9 games live',
     '10 jogos no ar': '10 games live',
-    '17 jogos no ar': '17 games live',
+    '18 jogos no ar': '18 games live',
     '1 com ementa no ar': '1 with syllabus live',
     '5 com ementa no ar': '5 with syllabus live',
     '6 em breve': '6 coming soon',
