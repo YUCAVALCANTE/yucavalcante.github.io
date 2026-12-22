@@ -154,7 +154,7 @@
   .nav-item:hover .nav-sub, .nav-item:focus-within .nav-sub { opacity: 1; visibility: visible; transform: none; }
   .top nav .nav-sub a { padding: 8px 10px; border-radius: 3px; font-size: .875rem; white-space: nowrap; color: var(--ink-2); }
   .top nav .nav-sub a:hover { background: var(--fill); color: var(--red-ink); }
-  #bibliotecas, #human-autonomy { scroll-margin-top: 84px; }
+  #bibliotecas, #human-autonomy, #code-fauna-jogos, #code-fauna-studio { scroll-margin-top: 84px; }
   .top .btn { min-height: 36px; padding: 0 14px; font-size: .875rem; }
   .top-end { display: flex; align-items: center; gap: 10px; }
   .lang { display: inline-flex; padding: 3px; gap: 2px; border-radius: 9999px; border: 1px solid var(--line); }
@@ -284,8 +284,7 @@
   .oss-selos { display: flex; flex-wrap: wrap; gap: 6px; }
   .oss-motores { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin-top: 18px; border-top: 1.5px solid var(--ink); }
   .oss-motores.quatro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .oss-motores.studio { grid-template-columns: 1fr; margin-top: 0; border-top: 0; }
-  .oss-motores.studio .oss-motor b small { margin-left: 10px; font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .oss-motores.studio .oss-motor b small { display: block; margin: 4px 0 2px; font-size: .68rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .oss-linha + .oss { margin-top: 64px; }
   .libs-head { margin-top: 80px; display: flex; flex-direction: column; gap: 10px; padding-top: 28px; border-top: 1.5px solid var(--ink); }
   .libs-head h3 { margin: 0; font-weight: 700; font-size: 1.85rem; letter-spacing: -.03em; line-height: 1.05; }
@@ -626,9 +625,17 @@
         </div>
       </div>
       <div class="nav-item">
+        <a href="#code-fauna" aria-haspopup="true">Code Fauna</a>
+        <div class="nav-sub">
+          <a href="#code-fauna">Jogos para aprender tecnologia</a>
+          <a href="#code-fauna-jogos">Jogos das trilhas</a>
+          <a href="#code-fauna-studio">Studio Experiences</a>
+          <a href="/code-fauna/">Página da coleção</a>
+        </div>
+      </div>
+      <div class="nav-item">
         <a href="#open-source" aria-haspopup="true">Open source</a>
         <div class="nav-sub">
-          <a href="#code-fauna">Code Fauna: jogos para aprender tecnologia</a>
           <a href="#open-source">Pesquisa aplicada</a>
           <a href="#bibliotecas">Bibliotecas Python</a>
           <a href="#human-autonomy">Technology for Human Autonomy</a>
@@ -1043,17 +1050,17 @@
     </div>
 </section>
 
-  <section class="band" id="open-source" aria-labelledby="oss-titulo">
+  <section class="band" id="code-fauna" aria-labelledby="fauna-titulo">
   <div class="in">
     <div class="sec-head">
-      <h2 id="oss-titulo">Open source</h2>
-      <p>Projetos maiores, abertos e em público: a proposta, a arquitetura e os prazos ficam no GitHub desde o primeiro dia.</p>
+      <h2 id="fauna-titulo">Code Fauna</h2>
+      <p>Minha coleção de jogos para aprender tecnologia do zero. Cada jogo é um mundo, com mascote, arte e história próprios.</p>
     </div>
-    <article class="oss" id="code-fauna">
+    <article class="oss">
       <figure class="oss-capa capa-floresta"><img src="img/code-fauna-capa.webp" alt="Code Fauna: os onze jogos que já têm jogo ou ementa, cada mascote num medalhão, sobre uma floresta à noite" width="1200" height="1080" loading="lazy"></figure>
       <div class="oss-corpo">
-        <div class="oss-selos"><span class="status">13 jogos no ar</span><span class="status">4 com ementa no ar</span><span class="status">33 jogos no portfólio</span><span class="status">grátis</span><span class="status">português e inglês</span></div>
-        <h3>Code Fauna<small>Different worlds. Different languages. One journey.</small></h3>
+        <div class="oss-selos"><span class="status">14 jogos no ar</span><span class="status">4 com ementa no ar</span><span class="status">33 jogos no portfólio</span><span class="status">grátis</span><span class="status">português e inglês</span></div>
+        <h3 lang="en">Different worlds. Different languages. One journey.</h3>
         <p>33 universos interativos, gratuitos e open source para aprender tecnologia: 23 jogos em cinco trilhas, dos fundamentos computacionais à inteligência artificial, da programação à infraestrutura e à eletrônica, e 10 Studio Experiences fora das trilhas. Cada jogo tem seu próprio mascote e sua linguagem artística, e os novos chegam aos poucos. Sem vidas, sem relógio e sem conta obrigatória. O Morpho.ux (design de interfaces), o Owl.bi (Business Intelligence), o Fox.fin (modelagem financeira), o Squirrel.sheet (Excel do zero) e o Penguin.money (educação financeira) já abrem as Studio Experiences.</p>
         <ul class="tags"><li>Python</li><li>Web</li><li>Rust</li><li>SQL</li><li>Dados e IA</li><li>Linux e Git</li><li>Redes</li><li>Segurança</li><li>Matemática</li><li>Estatística</li><li>Algoritmos</li><li>Machine learning</li><li>Cloud</li><li>Arduino e IoT</li><li>UI/UX</li><li>Excel</li><li>BI</li></ul>
         <div class="stats">
@@ -1067,7 +1074,7 @@
         </div>
       </div>
     </article>
-    <div class="oss-motores quatro">
+    <div class="oss-motores quatro" id="code-fauna-jogos">
       <div class="oss-motor" id="octopus-alg"><b>Octopus.alg</b><span>Algoritmos e estruturas de dados · <a href="/octopus-alg/">jogar</a></span></div>
       <div class="oss-motor" id="nautilus-math"><b>Nautilus.math</b><span>Matemática computacional · <a href="/nautilus-math/">jogar</a></span></div>
       <div class="oss-motor" id="finch-stat"><b>Finch.stat</b><span>Estatística · <a href="/finch-stat/">jogar</a></span></div>
@@ -1083,14 +1090,22 @@
       <div class="oss-motor" id="mantis-sec"><b>Mantis.sec</b><span>Segurança cibernética · <a href="/mantis-sec/">ver ementa</a></span></div>
       <div class="oss-motor" id="code-fauna-futuros"><b>+ 15 jogos</b><span>com o roteiro pronto · <a href="/code-fauna/#o-que-vem">o que vem aí</a></span></div>
     </div>
-    <div class="oss-motores studio">
+    <div class="oss-motores studio" id="code-fauna-studio">
       <div class="oss-motor" id="morpho-ux"><b>Morpho.ux<small>Studio Experiences · 24</small></b><span>Design de interfaces e experiência (UI/UX) · <a href="/morpho-ux/">jogar</a></span></div>
       <div class="oss-motor" id="owl-bi"><b>Owl.bi<small>Studio Experiences · 25</small></b><span>Business Intelligence e modelagem · <a href="/owl-bi/">jogar</a></span></div>
       <div class="oss-motor" id="fox-fin"><b>Fox.fin<small>Studio Experiences · 27</small></b><span>Modelagem financeira e Excel · <a href="/fox-fin/">jogar</a></span></div>
       <div class="oss-motor" id="squirrel-sheet"><b>Squirrel.sheet<small>Studio Experiences · 29</small></b><span>Planilhas: Excel e Google Planilhas · <a href="/squirrel-sheet/">jogar</a></span></div>
       <div class="oss-motor" id="penguin-money"><b>Penguin.money<small>Studio Experiences · 33</small></b><span>Educação financeira · <a href="/penguin-money/">jogar</a></span></div>
     </div>
-    <div class="oss-linha"></div>
+  </div>
+  </section>
+
+  <section class="band alt" id="open-source" aria-labelledby="oss-titulo">
+  <div class="in">
+    <div class="sec-head">
+      <h2 id="oss-titulo">Open source</h2>
+      <p>Projetos maiores, abertos e em público: a proposta, a arquitetura e os prazos ficam no GitHub desde o primeiro dia.</p>
+    </div>
     <article class="oss" id="project-asteria">
       <figure class="oss-capa capa-asteria"><img src="img/asteria.svg" alt="Um planeta cruza faixas de luz nas cores do espectro" width="600" height="600" loading="lazy"></figure>
       <div class="oss-corpo">
@@ -1412,7 +1427,7 @@
   </div>
 </section>
 
-  <section class="band alt" id="estudos" aria-labelledby="estudos-titulo">
+  <section class="band" id="estudos" aria-labelledby="estudos-titulo">
   <div class="in">
     <div class="sec-head">
       <h2 id="estudos-titulo">Mais no GitHub</h2>
@@ -1438,7 +1453,7 @@
     </div>
 </section>
 
-<section class="band" id="formacao" aria-labelledby="form-titulo">
+<section class="band alt" id="formacao" aria-labelledby="form-titulo">
   <div class="in">
     <div class="sec-head">
       <h2 id="form-titulo">Formação e estudos</h2>
@@ -1529,7 +1544,7 @@
   </div>
 </section>
 
-<section class="band alt" id="certificacoes" aria-labelledby="cert-titulo">
+<section class="band" id="certificacoes" aria-labelledby="cert-titulo">
   <div class="in">
     <div class="sec-head">
       <h2 id="cert-titulo">Certificações</h2>
@@ -1563,7 +1578,7 @@
   </div>
 </section>
 
-<section class="band" id="academico" aria-labelledby="academico-titulo">
+<section class="band alt" id="academico" aria-labelledby="academico-titulo">
   <div class="in">
     <div class="sec-head">
       <h2 id="academico-titulo">Trabalhos acadêmicos</h2>
@@ -1888,6 +1903,7 @@
         <h3>Trabalho</h3>
         <ul>
           <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#code-fauna">Code Fauna</a></li>
           <li><a href="#open-source">Open source</a></li>
           <li><a href="#estudos">Mais no GitHub</a></li>
           <li><a href="#academico">Trabalhos acadêmicos</a></li>
@@ -1960,7 +1976,7 @@
   }
 })();
 </script>
-<script src="/i18n.js?v=cd76e7a52"></script>
+<script src="/i18n.js?v=a6d30a985"></script>
 <script>
   // Mini gráficos dos cards, a partir de dados/vitrine.json (gerado por scripts/atualizar_vitrine.py)
   (function () {
