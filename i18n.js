@@ -508,6 +508,9 @@
     '33 universos interativos, gratuitos e open source para aprender tecnologia: 23 jogos em cinco trilhas, dos fundamentos computacionais à inteligência artificial, da programação à infraestrutura e à eletrônica, e 10 Studio Experiences fora das trilhas. Cada jogo tem seu próprio mascote e sua linguagem artística, e os novos chegam aos poucos. Sem vidas, sem relógio e sem conta obrigatória. O Morpho.ux (design de interfaces), o Owl.bi (Business Intelligence), o Fox.fin (modelagem financeira), o Squirrel.sheet (Excel do zero) e o Penguin.money (educação financeira) já abrem as Studio Experiences.':
       '33 free, open source interactive worlds to learn tech: 23 games across five tracks, from computational foundations to artificial intelligence, from programming to infrastructure and electronics, plus 10 Studio Experiences outside the tracks. Each game has its own mascot and art style, and new ones arrive gradually. No lives, no timer and no account required. Morpho.ux (interface design), Owl.bi (Business Intelligence), Fox.fin (financial modelling), Squirrel.sheet (Excel from zero) and Penguin.money (financial literacy) already open the Studio Experiences.',
     '33 jogos no portfólio': '33 games in the portfolio',
+    '39 jogos no portfólio': '39 games in the portfolio',
+    '39 jogos': '39 games',
+    '27 nas trilhas e 12 Studio Experiences': '27 in the tracks and 12 Studio Experiences',
     '33 jogos': '33 games',
     '23 nas trilhas e 10 Studio Experiences': '23 in the tracks and 10 Studio Experiences',
     '5 trilhas': '5 tracks',
