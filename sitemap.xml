@@ -506,6 +506,48 @@
   <url><loc>https://yucavalcante.com/weaver-hub/</loc></url>
   <url><loc>https://yucavalcante.com/armadillo-ts/</loc></url>
   <url><loc>https://yucavalcante.com/turtle-geo/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/ementa/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/latitude-e-longitude/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/ordem-lat-lon/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/coordenadas-em-python/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/bounding-box-python/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/quantos-km-tem-um-grau/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/haversine-python/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/unidades-de-distancia/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/precisao-do-gps/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/ponto-linha-poligono/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/area-e-comprimento-shapely/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/poligono-invalido-shapely/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/contains-e-intersects/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/projecao-cartografica/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/epsg-4326-3857-utm/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/set-crs-e-to-crs/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/area-na-web-mercator/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/geopandas-geodataframe/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/filtrar-geopandas/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/dados-ausentes-geopandas/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/camadas-de-um-mapa/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/predicados-espaciais/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/buffer-geopandas/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/sjoin-geopandas/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/duplicatas-no-sjoin/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/contagem-ou-taxa/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/quantis-ou-intervalos-iguais/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/cores-de-mapas/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/legenda-de-mapa/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/grafos-networkx/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/caminho-mais-curto-python/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/rota-mais-curta-ou-mais-rapida/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/rota-interditada-networkx/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/o-que-e-raster/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/resolucao-espacial/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/ndvi-python/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/limiar-de-ndvi/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/pergunta-de-analise-espacial/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/municipios-brasileiros-python/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/validar-distancias-python/</loc></url>
+  <url><loc>https://yucavalcante.com/turtle-geo/aulas/readme-de-analise/</loc></url>
   <url><loc>https://yucavalcante.com/meerkat-bot/</loc></url>
   <url><loc>https://yucavalcante.com/bowerbird-viz/</loc></url>
   <url><loc>https://yucavalcante.com/centipede-chain/</loc></url>
