@@ -429,6 +429,62 @@
   <url><loc>https://yucavalcante.com/heron-arch/</loc></url>
   <url><loc>https://yucavalcante.com/koala-app/</loc></url>
   <url><loc>https://yucavalcante.com/raccoon-ml/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/ementa/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/arvore-de-decisao-gini/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/baseline-machine-learning/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/baseline-sazonal-ingenua/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/class-weight-limiar-python/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/columntransformer-scikit-learn/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/cross-val-score-python/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/decisiontree-randomforest-python/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/detectar-drift-com-classificador/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/detector-de-drift-python/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/dummyclassifier-scikit-learn/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/equidade-erro-por-grupo/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/gridsearchcv-python/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/groupkfold-stratifiedkfold/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/hiperparametro-o-que-e/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/importancia-por-permutacao/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/interpretar-coeficientes/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/k-means-como-funciona/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/kmeans-agglomerative-python/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/knn-k-vizinhos-mais-proximos/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/lags-series-temporais-python/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/limiar-de-decisao-classificacao/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/linearregression-ridge-python/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/logisticregression-kneighbors-python/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/mae-ou-rmse/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/matriz-de-confusao-precisao-recall/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/matriz-de-custos-classes-desbalanceadas/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/max-depth-e-random-forest/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/metricas-scikit-learn-auc/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/model-card-relatorio-de-limites/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/mudanca-de-distribuicao-data-drift/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/multinomialnb-python/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/naive-bayes-independencia/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/o-que-e-machine-learning/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/one-hot-encoding-e-imputacao/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/overfitting-e-regularizacao/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/padronizacao-standardscaler/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/pca-componente-principal/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/pca-padronizar-antes/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/pca-scikit-learn-python/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/pipeline-completo-scikit-learn/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/pipeline-scikit-learn-vazamento/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/quantos-clusters-silhueta/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/regressao-linear-mae/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/regressao-logistica-fronteira-de-decisao/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/reprodutibilidade-machine-learning/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/ruido-de-rotulo/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/svc-kernel-rbf-python/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/svm-margem/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/svm-parametro-c-e-escala/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/teorema-de-bayes-com-contagens/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/train-test-split-python/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/treino-validacao-e-teste/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/validacao-cruzada-k-fold/</loc></url>
+  <url><loc>https://yucavalcante.com/raccoon-ml/aulas/validacao-em-series-temporais/</loc></url>
   <url><loc>https://yucavalcante.com/axolotl-dl/</loc></url>
   <url><loc>https://yucavalcante.com/orca-ml/</loc></url>
   <url><loc>https://yucavalcante.com/elephant-gov/</loc></url>
