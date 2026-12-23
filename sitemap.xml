@@ -496,5 +496,32 @@
   <url><loc>https://yucavalcante.com/bowerbird-viz/</loc></url>
   <url><loc>https://yucavalcante.com/centipede-chain/</loc></url>
   <url><loc>https://yucavalcante.com/termite-cicd/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/ementa/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/alertas-sli-prometheus-grafana/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/build-reproduzivel-dependencias-travadas/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/cache-no-ci-e-artefatos/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/cadeia-de-suprimentos-sbom-digest/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/canary-blue-green-feature-flag/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/continuous-delivery-vs-continuous-deployment/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/docker-imagem-menor-multi-stage/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/docker-tag-digest-registry/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/github-actions-gitlab-ci-jenkins/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/gitops-argo-cd-synced-healthy/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/integracao-continua-pipeline/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/kubernetes-deployment-service-probes/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/limite-wip-kanban-lei-de-little/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/lotes-pequenos-fatiar-historias/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/menor-privilegio-oidc-assinatura-slsa/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/metricas-dora/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/o-que-e-devops-fluxo-de-valor/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/observabilidade-metricas-logs-traces/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/ordem-dos-testes-ci-piramide/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/resposta-a-incidentes-rollback/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/slo-orcamento-de-erro-postmortem/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/terraform-plan-como-ler/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/terraform-state-drift-modulos/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/testes-instaveis-flaky-tests/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/trunk-based-development-branches-curtas/</loc></url>
+  <url><loc>https://yucavalcante.com/termite-cicd/aulas/versionamento-semantico-semver/</loc></url>
   <url><loc>https://yucavalcante.com/project-asteria/</loc></url>
 </urlset>
