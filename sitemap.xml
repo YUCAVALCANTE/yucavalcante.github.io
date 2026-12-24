@@ -606,6 +606,48 @@
   <url><loc>https://yucavalcante.com/otter-ops/</loc></url>
   <url><loc>https://yucavalcante.com/weaver-hub/</loc></url>
   <url><loc>https://yucavalcante.com/armadillo-ts/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/ementa/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/o-que-e-typescript/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/inferencia-de-tipos-typescript/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/any-ou-unknown-typescript/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/typescript-nao-valida-em-tempo-de-execucao/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/interface-typescript-campos-opcionais/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/arrays-e-tuplas-typescript/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/interface-ou-type-e-record/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/partial-pick-omit-keyof-typescript/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/funcoes-typescript-parametros-e-retorno/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/callbacks-typescript-tipo-de-funcao/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/testes-com-vitest-typescript/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/promise-async-await-typescript/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/union-types-e-narrowing-typescript/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/null-undefined-strictnullchecks/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/discriminated-unions-typescript/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/type-guards-typescript/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/generics-typescript/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/generics-extends-keyof-typescript/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/mapped-types-e-tipos-genericos/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/conditional-types-infer-typescript/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/componentes-react-typescript/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/children-reactnode-composicao-react/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/props-discriminadas-componentprops-react/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/render-puro-react/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/usestate-typescript-regras-dos-hooks/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/estado-imutavel-react/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/estado-derivado-e-elevar-estado-react/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/usereducer-typescript/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/key-em-listas-react/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/formulario-controlado-react-typescript/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/formulario-acessivel-react/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/useactionstate-testing-library-react/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/estados-de-carregamento-react/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/validar-json-typescript/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/useeffect-abortcontroller-corrida/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/custom-hook-typescript-error-boundary/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/arquitetura-react-typescript-tsconfig/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/context-api-typescript-memo/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/testes-de-frontend-qual-tipo-usar/</loc></url>
+  <url><loc>https://yucavalcante.com/armadillo-ts/aulas/vite-tsc-ci-deploy-react/</loc></url>
   <url><loc>https://yucavalcante.com/turtle-geo/</loc></url>
   <url><loc>https://yucavalcante.com/turtle-geo/ementa/</loc></url>
   <url><loc>https://yucavalcante.com/turtle-geo/aulas/</loc></url>
