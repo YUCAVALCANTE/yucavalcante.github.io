@@ -68,6 +68,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&text=Vaeirst&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@600&text=Hinorz&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&text=Agrsu&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,400&text=Gai&display=swap" rel="stylesheet">
 <style>
   /* Estética editorial: papel creme, tinta quase preta, um único vermelho (#cf2a15), fios finos
      verde-acinzentados e silhuetas pequenas. Cabeçalhos de seção numerados e alinhados à esquerda,
@@ -277,6 +281,47 @@
   .oss-capa.capa-floresta { background: #0d1611; }
   .oss-capa.capa-ceu { background: #0a1a5c; align-items: stretch; }
   .oss-capa.capa-ceu img { object-fit: cover; object-position: 62% 100%; }
+  /* Quadros do Pantheon: cada projeto com a arte, a letra e a cor dele */
+  .quadros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 64px; }
+  #pantheon { scroll-margin-top: 90px; }
+  .quadro { position: relative; display: flex; flex-direction: column; background: var(--q-fundo); color: var(--q-tinta); overflow: hidden; container-type: inline-size; }
+  .quadro figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; }
+  .quadro img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .5s cubic-bezier(.2, .7, .2, 1); }
+  .quadro:hover img { scale: 1.025; }
+  .quadro-t { padding: 26px 28px 24px; display: flex; flex-direction: column; flex: 1; }
+  .quadro h3 { margin: 0; }
+  .quadro h3 a { color: inherit; text-decoration: none; display: block; width: fit-content; }
+  .quadro h3 a::after { content: ""; position: absolute; inset: 0; }
+  .quadro h3 a:focus-visible { outline: none; }
+  .quadro:has(h3 a:focus-visible) { outline: 3px solid var(--red); outline-offset: 4px; }
+  .quadro-s { margin: 18px 0 0; font-size: 1.0625rem; font-weight: 600; letter-spacing: -.01em; }
+  .quadro-p { margin: 6px 0 20px; font-size: 1rem; line-height: 1.55; max-width: 34em; text-wrap: pretty; }
+  .quadro-r { margin: auto 0 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: .9rem; }
+  .quadro-r a { position: relative; z-index: 1; color: inherit; font-weight: 600; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+  .quadro-r a { text-decoration: underline; border: 0; }
+  .quadro-r a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+  .quadro.largo { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+  .quadro.largo .quadro-t { padding: 40px; justify-content: flex-end; }
+  .quadro.largo .quadro-r { margin-top: 0; }
+  @media (max-width: 760px) {
+    .quadros, .quadro.largo { grid-template-columns: minmax(0, 1fr); }
+    .quadros { gap: 20px; margin-top: 44px; }
+    .quadro-t, .quadro.largo .quadro-t { padding: 22px 20px 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .quadro img { transition: none; } .quadro:hover img { scale: 1; } }
+  .q-veritas { --q-fundo: #792d38; --q-tinta: #f6ead3; }
+  .q-veritas h3 { font: 500 clamp(4.34rem, 20.0cqi, 7rem)/.8 'Cormorant Garamond',Garamond,serif; letter-spacing:-.045em; }
+  .q-veritas img { object-position: 50% 45%; }
+  .q-horizon { --q-fundo: #0d392f; --q-tinta: #f2f3e4; }
+  .q-horizon h3 { font: 600 clamp(3.72rem, 17.1cqi, 6rem)/.9 Jost,Futura,sans-serif; letter-spacing:-.045em; }
+  .q-horizon img { object-position: 50% 12%; }
+  .q-argus { --q-fundo: #a12016; --q-tinta: #f4efe7; }
+  .q-argus h3 { font: 800 clamp(4.65rem, 21.4cqi, 7.5rem)/.98 'Barlow Condensed',Impact,sans-serif; letter-spacing:-.02em; }
+  .q-argus img { object-position: 50% 48%; }
+  .q-gaia { --q-fundo: #1e3924; --q-tinta: #f3ebd1; }
+  .q-gaia h3 { font: 400 clamp(4.03rem, 18.6cqi, 6.5rem)/.85 Fraunces,Georgia,serif; letter-spacing:-.05em; }
+  .q-gaia img { object-position: 50% 60%; }
+  /* fim dos quadros */
   .oss-corpo { padding: 30px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .oss-corpo h3 { margin: 0; font-weight: 700; font-size: 1.85rem; letter-spacing: -.03em; line-height: 1.05; }
   .oss-corpo h3 small { display: block; font-size: .86rem; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-top: 8px; }
@@ -1224,159 +1269,43 @@
         <li><time>jun</time><b>v1.0 Research Release</b><span>artigo e reprodução completa</span></li>
       </ol>
     </div>
-    <article class="oss">
-      <figure class="oss-capa"><img src="img/veritas-capa.png" alt="Grafo de evidências: um evento editorial, as citações que dependem dele, contextos, evidências e revisão" width="1582" height="678" loading="lazy"></figure>
-      <div class="oss-corpo">
-        <div class="oss-selos"><span class="status">em planejamento</span><span class="status">início jul/2027</span><span class="status">v1.0 dez/2027</span></div>
-        <h3>Project Veritas<small>Open Scientific Knowledge Integrity Engine</small></h3>
-        <p>Infraestrutura aberta para rastrear como retratações e correções se propagam pela literatura científica: um artigo retratado continua sendo citado, e a retratação não chega a todos. Combina um grafo temporal de evidências, NLP de contextos de citação (com abstenção), uma fila de revisão auditável e RAG verificável, em que toda afirmação aponta para um trecho real.</p>
-        <ul class="tags"><li>Grafos temporais</li><li>NLP científico</li><li>GraphRAG</li><li>Retraction Watch</li><li>OpenAlex</li><li>DuckDB</li><li>MCP</li></ul>
-        <div class="stats">
-          <div class="stat"><b>4 motores</b><span>grafo, NLP de citações, priorização e RAG verificável</span></div>
-          <div class="stat"><b>12 meses</b><span>de roadmap, em 9 releases com critério de aceite</span></div>
-          <div class="stat"><b>5,4%</b><span>das citações pós-retratação reconheciam a retratação (Hsiao e Schneider, 2022)</span></div>
+    <div class="quadros" id="pantheon">
+      <article class="quadro q-veritas">
+        <figure><img src="img/pantheon/veritas.webp" alt="Caderno antigo com flores secas, amarrado por um fio bordô" width="1120" height="1120" loading="lazy"></figure>
+        <div class="quadro-t">
+          <h3><a href="/project-veritas/">Veritas</a></h3>
+          <p class="quadro-s">Integridade da ciência</p>
+          <p class="quadro-p">Um artigo é retratado, e os que o citaram continuam na estante. O Veritas vai seguir o fio entre eles.</p>
+          <p class="quadro-r"><span>Começa em julho de 2027</span><a href="https://github.com/YUCAVALCANTE/project-veritas" aria-label="Veritas no GitHub">GitHub</a></p>
         </div>
-        <div class="actions">
-          <a class="btn primary" href="/project-veritas/">Ver o projeto →</a>
-          <a class="btn" href="https://github.com/YUCAVALCANTE/project-veritas"><svg class="i fill"><use href="#i-github"/></svg>GitHub</a>
+      </article>
+      <article class="quadro q-horizon">
+        <figure><img src="img/pantheon/horizon.webp" alt="Rampa com corrimão, símbolo de acessibilidade, seta e faixa de pedestres" width="1120" height="1120" loading="lazy"></figure>
+        <div class="quadro-t">
+          <h3><a href="/project-horizon/">Horizon</a></h3>
+          <p class="quadro-s">Rotas a pé acessíveis</p>
+          <p class="quadro-p">O caminho mais curto pode ter uma escada no meio. O Horizon vai procurar o caminho que a pessoa consegue fazer.</p>
+          <p class="quadro-r"><span>Começa em janeiro de 2028</span><a href="https://github.com/YUCAVALCANTE/project-horizon" aria-label="Horizon no GitHub">GitHub</a></p>
         </div>
-      </div>
-    </article>
-    <div class="oss-motores quatro">
-      <div class="oss-motor"><b>TEG</b><span>Grafo temporal de obras, versões e eventos editoriais</span></div>
-      <div class="oss-motor"><b>SCA</b><span>Classifica cada contexto de citação, com abstenção</span></div>
-      <div class="oss-motor"><b>EPE</b><span>Transforma uma retratação numa fila de revisão auditável</span></div>
-      <div class="oss-motor"><b>V-RAG</b><span>Busca híbrida em que toda afirmação aponta para um trecho</span></div>
-    </div>
-    <div class="oss-linha">
-      <h4>Prazos · jul–dez 2027</h4>
-      <ol class="marcos">
-        <li><time>jul</time><b>v0.1 Foundation</b><span>protocolo, licenças e amostra</span></li>
-        <li><time>ago</time><b>v0.2 Data Engine</b><span>ingestão e identidade</span></li>
-        <li><time>set</time><b>v0.3 Temporal Graph</b><span>grafo e status por data</span></li>
-        <li><time>out</time><b>v0.4 Citation Intelligence</b><span>corpus anotado e baselines</span></li>
-        <li><time>out</time><b>v0.5 Review Engine</b><span>fila de revisão validada</span></li>
-        <li><time>nov</time><b>v0.6 Verified Retrieval</b><span>V-RAG e benchmark</span></li>
-        <li><time>dez</time><b>v0.7 Developer Platform</b><span>CLI, API e SDK</span></li>
-        <li><time>dez</time><b>v0.8 Workbench</b><span>interface de revisão</span></li>
-        <li><time>dez</time><b>v1.0 Research Release</b><span>experimentos e relatório</span></li>
-      </ol>
-    </div>
-    <article class="oss">
-      <figure class="oss-capa"><img src="img/horizon-capa.png" alt="Rede pedonal: a rota mais curta passa por uma escada; a alternativa segue por travessia e rampa; um trecho sem evidência aparece tracejado" width="1582" height="678" loading="lazy"></figure>
-      <div class="oss-corpo">
-        <div class="oss-selos"><span class="status">em planejamento</span><span class="status">início jan/2028</span><span class="status">v1.0 jun/2028</span></div>
-        <h3>Project Horizon<small>Adaptive Urban Accessibility Intelligence Engine</small></h3>
-        <p>Infraestrutura aberta para modelar barreiras nas calçadas e calcular rotas a pé compatíveis com as necessidades de cada pessoa, sem confundir falta de informação com falta de obstáculo. Combina grafo pedonal, fusão de evidências com incerteza explícita, custo por perfil e roteamento multicritério, com dados reais do Project Sidewalk, do OpenStreetMap e do GeoSampa, começando por São Paulo.</p>
-        <ul class="tags"><li>Geoespacial</li><li>Roteamento multicritério</li><li>Incerteza</li><li>OpenStreetMap</li><li>GeoPandas</li><li>Acessibilidade</li></ul>
-        <div class="stats">
-          <div class="stat"><b>5 motores</b><span>grafo, evidências, custo, rotas e visão</span></div>
-          <div class="stat"><b>12 meses</b><span>de roadmap, em 7 marcos com critério de aceite</span></div>
-          <div class="stat"><b>5 estados</b><span>por atributo: confirmado, candidato, conflitante, desconhecido, obsoleto</span></div>
+      </article>
+      <article class="quadro q-argus">
+        <figure><img src="img/pantheon/argus.webp" alt="Olho em retícula dentro de um anel vermelho, com tarjas pretas" width="1120" height="1120" loading="lazy"></figure>
+        <div class="quadro-t">
+          <h3><a href="/project-argus/">Argus</a></h3>
+          <p class="quadro-s">Preços em compras públicas</p>
+          <p class="quadro-p">O mesmo papel, dois preços. O Argus vai mostrar quanto dessa diferença existe depois que a comparação fica justa.</p>
+          <p class="quadro-r"><span>Começa em julho de 2028</span><a href="https://github.com/YUCAVALCANTE/project-argus" aria-label="Argus no GitHub">GitHub</a></p>
         </div>
-        <div class="actions">
-          <a class="btn primary" href="/project-horizon/">Ver o projeto →</a>
-          <a class="btn" href="https://github.com/YUCAVALCANTE/project-horizon"><svg class="i fill"><use href="#i-github"/></svg>GitHub</a>
+      </article>
+      <article class="quadro q-gaia">
+        <figure><img src="img/pantheon/gaia.webp" alt="Relevo gravado visto de cima, cortado por um rio turquesa" width="1120" height="1120" loading="lazy"></figure>
+        <div class="quadro-t">
+          <h3><a href="/project-gaia/">Gaia</a></h3>
+          <p class="quadro-s">Previsão de cheias</p>
+          <p class="quadro-p">A chuva cai num lugar e a cheia aparece em outro, dias depois. O Gaia vai estudar esse caminho.</p>
+          <p class="quadro-r"><span>Começa em janeiro de 2029</span><a href="https://github.com/YUCAVALCANTE/project-gaia" aria-label="Gaia no GitHub">GitHub</a></p>
         </div>
-      </div>
-    </article>
-    <div class="oss-motores">
-      <div class="oss-motor"><b>PGE</b><span>Grafo pedonal com lados da rua e sentidos separados</span></div>
-      <div class="oss-motor"><b>EFE</b><span>Fusão de evidências com fonte, data e conflitos visíveis</span></div>
-      <div class="oss-motor"><b>ACE</b><span>Custo por perfil: restrições duras e penalidades explícitas</span></div>
-      <div class="oss-motor"><b>MRE</b><span>Rotas não dominadas ou abstenção explicada</span></div>
-      <div class="oss-motor"><b>UVE</b><span>Visão computacional opcional, só como evidência candidata</span></div>
-    </div>
-    <div class="oss-linha">
-      <h4>Prazos · jan–jun 2028</h4>
-      <ol class="marcos sete">
-        <li><time>jan</time><b>v0.1 Foundation</b><span>fontes, licenças e cobertura</span></li>
-        <li><time>fev</time><b>v0.2 Pedestrian Graph</b><span>grafo e associação auditada</span></li>
-        <li><time>mar</time><b>v0.3 Routing</b><span>custos, rotas e alternativas</span></li>
-        <li><time>abr</time><b>v0.4 Validation</b><span>auditoria independente</span></li>
-        <li><time>mai</time><b>Urban Vision</b><span>condicional a imagens licenciadas</span></li>
-        <li><time>mai</time><b>v0.5 Platform</b><span>API, SDK e interface</span></li>
-        <li><time>jun</time><b>v1.0 Research Release</b><span>benchmark e relatório</span></li>
-      </ol>
-    </div>
-    <article class="oss">
-      <figure class="oss-capa"><img src="img/argus-capa.png" alt="Grafo de uma compra pública: órgão, processo, fornecedor e item; o item é comparado a compras de mesma especificação e mesmo período, uma compra em outra unidade é descartada, e as comparações válidas viram evidência" width="1582" height="678" loading="lazy"></figure>
-      <div class="oss-corpo">
-        <div class="oss-selos"><span class="status">em planejamento</span><span class="status">início jul/2028</span><span class="status">v1.0 dez/2028</span></div>
-        <h3>Project Argus<small>Open Algorithmic Public Procurement Audit Engine</small></h3>
-        <p>Infraestrutura aberta para analisar compras públicas com dados oficiais: integrar processos do PNCP e do Compras.gov.br, resolver órgãos e fornecedores, encontrar itens realmente comparáveis, estimar preços de referência com estatística robusta e gerar pacotes de evidência para revisão humana, sem acusar ninguém por algoritmo.</p>
-        <ul class="tags"><li>Resolução de entidades</li><li>Busca semântica</li><li>Estatística robusta</li><li>Grafos temporais</li><li>Dados abertos</li><li>DuckDB</li></ul>
-        <div class="stats">
-          <div class="stat"><b>4 pilares</b><span>entidades, comparáveis, grafo e evidências</span></div>
-          <div class="stat"><b>12 meses</b><span>de roadmap, em 10 marcos com critério de aceite</span></div>
-          <div class="stat"><b>4 estados</b><span>por indicador: calculado, não aplicável, desconhecido, revisão</span></div>
-        </div>
-        <div class="actions">
-          <a class="btn primary" href="/project-argus/">Ver o projeto →</a>
-          <a class="btn" href="https://github.com/YUCAVALCANTE/project-argus"><svg class="i fill"><use href="#i-github"/></svg>GitHub</a>
-        </div>
-      </div>
-    </article>
-    <div class="oss-motores quatro">
-      <div class="oss-motor"><b>ERE</b><span>Órgãos e fornecedores resolvidos; casos ambíguos ficam sem vínculo</span></div>
-      <div class="oss-motor"><b>SPME</b><span>Itens equivalentes por especificação, unidade e período</span></div>
-      <div class="oss-motor"><b>TGAE</b><span>Grafo temporal de relações documentais, nunca de conluio</span></div>
-      <div class="oss-motor"><b>EREE</b><span>Evidência reproduzível para revisão humana</span></div>
-    </div>
-    <div class="oss-linha">
-      <h4>Prazos · jul–dez 2028</h4>
-      <ol class="marcos dez">
-        <li><time>jul</time><b>v0.1 Foundation</b><span>fontes e snapshots</span></li>
-        <li><time>ago</time><b>v0.2 Data Engine</b><span>modelo canônico</span></li>
-        <li><time>set</time><b>v0.3 Semantic Matching</b><span>itens comparáveis</span></li>
-        <li><time>set</time><b>v0.4 Price Reference</b><span>preço de referência</span></li>
-        <li><time>out</time><b>v0.5 Temporal Graph</b><span>grafo e indicadores</span></li>
-        <li><time>out</time><b>v0.6 Evidence Engine</b><span>pacotes de evidência</span></li>
-        <li><time>nov</time><b>v0.7 Independent Benchmark</b><span>anotação e revisão</span></li>
-        <li><time>nov</time><b>v0.8 Developer Platform</b><span>API, SDK e CLI</span></li>
-        <li><time>dez</time><b>v0.9 Audit Workbench</b><span>interface de revisão</span></li>
-        <li><time>dez</time><b>v1.0 Research Release</b><span>benchmark e relatório</span></li>
-      </ol>
-    </div>
-    <article class="oss">
-      <figure class="oss-capa"><img src="img/gaia-capa.png" alt="Rede fluvial: duas sub-bacias convergem numa confluência, com um pluviômetro e um afluente sem dado tracejados, até uma estação em destaque, de onde sai a previsão" width="1582" height="678" loading="lazy"></figure>
-      <div class="oss-corpo">
-        <div class="oss-selos"><span class="status">em planejamento</span><span class="status">início jan/2029</span><span class="status">v1.0 jun/2029</span></div>
-        <h3>Project Gaia<small>Open Distributed Climate &amp; Hydrological Intelligence Engine</small></h3>
-        <p>Infraestrutura aberta para antecipar cheias em bacias brasileiras: fusão de dados de chuva e vazão, topologia fluvial, modelos hidrológicos híbridos e previsão probabilística, avaliados em bacias que o modelo nunca viu e só com o que se sabia na hora da previsão. Começa pelo CAMELS-BR e não substitui os alertas oficiais.</p>
-        <ul class="tags"><li>Hidrologia</li><li>Previsão probabilística</li><li>LSTM</li><li>Séries temporais</li><li>Geoespacial</li><li>Xarray</li></ul>
-        <div class="stats">
-          <div class="stat"><b>5 motores</b><span>fusão, topologia, modelagem, previsão e exposição</span></div>
-          <div class="stat"><b>12 meses</b><span>de roadmap, em 10 marcos com critério de aceite</span></div>
-          <div class="stat"><b>897 bacias</b><span>no CAMELS-BR, o primeiro laboratório</span></div>
-        </div>
-        <div class="actions">
-          <a class="btn primary" href="/project-gaia/">Ver o projeto →</a>
-          <a class="btn" href="https://github.com/YUCAVALCANTE/project-gaia"><svg class="i fill"><use href="#i-github"/></svg>GitHub</a>
-        </div>
-      </div>
-    </article>
-    <div class="oss-motores">
-      <div class="oss-motor"><b>HDFE</b><span>Fusão de estações e grades; ausência nunca vira zero</span></div>
-      <div class="oss-motor"><b>HGE</b><span>Grafo de sub-bacias e trechos no sentido do escoamento</span></div>
-      <div class="oss-motor"><b>HME</b><span>Baselines primeiro, depois LSTM e MC-LSTM</span></div>
-      <div class="oss-motor"><b>PFE</b><span>Probabilidade de excedência calibrada por horizonte</span></div>
-      <div class="oss-motor"><b>ERE</b><span>Exposição, só se houver observações independentes</span></div>
-    </div>
-    <div class="oss-linha">
-      <h4>Prazos · jan–jun 2029</h4>
-      <ol class="marcos dez">
-        <li><time>jan</time><b>v0.1 Foundation</b><span>fontes e qualidade</span></li>
-        <li><time>fev</time><b>v0.2 Hydro Data Engine</b><span>fusão por bacia</span></li>
-        <li><time>fev</time><b>v0.3 River Graph</b><span>topologia fluvial</span></li>
-        <li><time>mar</time><b>v0.4 Baseline</b><span>modelos de referência</span></li>
-        <li><time>abr</time><b>v0.5 Hybrid Modeling</b><span>LSTM e MC-LSTM</span></li>
-        <li><time>mai</time><b>v0.6 Probabilistic Forecast</b><span>calibração</span></li>
-        <li><time>mai</time><b>Exposure Research</b><span>condicional ao gate G4</span></li>
-        <li><time>jun</time><b>v0.8 Developer Platform</b><span>API, SDK e CLI</span></li>
-        <li><time>jun</time><b>v0.9 Workbench</b><span>interface</span></li>
-        <li><time>jun</time><b>v1.0 Research Release</b><span>benchmarks e relatório</span></li>
-      </ol>
+      </article>
     </div>
     <div class="libs-head" id="bibliotecas">
       <h3>Bibliotecas<small>Open Data Engineering Toolkit</small></h3>
@@ -1992,7 +1921,7 @@
   }
 })();
 </script>
-<script src="/i18n.js?v=orca1"></script>
+<script src="/i18n.js?v=pantheon4"></script>
 <script>
   // Mini gráficos dos cards, a partir de dados/vitrine.json (gerado por scripts/atualizar_vitrine.py)
   (function () {
