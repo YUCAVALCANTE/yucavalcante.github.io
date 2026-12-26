@@ -271,18 +271,15 @@
     "Laboratório interativo, com dados da NASA": "Interactive laboratory, with NASA data",
     "Explorar o laboratório": "Explore the laboratory",
     "Asteria no GitHub": "Asteria on GitHub",
-    "No desenho, um planeta cruza o nome e a curva de luz cai a cada letra que ele encobre.": "In the drawing, a planet crosses the name and the light curve dips at every letter it covers.",
     "O nome Resonance feito de ondas que nascem na letra O e entortam as outras letras, do vermelho ao amarelo": "The name Resonance made of waves that start at the letter O and bend the other letters, from red to yellow",
     "Estudo interativo, EUA e Brasil, com dados automáticos": "Interactive study, US and Brazil, with automatic data",
     "Explorar o estudo": "Explore the study",
     "Resonance no GitHub": "Resonance on GitHub",
-    "No desenho, o choque nasce no O e perde força até a última letra.": "In the drawing, the shock starts at the O and fades until the last letter.",
 
     // Open source · Daedalus
     "Labirinto de paredes claras que forma o nome Daedalus no céu, com aviões nos corredores; as cores vão do vermelho ao azul conforme o atraso diminui": "Labyrinth of pale walls spelling Daedalus in the sky, with airplanes in its corridors; the colors go from red to blue as the delay shrinks",
     "Atrasos na malha aérea": "Delays across the air network",
     "Um voo que sai tarde entrega o atraso ao próximo voo da mesma aeronave. O Daedalus vai reconstruir, prever e simular até onde essa cascata chega.": "A flight that leaves late hands its delay to the aircraft's next flight. Daedalus will reconstruct, predict and simulate how far that cascade goes.",
-    "No desenho, o atraso perde força de letra em letra, do vermelho ao azul.": "In the drawing, the delay fades from letter to letter, from red to blue.",
     "Combina grafos temporais, regras matemáticas de propagação, machine learning, de XGBoost a redes neurais de grafos, e simulação de eventos discretos, com dados reais do BTS e da ANAC.": "It combines temporal graphs, mathematical propagation rules, machine learning, from XGBoost to graph neural networks, and discrete-event simulation, with real data from BTS and ANAC.",
     "6 meses": "6 months",
     "Início em janeiro de 2027, versão 1.0 em junho": "Starts in January 2027, version 1.0 in June",
