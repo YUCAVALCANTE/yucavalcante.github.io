@@ -781,6 +781,7 @@
     '3 de 10 no PyPI': '3 of 10 on PyPI',
     '4 de 10 no PyPI': '4 of 10 on PyPI',
     '5 de 10 no PyPI': '5 of 10 on PyPI',
+    '6 de 10 no PyPI': '6 of 10 on PyPI',
     '1 de 10 no PyPI': '1 of 10 on PyPI',
     'Cards anteriores': 'Previous cards',
     'Próximos cards': 'Next cards',
