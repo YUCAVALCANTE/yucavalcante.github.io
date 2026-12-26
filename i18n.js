@@ -265,6 +265,18 @@
     'artigo e reprodução completa': 'paper and full reproduction',
     'Céu azul com um avião branco e seu rastro sobre as nuvens; em traço fino, uma rede de rotas entre aeroportos com um ponto de atraso irradiando para os vizinhos': 'Blue sky with a white plane and its contrail above the clouds; in fine line art, a network of routes between airports with a delay point radiating to its neighbours',
 
+    // Open source · Daedalus
+    "Labirinto de paredes claras que forma o nome Daedalus no céu, com aviões nos corredores; as cores vão do vermelho ao azul conforme o atraso diminui": "Labyrinth of pale walls spelling Daedalus in the sky, with airplanes in its corridors; the colors go from red to blue as the delay shrinks",
+    "Atrasos na malha aérea": "Delays across the air network",
+    "Um voo que sai tarde entrega o atraso ao próximo voo da mesma aeronave. O Daedalus vai reconstruir, prever e simular até onde essa cascata chega.": "A flight that leaves late hands its delay to the aircraft's next flight. Daedalus will reconstruct, predict and simulate how far that cascade goes.",
+    "No desenho, o atraso perde força de letra em letra, do vermelho ao azul.": "In the drawing, the delay fades from letter to letter, from red to blue.",
+    "Combina grafos temporais, regras matemáticas de propagação, machine learning, de XGBoost a redes neurais de grafos, e simulação de eventos discretos, com dados reais do BTS e da ANAC.": "It combines temporal graphs, mathematical propagation rules, machine learning, from XGBoost to graph neural networks, and discrete-event simulation, with real data from BTS and ANAC.",
+    "6 meses": "6 months",
+    "Início em janeiro de 2027, versão 1.0 em junho": "Starts in January 2027, version 1.0 in June",
+    "Ver o projeto": "See the project",
+    "Daedalus no GitHub": "Daedalus on GitHub",
+    "22,9%": "22.9%",
+
     // Open source · Pantheon
     "Integridade da ciência": "Scientific integrity",
     "Um artigo é retratado, e os que o citaram continuam na estante. O Veritas vai seguir o fio entre eles.": "A paper is retracted, and the ones that cited it stay on the shelf. Veritas will follow the thread between them.",

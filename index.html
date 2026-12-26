@@ -68,6 +68,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@800&text=%20%25%2C.2569Dadeghilmnorstu&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&text=Vaeirst&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@700&text=HINORZinorz&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Anton&text=AGRSUgrsu&display=swap" rel="stylesheet">
@@ -286,8 +287,6 @@
     #project-resonance .oss-selos { gap: 5px; }
   }
   .oss-capa.capa-floresta { background: #0d1611; }
-  .oss-capa.capa-ceu { background: #0a1a5c; align-items: stretch; }
-  .oss-capa.capa-ceu img { object-fit: cover; object-position: 62% 100%; }
   /* Quadros do Pantheon: cada projeto com a arte, a letra e a cor dele */
   .quadros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 64px; }
   #pantheon { scroll-margin-top: 90px; }
@@ -353,6 +352,35 @@
   .q-hephaestus h3 { font: 300 clamp(3.56rem, 16.4cqi, 5.75rem)/.95 'IBM Plex Sans',sans-serif; letter-spacing:-.065em; }
   .q-hephaestus img { object-position: 50% 32%; }
   /* fim dos quadros */
+  /* Quadro do Daedalus: o nome é um labirinto no céu e os aviões andam nos corredores */
+  .dedalo { --q-fundo: #fffaf0; --q-tinta: #0b2a80; }
+  .oss-linha + .dedalo { margin-top: 64px; }
+  .dedalo figure { position: relative; aspect-ratio: 1240 / 846; }
+  .dedalo:hover img { scale: 1; }
+  .dedalo figure svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .dedalo use { fill: #fff; offset-rotate: auto 90deg; animation: dd-voo linear infinite; }
+  .dedalo use.som { fill: #06174f; opacity: .7; }
+  .dedalo .ab use { animation-name: dd-voo, dd-some; }
+  @keyframes dd-voo { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  @keyframes dd-some { 0%, 100% { fill-opacity: 0; } 6%, 94% { fill-opacity: 1; } }
+  .dedalo-t { padding: 20px 48px 32px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 64px; }
+  .dedalo h3 { font: 800 clamp(3rem, 6.4cqi, 4.75rem)/1 Outfit, 'Inter Tight', sans-serif; letter-spacing: -.05em; margin-left: -.05em; }
+  .dedalo .quadro-p { font-size: 1.125rem; }
+  .dedalo-t > div + div .quadro-k { margin-top: 22px; }
+  .dedalo-n { grid-column: 1 / -1; list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; }
+  .dedalo-n li { border-top: 5px solid #ff4a2e; padding-top: 14px; font-size: .9375rem; line-height: 1.45; text-wrap: balance; }
+  .dedalo-n li + li { border-color: #ffa23e; } .dedalo-n li + li + li { border-color: #2f86e6; }
+  .dedalo-n b { display: block; font: 800 2.25rem/1.1 Outfit, 'Inter Tight', sans-serif; letter-spacing: -.035em; margin-bottom: 4px; }
+  .dedalo .quadro-r { grid-column: 1 / -1; margin-top: 28px; flex-wrap: wrap; }
+  .dedalo-l { display: flex; gap: 28px; }
+  @media (max-width: 760px) {
+    .dedalo-t { grid-template-columns: minmax(0, 1fr); padding: 8px 20px 16px; }
+    .dedalo-n { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .dedalo-n b { font-size: 1.75rem; }
+    .dedalo-t > div + div .quadro-k { margin-top: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .dedalo use, .dedalo .ab use { animation: none; } }
+  /* fim do Daedalus */
   .oss-corpo { padding: 30px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .oss-corpo h3 { margin: 0; font-weight: 700; font-size: 1.85rem; letter-spacing: -.03em; line-height: 1.05; }
   .oss-corpo h3 small { display: block; font-size: .86rem; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-top: 8px; }
@@ -1261,22 +1289,24 @@
         <li><time datetime="2027-06">jun</time><b>6º mês</b><span>Resultado frente aos índices</span></li>
       </ol>
     </div>
-    <article class="oss">
-      <figure class="oss-capa capa-ceu"><img src="img/daedalus-capa.png" alt="Céu azul com um avião branco e seu rastro sobre as nuvens; em traço fino, uma rede de rotas entre aeroportos com um ponto de atraso irradiando para os vizinhos" width="1661" height="696" loading="lazy"></figure>
-      <div class="oss-corpo">
-        <div class="oss-selos"><span class="status">em planejamento</span><span class="status">início jan/2027</span><span class="status">v1.0 jun/2027</span></div>
-        <h3>Project Daedalus<small>Open Aviation Network Intelligence &amp; Simulation Engine</small></h3>
-        <p>Infraestrutura aberta para reconstruir, prever e simular como os atrasos se espalham pela rede aérea: um voo atrasado passa o atraso para o próximo voo da mesma aeronave. Combina grafos temporais, regras matemáticas de propagação, machine learning (de XGBoost a redes neurais de grafos) e simulação de eventos discretos, com dados reais do BTS e da ANAC.</p>
-        <ul class="tags"><li>Grafos temporais</li><li>GNN</li><li>Simulação</li><li>Polars</li><li>DuckDB</li><li>PyTorch Geometric</li><li>MCP</li></ul>
-        <div class="stats">
-          <div class="stat"><b>5 motores</b><span>grafo, propagação, ML, simulação e resiliência</span></div>
-          <div class="stat"><b>12 meses</b><span>de roadmap, em 9 releases com critério de aceite</span></div>
-          <div class="stat"><b>22,9%</b><span>dos voos dos EUA chegaram atrasados em 2026 (BTS)</span></div>
+    <article class="quadro dedalo" id="project-daedalus">
+      <figure>
+        <img src="img/pantheon/daedalus.webp" srcset="img/pantheon/daedalus-1000.webp 1000w, img/pantheon/daedalus.webp 2000w" sizes="(max-width: 1240px) 94vw, 1160px" alt="Labirinto de paredes claras que forma o nome Daedalus no céu, com aviões nos corredores; as cores vão do vermelho ao azul conforme o atraso diminui" width="2000" height="1365" loading="lazy">
+        <svg viewBox="-20 -14 1240 846" aria-hidden="true" focusable="false"><defs><path id="dd-av" d="M0-17C2.4-17 3.2-13 3.2-9V-4L17 5V9L3.2 5V11L7.5 14.5V17L0 15.3L-7.5 17V14.5L-3.2 11V5L-17 9V5L-3.2-4V-9C-3.2-13-2.4-17 0-17Z"/></defs><g transform="translate(115 137)"><use href="#dd-av" class="som" style="offset-path:path('M0 120V0H70A100 100 0 0 1 170 100V140A100 100 0 0 1 70 240H0V120');offset-distance:62%;animation-duration:34s;animation-delay:-21.1s"/></g><g transform="translate(110 130)"><use href="#dd-av" style="offset-path:path('M0 120V0H70A100 100 0 0 1 170 100V140A100 100 0 0 1 70 240H0V120');offset-distance:62%;animation-duration:34s;animation-delay:-21.1s"/></g><g class="ab" transform="translate(399 137)"><use href="#dd-av" class="som" style="offset-path:path('M0 236V85A85 85 0 0 1 170 85V236');offset-distance:33%;animation-duration:30s;animation-delay:-9.9s"/></g><g class="ab" transform="translate(394 130)"><use href="#dd-av" style="offset-path:path('M0 236V85A85 85 0 0 1 170 85V236');offset-distance:33%;animation-duration:30s;animation-delay:-9.9s"/></g><g class="ab" transform="translate(683 137)"><use href="#dd-av" class="som" style="offset-path:path('M168 0H0V240H168');offset-distance:70%;animation-duration:27s;animation-delay:-18.9s"/></g><g class="ab" transform="translate(678 130)"><use href="#dd-av" style="offset-path:path('M168 0H0V240H168');offset-distance:70%;animation-duration:27s;animation-delay:-18.9s"/></g><g transform="translate(967 137)"><use href="#dd-av" class="som" style="offset-path:path('M0 120V0H70A100 100 0 0 1 170 100V140A100 100 0 0 1 70 240H0V120');offset-distance:80%;animation-duration:28s;animation-delay:-22.4s"/></g><g transform="translate(962 130)"><use href="#dd-av" style="offset-path:path('M0 120V0H70A100 100 0 0 1 170 100V140A100 100 0 0 1 70 240H0V120');offset-distance:80%;animation-duration:28s;animation-delay:-22.4s"/></g><g class="ab" transform="translate(115 489)"><use href="#dd-av" class="som" style="offset-path:path('M0 236V85A85 85 0 0 1 170 85V236');offset-distance:40%;animation-duration:22s;animation-delay:-8.8s"/></g><g class="ab" transform="translate(110 482)"><use href="#dd-av" style="offset-path:path('M0 236V85A85 85 0 0 1 170 85V236');offset-distance:40%;animation-duration:22s;animation-delay:-8.8s"/></g><g class="ab" transform="translate(399 489)"><use href="#dd-av" class="som" style="offset-path:path('M0 4V240H168');offset-distance:30%;animation-duration:15s;animation-delay:-4.5s"/></g><g class="ab" transform="translate(394 482)"><use href="#dd-av" style="offset-path:path('M0 4V240H168');offset-distance:30%;animation-duration:15s;animation-delay:-4.5s"/></g><g class="ab" transform="translate(683 489)"><use href="#dd-av" class="som" style="offset-path:path('M0 4V155A85 85 0 0 0 170 155V4');offset-distance:50%;animation-duration:16s;animation-delay:-8.0s"/></g><g class="ab" transform="translate(678 482)"><use href="#dd-av" style="offset-path:path('M0 4V155A85 85 0 0 0 170 155V4');offset-distance:50%;animation-duration:16s;animation-delay:-8.0s"/></g><g class="ab" transform="translate(967 489)"><use href="#dd-av" class="som" style="offset-path:path('M168 0H60A60 60 0 0 0 60 120H110A60 60 0 0 1 110 240H4');offset-distance:62%;animation-duration:17s;animation-delay:-10.5s"/></g><g class="ab" transform="translate(962 482)"><use href="#dd-av" style="offset-path:path('M168 0H60A60 60 0 0 0 60 120H110A60 60 0 0 1 110 240H4');offset-distance:62%;animation-duration:17s;animation-delay:-10.5s"/></g></svg>
+      </figure>
+      <div class="dedalo-t">
+        <div>
+          <h3><a href="/project-daedalus/">Daedalus</a></h3>
+          <p class="quadro-s">Atrasos na malha aérea</p>
+          <p class="quadro-p">Um voo que sai tarde entrega o atraso ao próximo voo da mesma aeronave. O Daedalus vai reconstruir, prever e simular até onde essa cascata chega.</p>
+          <p class="quadro-k">No desenho, o atraso perde força de letra em letra, do vermelho ao azul.</p>
         </div>
-        <div class="actions">
-          <a class="btn primary" href="/project-daedalus/">Ver o projeto →</a>
-          <a class="btn" href="https://github.com/YUCAVALCANTE/project-daedalus"><svg class="i fill"><use href="#i-github"/></svg>GitHub</a>
+        <div>
+          <p class="quadro-k">Combina grafos temporais, regras matemáticas de propagação, machine learning, de XGBoost a redes neurais de grafos, e simulação de eventos discretos, com dados reais do BTS e da ANAC.</p>
+          <ul class="tags"><li>Grafos temporais</li><li>GNN</li><li>Simulação</li><li>Polars</li><li>DuckDB</li><li>PyTorch Geometric</li><li>MCP</li></ul>
         </div>
+        <ul class="dedalo-n"><li><b>22,9%</b><span>dos voos dos EUA chegaram atrasados em 2026 (BTS)</span></li><li><b>5 motores</b><span>grafo, propagação, ML, simulação e resiliência</span></li><li><b>6 meses</b><span>de roadmap, em 9 releases com critério de aceite</span></li></ul>
+        <p class="quadro-r"><span>Início em janeiro de 2027, versão 1.0 em junho</span><span class="dedalo-l"><a href="/project-daedalus/">Ver o projeto</a><a href="https://github.com/YUCAVALCANTE/project-daedalus" aria-label="Daedalus no GitHub">GitHub</a></span></p>
       </div>
     </article>
     <div class="oss-motores">
@@ -2037,7 +2067,7 @@
   }
 })();
 </script>
-<script src="/i18n.js?v=pantheon12"></script>
+<script src="/i18n.js?v=daedalus1"></script>
 <script>
   // Mini gráficos dos cards, a partir de dados/vitrine.json (gerado por scripts/atualizar_vitrine.py)
   (function () {
