@@ -68,6 +68,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&text=%2C.01236789ARacdeghiklnorstuv%C3%A1%C3%A7%C3%B5&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@800&text=%20%25%2C.2569Dadeghilmnorstu&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&text=Vaeirst&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@700&text=HINORZinorz&display=swap" rel="stylesheet">
@@ -266,8 +267,6 @@
   .actions .btn.primary { box-shadow: 0 3px 0 var(--red-deep); }
 
   /* Open source */
-  .oss-capa.capa-asteria { align-items: stretch; background: #181727; }
-  .oss-capa.capa-asteria img { object-fit: cover; object-position: 60% 60%; }
   #project-asteria .stat b { font-size: clamp(1rem, 1.4vw, 1.35rem); }
   #project-asteria .stat { min-width: 0; overflow-wrap: anywhere; }
   .oss { background: var(--panel); border: 1px solid var(--fio); border-top: 2px solid var(--red); border-radius: 2px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
@@ -281,10 +280,6 @@
     .capa-onda img { position: static; height: auto; max-height: 520px; object-position: 50% 55%; }
   }
   @media (max-width: 540px) {
-    #project-resonance .oss-corpo { padding: 20px 16px; }
-    #project-resonance .status { font-size: .65rem; padding: 3px 7px; letter-spacing: .03em; gap: 4px; margin: 0; }
-    #project-resonance h3 small { line-height: 1.35; }
-    #project-resonance .oss-selos { gap: 5px; }
   }
   .oss-capa.capa-floresta { background: #0d1611; }
   /* Quadros do Pantheon: cada projeto com a arte, a letra e a cor dele */
@@ -381,6 +376,35 @@
   }
   @media (prefers-reduced-motion: reduce) { .dedalo use, .dedalo .ab use { animation: none; } }
   /* fim do Daedalus */
+  /* Quadros do Asteria e do Resonance: mesma estrutura do Daedalus */
+  .asteria { --q-fundo: #181727; --q-tinta: #f7efdc; }
+  .resson { --q-fundo: #ffc23a; --q-tinta: #0f1240; }
+  .asteria figure, .resson figure { aspect-ratio: 2000 / 1365; }
+  .asteria h3, .asteria .dedalo-n b, .resson h3, .resson .dedalo-n b { font-family: Unbounded, 'Inter Tight', sans-serif; letter-spacing: -.045em; }
+  .asteria h3, .resson h3 { font-size: clamp(2.25rem, 6cqi, 4.25rem); }
+  .asteria .dedalo-n b, .resson .dedalo-n b { font-size: 1.625rem; line-height: 1.2; }
+  .asteria .dedalo-n li { border-color: #ffd23f; } .asteria .dedalo-n li + li { border-color: #e0357e; } .asteria .dedalo-n li + li + li { border-color: #17c3d6; }
+  .resson .dedalo-n li { border-color: #e2300f; } .resson .dedalo-n li + li { border-color: #0f1240; } .resson .dedalo-n li + li + li { border-color: #2438b8; }
+  .ast-pl { animation: ast-cruza 26s linear infinite; } .ast-pt { animation: ast-curva 26s linear infinite; }
+  @keyframes ast-cruza { from { transform: translate(-45px, 206px); } to { transform: translate(1285px, 206px); } }
+  @keyframes ast-curva { 0.00% { transform: translate(-45px, 766.0px); } 8.20% { transform: translate(64px, 766.0px); } 8.80% { transform: translate(72px, 766.8px); } 9.40% { transform: translate(80px, 769.7px); } 10.00% { transform: translate(88px, 774.2px); } 10.60% { transform: translate(96px, 779.5px); } 12.41% { transform: translate(120px, 797.4px); } 13.01% { transform: translate(128px, 802.9px); } 13.61% { transform: translate(136px, 807.2px); } 13.91% { transform: translate(140px, 808.4px); } 14.21% { transform: translate(144px, 808.5px); } 14.51% { transform: translate(148px, 807.7px); } 14.81% { transform: translate(152px, 806.2px); } 16.62% { transform: translate(176px, 794.1px); } 17.22% { transform: translate(184px, 792.4px); } 18.12% { transform: translate(196px, 792.0px); } 19.02% { transform: translate(208px, 793.5px); } 19.62% { transform: translate(216px, 796.8px); } 20.53% { transform: translate(228px, 803.3px); } 21.13% { transform: translate(236px, 807.0px); } 21.43% { transform: translate(240px, 808.2px); } 21.73% { transform: translate(244px, 808.6px); } 22.03% { transform: translate(248px, 807.9px); } 22.33% { transform: translate(252px, 806.3px); } 22.93% { transform: translate(260px, 801.6px); } 24.74% { transform: translate(284px, 783.9px); } 25.64% { transform: translate(296px, 775.5px); } 26.24% { transform: translate(304px, 770.7px); } 26.84% { transform: translate(312px, 767.3px); } 27.14% { transform: translate(316px, 766.5px); } 27.74% { transform: translate(324px, 766.3px); } 28.35% { transform: translate(332px, 768.0px); } 28.95% { transform: translate(340px, 771.2px); } 29.85% { transform: translate(352px, 777.7px); } 31.95% { transform: translate(380px, 794.8px); } 32.86% { transform: translate(392px, 801.2px); } 33.76% { transform: translate(404px, 806.3px); } 34.36% { transform: translate(412px, 808.7px); } 35.26% { transform: translate(424px, 810.8px); } 36.17% { transform: translate(436px, 811.6px); } 40.38% { transform: translate(492px, 811.7px); } 42.78% { transform: translate(524px, 810.7px); } 43.98% { transform: translate(540px, 808.8px); } 44.89% { transform: translate(552px, 805.9px); } 45.79% { transform: translate(564px, 801.3px); } 46.69% { transform: translate(576px, 795.2px); } 48.80% { transform: translate(604px, 778.4px); } 49.70% { transform: translate(616px, 771.9px); } 50.60% { transform: translate(628px, 767.3px); } 50.90% { transform: translate(632px, 766.5px); } 51.50% { transform: translate(640px, 766.0px); } 54.51% { transform: translate(680px, 766.1px); } 54.81% { transform: translate(684px, 766.4px); } 55.41% { transform: translate(692px, 768.7px); } 56.32% { transform: translate(704px, 775.7px); } 58.42% { transform: translate(732px, 797.1px); } 59.32% { transform: translate(744px, 805.4px); } 59.92% { transform: translate(752px, 809.5px); } 60.23% { transform: translate(756px, 810.7px); } 60.53% { transform: translate(760px, 811.4px); } 60.83% { transform: translate(764px, 811.4px); } 61.13% { transform: translate(768px, 810.9px); } 61.43% { transform: translate(772px, 809.7px); } 62.03% { transform: translate(780px, 805.7px); } 62.93% { transform: translate(792px, 797.5px); } 65.04% { transform: translate(820px, 776.1px); } 65.94% { transform: translate(832px, 769.0px); } 66.54% { transform: translate(840px, 766.5px); } 66.84% { transform: translate(844px, 766.1px); } 69.25% { transform: translate(876px, 766.0px); } 69.85% { transform: translate(884px, 766.7px); } 70.15% { transform: translate(888px, 767.8px); } 70.75% { transform: translate(896px, 771.7px); } 71.65% { transform: translate(908px, 779.8px); } 73.76% { transform: translate(936px, 801.2px); } 74.36% { transform: translate(944px, 806.4px); } 74.96% { transform: translate(952px, 810.1px); } 75.56% { transform: translate(960px, 811.6px); } 79.17% { transform: translate(1008px, 811.7px); } 80.98% { transform: translate(1032px, 811.1px); } 87.29% { transform: translate(1116px, 811.1px); } 87.89% { transform: translate(1124px, 810.5px); } 88.50% { transform: translate(1132px, 807.9px); } 89.10% { transform: translate(1140px, 803.4px); } 89.70% { transform: translate(1148px, 798.1px); } 92.11% { transform: translate(1180px, 774.5px); } 92.71% { transform: translate(1188px, 769.8px); } 93.01% { transform: translate(1192px, 768.0px); } 93.31% { transform: translate(1196px, 766.9px); } 93.91% { transform: translate(1204px, 766.0px); } 100.00% { transform: translate(1285px, 766.0px); } }
+  .ast-lu { animation: ast-gira 26s linear infinite; }
+  @keyframes ast-gira { 0.00% { transform: rotate(17.0deg); } 18.42% { transform: rotate(21.0deg); } 37.22% { transform: rotate(27.6deg); } 52.26% { transform: rotate(36.3deg); } 63.53% { transform: rotate(46.6deg); } 71.05% { transform: rotate(56.2deg); } 77.07% { transform: rotate(65.9deg); } 82.33% { transform: rotate(75.7deg); } 86.84% { transform: rotate(84.9deg); } 91.35% { transform: rotate(94.4deg); } 95.86% { transform: rotate(103.7deg); } 100.00% { transform: rotate(111.6deg); } }
+  .resson figure svg { mix-blend-mode: overlay; }
+  .res-o { fill: url(#res-g); opacity: 0; transform-origin: 239px 413px; animation: res-onda 12s linear infinite; }
+  @keyframes res-onda { 0% { transform: scale(.03); opacity: 0; } 8% { opacity: .6; } 100% { transform: scale(1); opacity: 0; } }
+  /* texto: titulo e notas a esquerda, descricao a direita, sem vazio */
+  @media (min-width: 761px) {
+    .asteria .dedalo-t, .resson .dedalo-t { grid-template-rows: auto 1fr; }
+    .asteria .dedalo-t > div:first-child, .resson .dedalo-t > div:first-child { display: contents; }
+    .asteria h3, .resson h3 { grid-area: 1 / 1; }
+    .asteria .dedalo-d, .resson .dedalo-d { grid-area: 1 / 2 / 3 / 3; }
+    .asteria .dedalo-t > div + div, .resson .dedalo-t > div + div { grid-area: 2 / 1; }
+    .asteria .quadro-s, .resson .quadro-s { margin-top: 8px; }
+  }
+  @media (max-width: 760px) { .asteria .dedalo-n b, .resson .dedalo-n b { font-size: 1.375rem; } }
+  @media (prefers-reduced-motion: reduce) { .ast-pl, .ast-pt, .ast-lu, .res-o { animation: none; } .ast-pl { transform: translate(475px, 206px); } .ast-pt { transform: translate(475px, 811.7px); } .ast-lu { transform: rotate(28.5deg); } }
+  /* fim do Asteria e do Resonance */
   .oss-corpo { padding: 30px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .oss-corpo h3 { margin: 0; font-weight: 700; font-size: 1.85rem; letter-spacing: -.03em; line-height: 1.05; }
   .oss-corpo h3 small { display: block; font-size: .86rem; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-top: 8px; }
@@ -1236,22 +1260,25 @@
       <h2 id="pantheon-titulo" lang="en">Project Pantheon</h2>
       <p>Catorze projetos de pesquisa aplicada, do espaço às cidades. Cada um parte de uma pergunta própria e é construído em público, com o código no GitHub.</p>
     </div>
-    <article class="oss" id="project-asteria">
-      <figure class="oss-capa capa-asteria"><img src="img/asteria.svg" alt="Um planeta cruza faixas de luz nas cores do espectro" width="600" height="600" loading="lazy"></figure>
-      <div class="oss-corpo">
-        <div class="oss-selos"><span class="status">laboratório interativo</span><span class="status">dados da NASA</span></div>
-        <h3>Project Asteria<small>Em busca de planetas na luz das estrelas</small></h3>
-        <p>Quando um planeta passa diante de uma estrela, parte da luz desaparece por algumas horas. Explore observações reais do Kepler e do TESS, procure quedas que se repetem e teste se o detector encontra um planeta que você mesmo simulou. Cada sinal é uma pista que precisa de revisão.</p>
-        <ul class="tags"><li>Kepler</li><li>TESS</li><li>Python</li><li>Astropy</li><li>PyTorch</li></ul>
-        <div class="stats">
-          <div class="stat"><b>17.230 estrelas</b><span>com eventos registrados pelo Kepler</span></div>
-          <div class="stat"><b>9.919 sinais</b><span>na fila de revisão</span></div>
-          <div class="stat"><b>272 curvas</b><span>observadas pelo Kepler e pelo TESS</span></div>
+    <article class="quadro dedalo asteria" id="project-asteria">
+      <figure>
+        <img src="img/pantheon/asteria.webp" srcset="img/pantheon/asteria-1000.webp 1000w, img/pantheon/asteria.webp 2000w" sizes="(max-width: 1240px) 94vw, 1160px" alt="O nome Asteria iluminado pelo espectro de uma estrela, com um planeta escuro diante dela; embaixo, a curva de luz cai a cada passagem" width="2000" height="1365" loading="lazy">
+        <svg viewBox="0 0 1240 846" aria-hidden="true" focusable="false"><g class="ast-pl"><circle r="36.4" fill="#100d1e"/><path class="ast-lu" d="M0-37A37 37 0 0 1 0 37A38.6 38.6 0 0 0 0-37Z" fill="#fff3c4"/></g><g class="ast-pt"><circle r="17" fill="#ffd23f" opacity=".3"/><circle r="8.5" fill="#fff"/></g></svg>
+      </figure>
+      <div class="dedalo-t">
+        <div>
+          <h3><a href="/project-asteria/">Asteria</a></h3>
+          <div class="dedalo-d">
+            <p class="quadro-s">Em busca de planetas na luz das estrelas</p>
+            <p class="quadro-p">Quando um planeta passa diante de uma estrela, parte da luz desaparece por algumas horas. Explore observações reais do Kepler e do TESS, procure quedas que se repetem e teste se o detector encontra um planeta que você mesmo simulou. Cada sinal é uma pista que precisa de revisão.</p>
+          </div>
         </div>
-        <div class="actions">
-          <a class="btn primary" href="/project-asteria/">Explorar o laboratório →</a>
-          <a class="btn" href="https://github.com/YUCAVALCANTE/project-asteria"><svg class="i fill"><use href="#i-github"/></svg>GitHub</a>
+        <div>
+          <p class="quadro-k">No desenho, um planeta cruza o nome e a curva de luz cai a cada letra que ele encobre.</p>
+          <ul class="tags"><li>Kepler</li><li>TESS</li><li>Python</li><li>Astropy</li><li>PyTorch</li></ul>
         </div>
+        <ul class="dedalo-n"><li><b>17.230 estrelas</b><span>com eventos registrados pelo Kepler</span></li><li><b>9.919 sinais</b><span>na fila de revisão</span></li><li><b>272 curvas</b><span>observadas pelo Kepler e pelo TESS</span></li></ul>
+        <p class="quadro-r"><span>Laboratório interativo, com dados da NASA</span><span class="dedalo-l"><a href="/project-asteria/">Explorar o laboratório</a><a href="https://github.com/YUCAVALCANTE/project-asteria" aria-label="Asteria no GitHub">GitHub</a></span></p>
       </div>
     </article>
     <div class="oss-motores resonance-links" id="asteria-links">
@@ -1262,22 +1289,25 @@
       <a class="oss-motor" href="/project-asteria/#validacao"><b>Validação da IA</b><span>Descubra quando a inteligência artificial acerta e quando dá falsos alarmes.</span></a>
     </div>
     <div class="oss-linha"></div>
-    <article class="oss" id="project-resonance">
-      <figure class="oss-capa capa-onda"><img src="img/resonance-37.svg" alt="Composição abstrata de 37 planos sobre azul, um para cada queda de pelo menos 5% na amostra" width="600" height="520" loading="lazy"></figure>
-      <div class="oss-corpo">
-        <div class="oss-selos"><span class="status">estudo interativo</span><span class="status">EUA e Brasil</span><span class="status">dados automáticos</span></div>
-        <h3>Project Resonance<small>Risco financeiro e propagação de choques entre mercados</small></h3>
-        <p>Quando o setor financeiro dos EUA caiu 5% ou mais, o Ibovespa recuou em 34 de 37 datas estudadas. No pregão seguinte, foram 19. Explore o que mudou no dólar e na bolsa, teste o impacto no caixa de uma empresa e acompanhe três perfis de carteira em cada país.</p>
-        <ul class="tags"><li>Python</li><li>NumPy</li><li>Grafos</li><li>Monte Carlo</li><li>Redes neurais</li><li>Visualização 3D</li></ul>
-        <div class="stats">
-          <div class="stat"><b>3.837 datas</b><span>analisadas de 2003 a 2018</span></div>
-          <div class="stat"><b>201 cenários</b><span>de choque em 12 setores da economia</span></div>
-          <div class="stat"><b>16 ações</b><span>em seis carteiras com capital virtual</span></div>
+    <article class="quadro dedalo resson" id="project-resonance">
+      <figure>
+        <picture><source media="(max-width: 760px)" srcset="img/pantheon/resonance-1000.webp"><img src="img/pantheon/resonance.webp" alt="O nome Resonance feito de ondas que nascem na letra O e entortam as outras letras, do vermelho ao amarelo" width="2000" height="1365" loading="lazy"></picture>
+        <svg viewBox="0 0 1240 846" aria-hidden="true" focusable="false"><defs><clipPath id="res-c"><path d="M0 0H1240V813.8L1230 814.3L1220 814.7L1210 814.8L1200 814.5L1190 814.0L1180 813.3L1170 812.5L1160 811.7L1150 811.2L1140 810.9L1130 811.0L1120 811.5L1110 812.2L1100 813.1L1090 814.1L1080 814.9L1070 815.4L1060 815.5L1050 815.1L1040 814.4L1030 813.4L1020 812.3L1010 811.2L1000 810.4L990 810.0L980 810.2L970 810.8L960 811.9L950 813.2L940 814.5L930 815.7L920 816.4L910 816.5L900 816.0L890 815.0L880 813.6L870 811.9L860 810.4L850 809.3L840 808.8L830 809.0L820 809.9L810 811.4L800 813.3L790 815.2L780 816.8L770 817.8L760 818.0L750 817.3L740 815.8L730 813.8L720 811.5L710 809.4L700 807.8L690 807.0L680 807.3L670 808.6L660 810.8L650 813.4L640 816.1L630 818.4L620 819.8L610 820.1L600 819.1L590 817.0L580 814.1L570 810.9L560 807.9L550 805.6L540 804.6L530 805.0L520 806.8L510 809.8L500 813.6L490 817.4L480 820.6L470 822.6L460 823.0L450 821.7L440 818.7L430 814.6L420 810.0L410 805.7L400 802.5L390 801.0L380 801.6L370 804.2L360 808.5L350 813.8L340 819.2L330 823.8L320 826.6L310 827.2L300 825.3L290 821.1L280 815.3L270 808.7L260 802.7L250 798.2L240 796.1L230 797.5L220 801.6L210 807.5L200 814.0L190 820.0L180 824.6L170 827.0L160 826.9L150 824.5L140 820.2L130 814.9L120 809.5L110 805.0L100 802.0L90 801.0L80 802.1L70 805.0L60 809.1L50 813.7L40 818.0L30 821.2L20 822.9L10 822.8L0 821.1Z"/></clipPath><radialGradient id="res-g"><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></radialGradient></defs><g clip-path="url(#res-c)"><circle class="res-o" cx="239" cy="413" r="1160"/><circle class="res-o" cx="239" cy="413" r="1160" style="animation-delay:-4s"/><circle class="res-o" cx="239" cy="413" r="1160" style="animation-delay:-8s"/></g></svg>
+      </figure>
+      <div class="dedalo-t">
+        <div>
+          <h3><a href="/project-resonance/">Resonance</a></h3>
+          <div class="dedalo-d">
+            <p class="quadro-s">Risco financeiro e propagação de choques entre mercados</p>
+            <p class="quadro-p">Quando o setor financeiro dos EUA caiu 5% ou mais, o Ibovespa recuou em 34 de 37 datas estudadas. No pregão seguinte, foram 19. Explore o que mudou no dólar e na bolsa, teste o impacto no caixa de uma empresa e acompanhe três perfis de carteira em cada país.</p>
+          </div>
         </div>
-        <div class="actions">
-          <a class="btn primary" href="/project-resonance/">Explorar o estudo →</a>
-          <a class="btn" href="https://github.com/YUCAVALCANTE/project-resonance"><svg class="i fill"><use href="#i-github"/></svg>GitHub</a>
+        <div>
+          <p class="quadro-k">No desenho, o choque nasce no O e perde força até a última letra.</p>
+          <ul class="tags"><li>Python</li><li>NumPy</li><li>Grafos</li><li>Monte Carlo</li><li>Redes neurais</li><li>Visualização 3D</li></ul>
         </div>
+        <ul class="dedalo-n"><li><b>3.837 datas</b><span>analisadas de 2003 a 2018</span></li><li><b>201 cenários</b><span>de choque em 12 setores da economia</span></li><li><b>16 ações</b><span>em seis carteiras com capital virtual</span></li></ul>
+        <p class="quadro-r"><span>Estudo interativo, EUA e Brasil, com dados automáticos</span><span class="dedalo-l"><a href="/project-resonance/">Explorar o estudo</a><a href="https://github.com/YUCAVALCANTE/project-resonance" aria-label="Resonance no GitHub">GitHub</a></span></p>
       </div>
     </article>
     <div class="oss-motores resonance-links">
@@ -2087,7 +2117,7 @@
   }
 })();
 </script>
-<script src="/i18n.js?v=pantheon14"></script>
+<script src="/i18n.js?v=pantheon15"></script>
 <script>
   // Mini gráficos dos cards, a partir de dados/vitrine.json (gerado por scripts/atualizar_vitrine.py)
   (function () {

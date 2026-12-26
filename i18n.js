@@ -266,6 +266,18 @@
     'artigo e reprodução completa': 'paper and full reproduction',
     'Céu azul com um avião branco e seu rastro sobre as nuvens; em traço fino, uma rede de rotas entre aeroportos com um ponto de atraso irradiando para os vizinhos': 'Blue sky with a white plane and its contrail above the clouds; in fine line art, a network of routes between airports with a delay point radiating to its neighbours',
 
+    // Pantheon · quadros do Asteria e do Resonance
+    "O nome Asteria iluminado pelo espectro de uma estrela, com um planeta escuro diante dela; embaixo, a curva de luz cai a cada passagem": "The name Asteria lit by the spectrum of a star, with a dark planet in front of it; below, the light curve dips at every transit",
+    "Laboratório interativo, com dados da NASA": "Interactive laboratory, with NASA data",
+    "Explorar o laboratório": "Explore the laboratory",
+    "Asteria no GitHub": "Asteria on GitHub",
+    "No desenho, um planeta cruza o nome e a curva de luz cai a cada letra que ele encobre.": "In the drawing, a planet crosses the name and the light curve dips at every letter it covers.",
+    "O nome Resonance feito de ondas que nascem na letra O e entortam as outras letras, do vermelho ao amarelo": "The name Resonance made of waves that start at the letter O and bend the other letters, from red to yellow",
+    "Estudo interativo, EUA e Brasil, com dados automáticos": "Interactive study, US and Brazil, with automatic data",
+    "Explorar o estudo": "Explore the study",
+    "Resonance no GitHub": "Resonance on GitHub",
+    "No desenho, o choque nasce no O e perde força até a última letra.": "In the drawing, the shock starts at the O and fades until the last letter.",
+
     // Open source · Daedalus
     "Labirinto de paredes claras que forma o nome Daedalus no céu, com aviões nos corredores; as cores vão do vermelho ao azul conforme o atraso diminui": "Labyrinth of pale walls spelling Daedalus in the sky, with airplanes in its corridors; the colors go from red to blue as the delay shrinks",
     "Atrasos na malha aérea": "Delays across the air network",
