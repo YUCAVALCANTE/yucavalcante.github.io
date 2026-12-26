@@ -80,7 +80,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@96,400&text=Pdeinos&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@700&text=Heilos&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Charis+SIL:wght@700&text=Jansu&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300&text=Haehpstu&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tektur:wght@800&text=Haehpstu&display=swap" rel="stylesheet">
 <style>
   /* Estética editorial: papel creme, tinta quase preta, um único vermelho (#cf2a15), fios finos
      verde-acinzentados e silhuetas pequenas. Cabeçalhos de seção numerados e alinhados à esquerda,
@@ -343,9 +343,27 @@
   .q-janus { --q-fundo: #235642; --q-tinta: #fdf6ea; }
   .q-janus h3 { font: 700 clamp(3.88rem, 17.9cqi, 6.25rem)/.9 Charter,'Charis SIL',Georgia,serif; letter-spacing:-.05em; }
   .q-janus img { object-position: 50% 62%; }
-  .q-hephaestus { --q-fundo: #010101; --q-tinta: #f4f1fc; }
-  .q-hephaestus h3 { font: 300 clamp(3.56rem, 16.4cqi, 5.75rem)/.95 'IBM Plex Sans',sans-serif; letter-spacing:-.065em; }
-  .q-hephaestus img { object-position: 50% 32%; }
+  .q-hephaestus { --q-fundo: #f27a2c; --q-tinta: #0d0a18; }
+  .quadro.largo.q-hephaestus { grid-template-columns: minmax(0, 1fr); }
+  .q-hephaestus figure { position: relative; aspect-ratio: 2 / 1; background: #000; }
+  .q-hephaestus:hover img { scale: 1; }
+  .q-hephaestus .brasa { position: absolute; inset: 0; mask: radial-gradient(closest-side, #000 25%, #0000) 0 0 / 46% 74% no-repeat; animation: hf-brasa 13s ease-in-out infinite; }
+  @keyframes hf-brasa { 0% { mask-position: -70% 0; } 42% { mask-position: 170% 6%; } 50% { mask-position: 170% 90%; } 92% { mask-position: -70% 96%; } 100% { mask-position: -70% 0; } }
+  .quadro.largo.q-hephaestus .quadro-t { padding: 36px 48px 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 64px; }
+  .q-hephaestus h3 { font: 800 clamp(2.5rem, 6cqi, 4.5rem)/1 Tektur, 'Inter Tight', sans-serif; letter-spacing: -.045em; }
+  .q-hephaestus .quadro-p { font-size: 1.125rem; }
+  .q-hephaestus .quadro-k, .q-hephaestus .quadro-r { font-size: 1.0625rem; }
+  .q-hephaestus .tags li { font-size: .875rem; }
+  .q-hephaestus .quadro-r { grid-column: 1 / -1; margin-top: 12px; }
+  .q-hephaestus .hf-d .quadro-k { margin-top: 6px; }
+  @media (max-width: 760px) {
+    .q-hephaestus figure { aspect-ratio: auto; padding-top: 16px; }
+    .q-hephaestus img { height: auto; aspect-ratio: 900 / 806; }
+    .q-hephaestus .brasa { inset: 16px 0 0; }
+    .quadro.largo.q-hephaestus .quadro-t { grid-template-columns: minmax(0, 1fr); padding: 24px 20px 16px; }
+    .q-hephaestus .hf-d .quadro-k { margin-top: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .q-hephaestus .brasa { display: none; } }
   /* fim dos quadros */
   /* Quadro do Daedalus: o nome é um labirinto no céu e os aviões andam nos corredores */
   .dedalo { --q-fundo: #fffaf0; --q-tinta: #0b2a80; }
@@ -1482,13 +1500,17 @@
         </div>
       </article>
       <article class="quadro q-hephaestus largo">
-        <figure><img src="img/pantheon/hephaestus.webp" alt="Cristal iridescente de faces em degraus sobre fundo preto" width="1120" height="1120" loading="lazy"></figure>
+        <figure><picture><source media="(max-width: 760px)" srcset="img/pantheon/hephaestus-alto.webp"><img src="img/pantheon/hephaestus-largo.webp" alt="O nome Hephaestus crescido como um cristal de bismuto, em degraus coloridos, sobre uma base de cristais em brasa" width="1728" height="864" loading="lazy"></picture><picture><source media="(max-width: 760px)" srcset="img/pantheon/hephaestus-alto-brasa.webp"><img class="brasa" src="img/pantheon/hephaestus-largo-brasa.webp" alt="" width="1728" height="864" loading="lazy"></picture></figure>
         <div class="quadro-t">
-          <h3><a href="/project-hephaestus/">Hephaestus</a></h3>
-          <p class="quadro-s">Rigidez de cristais</p>
-          <p class="quadro-p">O mesmo cristal cede de um lado e resiste do outro. O Hephaestus vai mostrar a forma dessa rigidez.</p>
-          <p class="quadro-k">Deforma cristais em simulação atômica, calcula o tensor elástico e compara com modelos estatísticos.</p>
-          <ul class="tags"><li>Simulação atômica</li><li>Tensor elástico</li><li>ASE</li><li>pymatgen</li><li>NumPy</li></ul>
+          <div>
+            <h3><a href="/project-hephaestus/">Hephaestus</a></h3>
+            <p class="quadro-s">Rigidez de cristais</p>
+            <p class="quadro-p">O mesmo cristal cede de um lado e resiste do outro. O Hephaestus vai mostrar a forma dessa rigidez.</p>
+          </div>
+          <div class="hf-d">
+            <p class="quadro-k">Deforma cristais em simulação atômica, calcula o tensor elástico e compara com modelos estatísticos.</p>
+            <ul class="tags"><li>Simulação atômica</li><li>Tensor elástico</li><li>ASE</li><li>pymatgen</li><li>NumPy</li></ul>
+          </div>
           <p class="quadro-r"><span>Começa em julho de 2032</span><a href="https://github.com/YUCAVALCANTE/project-hephaestus" aria-label="Hephaestus no GitHub">GitHub</a></p>
         </div>
       </article>
