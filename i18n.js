@@ -233,7 +233,8 @@
 
     // Open source
     'Open source': 'Open source',
-    'Projetos maiores, abertos e em público: a proposta, a arquitetura e os prazos ficam no GitHub desde o primeiro dia.': 'Larger projects, built in the open: the proposal, the architecture and the deadlines are on GitHub from day one.',
+    'Catorze projetos de pesquisa aplicada, do espaço às cidades. Cada um parte de uma pergunta própria e é construído em público, com o código no GitHub.': 'Fourteen applied research projects, from space to cities. Each one starts from a question of its own and is built in public, with the code on GitHub.',
+    'Bibliotecas Python, tecnologia para a autonomia das pessoas e correções enviadas a projetos de outros autores.': 'Python libraries, technology for human autonomy, and fixes contributed to other people\'s projects.',
     'em planejamento': 'planning',
     'início jan/2027': 'starts Jan 2027',
     'v1.0 dez/2027': 'v1.0 Dec 2027',
@@ -476,7 +477,7 @@
     'Projetos em destaque': 'Featured projects',
     'Painel de atrasos de voos': 'Flight delays dashboard',
     'Painel de comércio exterior': 'Brazilian trade dashboard',
-    'Pesquisa aplicada': 'Applied research',
+    'Os outros 11 projetos': 'The other 11 projects',
     'Bibliotecas Python': 'Python libraries',
     'Artigos e contos': 'Articles and stories',
     'Jogos para aprender tecnologia': 'Games to learn tech',

@@ -157,7 +157,7 @@
   .brand::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--red); flex: none; }
   .brand:hover { color: var(--ink); }
   .top nav { display: flex; gap: 26px; }
-  .top nav a { font-size: .9rem; color: var(--muted); text-decoration: none; }
+  .top nav a { white-space: nowrap; font-size: .9rem; color: var(--muted); text-decoration: none; }
   .top nav a:hover { color: var(--red-ink); }
   .nav-item { position: relative; }
   .nav-item > a[aria-haspopup]::after { content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-3px) rotate(45deg); opacity: .6; }
@@ -289,7 +289,7 @@
   .oss-capa.capa-floresta { background: #0d1611; }
   /* Quadros do Pantheon: cada projeto com a arte, a letra e a cor dele */
   .quadros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 64px; }
-  #pantheon { scroll-margin-top: 90px; }
+  #pantheon-onze { scroll-margin-top: 90px; }
   .quadro { position: relative; display: flex; flex-direction: column; background: var(--q-fundo); color: var(--q-tinta); overflow: hidden; container-type: inline-size; }
   .quadro figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; }
   .quadro img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .5s cubic-bezier(.2, .7, .2, 1); }
@@ -390,7 +390,8 @@
   .oss-motores.quatro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .oss-motores.studio .oss-motor b small { display: block; margin: 4px 0 2px; font-size: .68rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .oss-linha + .oss { margin-top: 64px; }
-  .libs-head { margin-top: 80px; display: flex; flex-direction: column; gap: 10px; padding-top: 28px; border-top: 1.5px solid var(--ink); }
+  .libs-head { margin-top: 128px; display: flex; flex-direction: column; gap: 10px; padding-top: 28px; border-top: 1.5px solid var(--ink); }
+  .sec-head + .libs-head { margin-top: 0; }
   .libs-head h3 { margin: 0; font-weight: 700; font-size: 1.85rem; letter-spacing: -.03em; line-height: 1.05; }
   .libs-head h3 small { display: block; font-size: .86rem; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-top: 8px; }
   .libs-head .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
@@ -620,6 +621,7 @@
   .foot ul a:hover { color: var(--red); }
   .foot .base { max-width: none; margin-top: 48px; padding-top: 20px; border-top: 1px solid color-mix(in srgb, var(--on-ink) 18%, transparent); font-size: .8rem; color: color-mix(in srgb, var(--on-ink) 60%, transparent); text-align: left; }
 
+  @media (max-width: 1180px) { .top nav { gap: 18px; } }
   @media (max-width: 1080px) { .top nav { display: none; } }
   @media (max-width: 900px) {
     .about, .soon, .skills { grid-template-columns: 1fr; }
@@ -738,9 +740,17 @@
         </div>
       </div>
       <div class="nav-item">
+        <a href="#pantheon" aria-haspopup="true">Pantheon</a>
+        <div class="nav-sub">
+          <a href="#project-asteria">Asteria</a>
+          <a href="#project-resonance">Resonance</a>
+          <a href="#project-daedalus">Daedalus</a>
+          <a href="#pantheon-onze">Os outros 11 projetos</a>
+        </div>
+      </div>
+      <div class="nav-item">
         <a href="#open-source" aria-haspopup="true">Open source</a>
         <div class="nav-sub">
-          <a href="#open-source">Pesquisa aplicada</a>
           <a href="#bibliotecas">Bibliotecas Python</a>
           <a href="#human-autonomy">Technology for Human Autonomy</a>
           <a href="#contribuicoes">Contribuições</a>
@@ -1220,11 +1230,11 @@
   </div>
   </section>
 
-  <section class="band alt" id="open-source" aria-labelledby="oss-titulo">
+  <section class="band alt" id="pantheon" aria-labelledby="pantheon-titulo">
   <div class="in">
     <div class="sec-head">
-      <h2 id="oss-titulo">Open source</h2>
-      <p>Projetos maiores, abertos e em público: a proposta, a arquitetura e os prazos ficam no GitHub desde o primeiro dia.</p>
+      <h2 id="pantheon-titulo" lang="en">Project Pantheon</h2>
+      <p>Catorze projetos de pesquisa aplicada, do espaço às cidades. Cada um parte de uma pergunta própria e é construído em público, com o código no GitHub.</p>
     </div>
     <article class="oss" id="project-asteria">
       <figure class="oss-capa capa-asteria"><img src="img/asteria.svg" alt="Um planeta cruza faixas de luz nas cores do espectro" width="600" height="600" loading="lazy"></figure>
@@ -1330,7 +1340,7 @@
         <li><time>jun</time><b>v1.0 Research Release</b><span>artigo e reprodução completa</span></li>
       </ol>
     </div>
-    <div class="quadros" id="pantheon">
+    <div class="quadros" id="pantheon-onze">
       <article class="quadro q-veritas">
         <figure><img src="img/pantheon/veritas.webp" alt="Colagem com uma cientista de blusa branca, papéis antigos rasgados e um carimbo de retratado" width="1120" height="1120" loading="lazy"></figure>
         <div class="quadro-t">
@@ -1453,6 +1463,15 @@
         </div>
       </article>
     </div>
+  </div>
+</section>
+
+  <section class="band" id="open-source" aria-labelledby="oss-titulo">
+  <div class="in">
+    <div class="sec-head">
+      <h2 id="oss-titulo">Open source</h2>
+      <p>Bibliotecas Python, tecnologia para a autonomia das pessoas e correções enviadas a projetos de outros autores.</p>
+    </div>
     <div class="libs-head" id="bibliotecas">
       <h3>Bibliotecas<small>Open Data Engineering Toolkit</small></h3>
       <p>Dez pacotes Python pequenos e independentes, um a cada uma ou duas semanas, cada um com repositório, testes e publicação próprios no PyPI. Correm em paralelo aos projetos maiores.</p>
@@ -1518,7 +1537,7 @@
   </div>
 </section>
 
-  <section class="band" id="estudos" aria-labelledby="estudos-titulo">
+  <section class="band alt" id="estudos" aria-labelledby="estudos-titulo">
   <div class="in">
     <div class="sec-head">
       <h2 id="estudos-titulo">Mais no GitHub</h2>
@@ -1544,7 +1563,7 @@
     </div>
 </section>
 
-<section class="band alt" id="formacao" aria-labelledby="form-titulo">
+<section class="band" id="formacao" aria-labelledby="form-titulo">
   <div class="in">
     <div class="sec-head">
       <h2 id="form-titulo">Formação e estudos</h2>
@@ -1635,7 +1654,7 @@
   </div>
 </section>
 
-<section class="band" id="certificacoes" aria-labelledby="cert-titulo">
+<section class="band alt" id="certificacoes" aria-labelledby="cert-titulo">
   <div class="in">
     <div class="sec-head">
       <h2 id="cert-titulo">Certificações</h2>
@@ -1669,7 +1688,7 @@
   </div>
 </section>
 
-<section class="band alt" id="academico" aria-labelledby="academico-titulo">
+<section class="band" id="academico" aria-labelledby="academico-titulo">
   <div class="in">
     <div class="sec-head">
       <h2 id="academico-titulo">Trabalhos acadêmicos</h2>
@@ -1995,6 +2014,7 @@
         <ul>
           <li><a href="#projetos">Projetos</a></li>
           <li><a href="#code-fauna">Code Fauna</a></li>
+          <li><a href="#pantheon">Project Pantheon</a></li>
           <li><a href="#open-source">Open source</a></li>
           <li><a href="#estudos">Mais no GitHub</a></li>
           <li><a href="#academico">Trabalhos acadêmicos</a></li>
@@ -2067,7 +2087,7 @@
   }
 })();
 </script>
-<script src="/i18n.js?v=daedalus1"></script>
+<script src="/i18n.js?v=pantheon14"></script>
 <script>
   // Mini gráficos dos cards, a partir de dados/vitrine.json (gerado por scripts/atualizar_vitrine.py)
   (function () {
