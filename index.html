@@ -72,6 +72,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@600&text=Hinorz&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&text=Agrsu&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,400&text=Gai&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&text=Iacrsu&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@40,900&text=Hemrs&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&text=Meiloprst&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@96,400&text=Pdeinos&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@700&text=Heilos&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Charis+SIL:wght@700&text=Jansu&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300&text=Haehpstu&display=swap" rel="stylesheet">
 <style>
   /* Estética editorial: papel creme, tinta quase preta, um único vermelho (#cf2a15), fios finos
      verde-acinzentados e silhuetas pequenas. Cabeçalhos de seção numerados e alinhados à esquerda,
@@ -321,6 +328,27 @@
   .q-gaia { --q-fundo: #1e3924; --q-tinta: #f3ebd1; }
   .q-gaia h3 { font: 400 clamp(4.03rem, 18.6cqi, 6.5rem)/.85 Fraunces,Georgia,serif; letter-spacing:-.05em; }
   .q-gaia img { object-position: 50% 60%; }
+  .q-icarus { --q-fundo: #ffb800; --q-tinta: #191918; }
+  .q-icarus h3 { font: 500 clamp(3.25rem, 15.0cqi, 5.25rem)/1 'DM Mono',Consolas,monospace; letter-spacing:-.02em; }
+  .q-icarus img { object-position: 50% 0; }
+  .q-hermes { --q-fundo: #c5bbf6; --q-tinta: #282044; }
+  .q-hermes h3 { font: 900 clamp(3.72rem, 17.1cqi, 6rem)/.9 'DM Sans',sans-serif; letter-spacing:-.07em; }
+  .q-hermes img { object-position: 50% 35%; }
+  .q-metropolis { --q-fundo: #07183c; --q-tinta: #f6f6ff; }
+  .q-metropolis h3 { font: 400 clamp(4.65rem, 21.4cqi, 7.5rem)/.82 'Bebas Neue',Impact,sans-serif; }
+  .q-metropolis img { object-position: 50% 50%; }
+  .q-poseidon { --q-fundo: #092852; --q-tinta: #e6f4ff; }
+  .q-poseidon h3 { font: 400 clamp(3.88rem, 17.9cqi, 6.25rem)/.9 'Bodoni Moda',Didot,serif; letter-spacing:-.05em; }
+  .q-poseidon img { object-position: 50% 42%; }
+  .q-helios { --q-fundo: #f8eed9; --q-tinta: #201d19; }
+  .q-helios h3 { font: 700 clamp(4.18rem, 19.3cqi, 6.75rem)/.85 Jost,Futura,sans-serif; letter-spacing:-.06em; }
+  .q-helios img { object-position: 50% 100%; }
+  .q-janus { --q-fundo: #235642; --q-tinta: #fdf6ea; }
+  .q-janus h3 { font: 700 clamp(3.88rem, 17.9cqi, 6.25rem)/.9 Charter,'Charis SIL',Georgia,serif; letter-spacing:-.05em; }
+  .q-janus img { object-position: 50% 62%; }
+  .q-hephaestus { --q-fundo: #010101; --q-tinta: #f4f1fc; }
+  .q-hephaestus h3 { font: 300 clamp(3.56rem, 16.4cqi, 5.75rem)/.95 'IBM Plex Sans',sans-serif; letter-spacing:-.065em; }
+  .q-hephaestus img { object-position: 50% 32%; }
   /* fim dos quadros */
   .oss-corpo { padding: 30px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .oss-corpo h3 { margin: 0; font-weight: 700; font-size: 1.85rem; letter-spacing: -.03em; line-height: 1.05; }
@@ -1306,6 +1334,69 @@
           <p class="quadro-r"><span>Começa em janeiro de 2029</span><a href="https://github.com/YUCAVALCANTE/project-gaia" aria-label="Gaia no GitHub">GitHub</a></p>
         </div>
       </article>
+      <article class="quadro q-icarus">
+        <figure><img src="img/pantheon/icarus.webp" alt="Painel de aeroporto com faixa amarela, setas e um avião" width="1120" height="1120" loading="lazy"></figure>
+        <div class="quadro-t">
+          <h3><a href="/project-icarus/">Icarus</a></h3>
+          <p class="quadro-s">Filas e receita em aeroportos</p>
+          <p class="quadro-p">Cada minuto na fila é um minuto a menos antes do voo. O Icarus vai simular o que essa troca custa.</p>
+          <p class="quadro-r"><span>Começa em julho de 2029</span><a href="https://github.com/YUCAVALCANTE/project-icarus" aria-label="Icarus no GitHub">GitHub</a></p>
+        </div>
+      </article>
+      <article class="quadro q-hermes">
+        <figure><img src="img/pantheon/hermes.webp" alt="Guindaste coral carregando contêineres num navio, em vista isométrica" width="1120" height="1120" loading="lazy"></figure>
+        <div class="quadro-t">
+          <h3><a href="/project-hermes/">Hermes</a></h3>
+          <p class="quadro-s">Corredores de exportação</p>
+          <p class="quadro-p">Se um porto para, a carga precisa sair por algum lugar. O Hermes vai calcular por onde e a que custo.</p>
+          <p class="quadro-r"><span>Começa em janeiro de 2030</span><a href="https://github.com/YUCAVALCANTE/project-hermes" aria-label="Hermes no GitHub">GitHub</a></p>
+        </div>
+      </article>
+      <article class="quadro q-metropolis">
+        <figure><img src="img/pantheon/metropolis.webp" alt="Mapa de linhas rosa, azul e amarela que se cruzam em estações" width="1120" height="1120" loading="lazy"></figure>
+        <div class="quadro-t">
+          <h3><a href="/project-metropolis/">Metropolis</a></h3>
+          <p class="quadro-s">Espera e lotação nos ônibus</p>
+          <p class="quadro-p">Dez minutos ou quinze? O Metropolis vai mostrar o que o intervalo do ônibus faz com quem está no ponto.</p>
+          <p class="quadro-r"><span>Começa em julho de 2030</span><a href="https://github.com/YUCAVALCANTE/project-metropolis" aria-label="Metropolis no GitHub">GitHub</a></p>
+        </div>
+      </article>
+      <article class="quadro q-poseidon">
+        <figure><img src="img/pantheon/poseidon.webp" alt="Onda quebrando em cianotipia azul" width="1120" height="1120" loading="lazy"></figure>
+        <div class="quadro-t">
+          <h3><a href="/project-poseidon/">Poseidon</a></h3>
+          <p class="quadro-s">Correntes e deriva no mar</p>
+          <p class="quadro-p">Uma boia solta no Atlântico conta para onde o mar foi. O Poseidon vai medir até quando a simulação acompanha.</p>
+          <p class="quadro-r"><span>Começa em janeiro de 2031</span><a href="https://github.com/YUCAVALCANTE/project-poseidon" aria-label="Poseidon no GitHub">GitHub</a></p>
+        </div>
+      </article>
+      <article class="quadro q-helios">
+        <figure><img src="img/pantheon/helios.webp" alt="Sol em semicírculos amarelo, laranja e vermelho sobre faixas pretas" width="1120" height="1120" loading="lazy"></figure>
+        <div class="quadro-t">
+          <h3><a href="/project-helios/">Helios</a></h3>
+          <p class="quadro-s">Sol, vento e o pico da noite</p>
+          <p class="quadro-p">O sol vai embora bem na hora em que o país acende as luzes. O Helios vai medir o tamanho desse degrau.</p>
+          <p class="quadro-r"><span>Começa em julho de 2031</span><a href="https://github.com/YUCAVALCANTE/project-helios" aria-label="Helios no GitHub">GitHub</a></p>
+        </div>
+      </article>
+      <article class="quadro q-janus">
+        <figure><img src="img/pantheon/janus.webp" alt="Colagem de jornais, um gráfico verde e um prédio com colunas" width="1120" height="1120" loading="lazy"></figure>
+        <div class="quadro-t">
+          <h3><a href="/project-janus/">Janus</a></h3>
+          <p class="quadro-s">Recessões e dados revisados</p>
+          <p class="quadro-p">O número que saiu no jornal muda meses depois. O Janus vai medir quanto isso engana quem testa um modelo.</p>
+          <p class="quadro-r"><span>Começa em janeiro de 2032</span><a href="https://github.com/YUCAVALCANTE/project-janus" aria-label="Janus no GitHub">GitHub</a></p>
+        </div>
+      </article>
+      <article class="quadro q-hephaestus largo">
+        <figure><img src="img/pantheon/hephaestus.webp" alt="Cristal iridescente de faces em degraus sobre fundo preto" width="1120" height="1120" loading="lazy"></figure>
+        <div class="quadro-t">
+          <h3><a href="/project-hephaestus/">Hephaestus</a></h3>
+          <p class="quadro-s">Rigidez de cristais</p>
+          <p class="quadro-p">O mesmo cristal cede de um lado e resiste do outro. O Hephaestus vai mostrar a forma dessa rigidez.</p>
+          <p class="quadro-r"><span>Começa em julho de 2032</span><a href="https://github.com/YUCAVALCANTE/project-hephaestus" aria-label="Hephaestus no GitHub">GitHub</a></p>
+        </div>
+      </article>
     </div>
     <div class="libs-head" id="bibliotecas">
       <h3>Bibliotecas<small>Open Data Engineering Toolkit</small></h3>
@@ -1921,7 +2012,7 @@
   }
 })();
 </script>
-<script src="/i18n.js?v=pantheon4"></script>
+<script src="/i18n.js?v=pantheon11"></script>
 <script>
   // Mini gráficos dos cards, a partir de dados/vitrine.json (gerado por scripts/atualizar_vitrine.py)
   (function () {
