@@ -373,7 +373,7 @@
     "Simulação atômica": "Atomistic simulation",
     "Tensor elástico": "Elastic tensor",
     "Começa em julho de 2032": "Starts in July 2032",
-    "Cristal iridescente de faces em degraus sobre fundo preto": "Iridescent crystal with stepped faces on a black background",
+    "O nome Hephaestus crescido como um cristal de bismuto, em degraus coloridos, sobre uma base de cristais em brasa": "The name Hephaestus grown as a bismuth crystal, in coloured steps, over a bed of crystals still glowing hot",
     "Hephaestus no GitHub": "Hephaestus on GitHub",
 
     // Open source · termos em comum
