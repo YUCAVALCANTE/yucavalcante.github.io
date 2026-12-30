@@ -367,7 +367,7 @@
   @media (prefers-reduced-motion: reduce) { .q-hephaestus .brasa { display: none; } }
   .q-entrelinha { --q-fundo: #272a68; --q-tinta: #f7f3ea; scroll-margin-top: 90px; margin-bottom: 72px; }
   .quadro.largo.q-entrelinha { grid-template-columns: minmax(0, 1fr); }
-  .q-entrelinha figure { aspect-ratio: 1440 / 820; }
+  .q-entrelinha figure { aspect-ratio: 1440 / 868; background: #ebe6dc; }
   .q-entrelinha:hover img { scale: 1; }
   .quadro.largo.q-entrelinha .quadro-t { padding: 36px 48px 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 64px; }
   .q-entrelinha h3 { font: 700 clamp(2.5rem, 6cqi, 4.5rem)/1 Gabarito, 'Inter Tight', sans-serif; letter-spacing: -.04em; }
@@ -375,9 +375,11 @@
   .q-entrelinha .quadro-k, .q-entrelinha .quadro-r { font-size: 1.0625rem; }
   .q-entrelinha .en-d .quadro-k { margin-top: 6px; }
   .q-entrelinha .quadro-r { grid-column: 1 / -1; margin-top: 12px; }
+  .q-entrelinha .quadro-r a { white-space: nowrap; }
   @media (max-width: 760px) {
     .q-entrelinha { margin-bottom: 52px; }
-    .q-entrelinha figure { aspect-ratio: 390 / 560; }
+    .q-entrelinha figure { aspect-ratio: 390 / 574; }
+    .q-entrelinha .quadro-r { flex-wrap: wrap; gap: 0 16px; }
     .quadro.largo.q-entrelinha .quadro-t { grid-template-columns: minmax(0, 1fr); padding: 24px 20px 16px; }
     .q-entrelinha .en-d .quadro-k { margin-top: 12px; }
   }
@@ -1554,7 +1556,7 @@
       <p>Um guia de obras de arte, bibliotecas Python, tecnologia para a autonomia das pessoas e correções enviadas a projetos de outros autores.</p>
     </div>
     <article class="quadro largo q-entrelinha" id="entrelinha">
-      <figure><picture><source media="(max-width: 760px)" srcset="img/entrelinha-alto.webp"><img src="img/entrelinha-largo.webp" width="1440" height="820" loading="lazy" alt="O nome Entrelinha entre duas linhas de formas coloridas, com fios que saem das letras"></picture></figure>
+      <figure><picture><source media="(max-width: 760px)" srcset="img/entrelinha-alto.webp?v=2"><img src="img/entrelinha-largo.webp?v=2" width="1440" height="868" loading="lazy" alt="O nome Entrelinha entre duas linhas de formas coloridas, com fios que saem das letras"></picture></figure>
       <div class="quadro-t">
         <div>
           <h3><a href="/entrelinha/">Entrelinha</a></h3>
