@@ -385,7 +385,7 @@
     .q-entrelinha .en-d .quadro-k { margin-top: 12px; }
   }
   /* Respingo */
-  .q-respingo { --q-fundo: #5e0e2b; --q-tinta: #fdf3e2; scroll-margin-top: 90px; margin-bottom: 72px; }
+  .q-respingo { --q-fundo: #5e0e2b; --q-tinta: #fdf3e2; scroll-margin-top: 90px; margin-top: 64px; }
   .quadro.largo.q-respingo { grid-template-columns: minmax(0, 1fr); }
   .q-respingo figure { aspect-ratio: 1440 / 868; background: #efe6d6; }
   .q-respingo:hover img { scale: 1; }
@@ -397,7 +397,7 @@
   .q-respingo .quadro-r { grid-column: 1 / -1; margin-top: 12px; }
   .q-respingo .quadro-r a { white-space: nowrap; }
   @media (max-width: 760px) {
-    .q-respingo { margin-bottom: 52px; }
+    .q-respingo { margin-top: 44px; }
     .q-respingo figure { aspect-ratio: 390 / 574; }
     .q-respingo .quadro-r { flex-wrap: wrap; gap: 0 16px; }
     .quadro.largo.q-respingo .quadro-t { grid-template-columns: minmax(0, 1fr); padding: 24px 20px 16px; }
@@ -827,13 +827,13 @@
           <a href="#project-resonance">Resonance</a>
           <a href="#project-daedalus">Daedalus</a>
           <a href="#entrelinha">Entrelinha</a>
+          <a href="#respingo">Respingo</a>
           <a href="#pantheon-onze">Os outros 11 projetos</a>
         </div>
       </div>
       <div class="nav-item">
         <a href="#open-source" aria-haspopup="true">Open source</a>
         <div class="nav-sub">
-          <a href="#respingo">Respingo</a>
           <a href="#bibliotecas">Bibliotecas Python</a>
           <a href="#human-autonomy">Technology for Human Autonomy</a>
           <a href="#contribuicoes">Contribuições</a>
@@ -1331,7 +1331,7 @@
   <div class="in">
     <div class="sec-head">
       <h2 id="pantheon-titulo" lang="en">Project Pantheon</h2>
-      <p>Quinze projetos, do espaço aos museus. Cada um parte de uma pergunta própria, com o código aberto ou a caminho de abrir.</p>
+      <p>Dezesseis projetos, do espaço à mesa do restaurante. Cada um parte de uma pergunta própria, com o código aberto ou a caminho de abrir.</p>
     </div>
     <article class="quadro dedalo asteria" id="project-asteria">
       <figure>
@@ -1453,6 +1453,21 @@
           <ul class="tags"><li>modelo multimodal</li><li>busca com fontes</li><li>visão computacional</li></ul>
         </div>
         <p class="quadro-r"><span>Educativo e sem fins lucrativos, em teste</span><a href="/entrelinha/">Ver o projeto</a></p>
+      </div>
+    </article>
+    <article class="quadro largo q-respingo" id="respingo">
+      <figure><picture><source media="(max-width: 760px)" srcset="img/respingo-alto.webp?v=1"><img src="img/respingo-largo.webp?v=1" width="1440" height="868" loading="lazy" alt="O nome Respingo bordado em ponto cruz numa toalha de linho, com uma taça de vinho tinto vista de cima e uma mancha"></picture></figure>
+      <div class="quadro-t">
+        <div>
+          <h3><a href="/respingo/">Respingo</a></h3>
+          <p class="quadro-s">O vinho certo, sem lorota</p>
+          <p class="quadro-p">Fotografe o rótulo ou a carta de vinhos e saiba se combina com o tempo e com o prato, em palavras simples.</p>
+        </div>
+        <div class="rs-d">
+          <p class="quadro-k">Um modelo multimodal lê a foto, e regras de conferência dão prioridade ao que está escrito na garrafa. O tempo pela localização vem depois.</p>
+          <ul class="tags"><li>modelo multimodal</li><li>leitura de rótulos</li><li>JavaScript</li><li>Canvas</li></ul>
+        </div>
+        <p class="quadro-r"><span>Primeira versão em teste, ainda fechada</span><a href="/respingo/">Ver o projeto</a></p>
       </div>
     </article>
     <div class="quadros" id="pantheon-onze">
@@ -1589,23 +1604,8 @@
   <div class="in">
     <div class="sec-head">
       <h2 id="oss-titulo">Open source</h2>
-      <p>Um conselheiro de vinhos, bibliotecas Python, tecnologia para a autonomia das pessoas e correções enviadas a projetos de outros autores.</p>
+      <p>Bibliotecas Python, tecnologia para a autonomia das pessoas e correções enviadas a projetos de outros autores.</p>
     </div>
-    <article class="quadro largo q-respingo" id="respingo">
-      <figure><picture><source media="(max-width: 760px)" srcset="img/respingo-alto.webp?v=1"><img src="img/respingo-largo.webp?v=1" width="1440" height="868" loading="lazy" alt="O nome Respingo bordado em ponto cruz numa toalha de linho, com uma taça de vinho tinto vista de cima e uma mancha"></picture></figure>
-      <div class="quadro-t">
-        <div>
-          <h3><a href="/respingo/">Respingo</a></h3>
-          <p class="quadro-s">O vinho certo, sem lorota</p>
-          <p class="quadro-p">Fotografe o rótulo ou a carta de vinhos e saiba se combina com o tempo e com o prato, em palavras simples.</p>
-        </div>
-        <div class="rs-d">
-          <p class="quadro-k">Um modelo multimodal lê a foto, e regras de conferência dão prioridade ao que está escrito na garrafa. O tempo pela localização vem depois.</p>
-          <ul class="tags"><li>modelo multimodal</li><li>leitura de rótulos</li><li>JavaScript</li><li>Canvas</li></ul>
-        </div>
-        <p class="quadro-r"><span>Primeira versão em teste, ainda fechada</span><a href="/respingo/">Ver o projeto</a></p>
-      </div>
-    </article>
     <div class="libs-head" id="bibliotecas">
       <h3>Bibliotecas<small>Open Data Engineering Toolkit</small></h3>
       <p>Dez pacotes Python pequenos e independentes, um a cada uma ou duas semanas, cada um com repositório, testes e publicação próprios no PyPI. Correm em paralelo aos projetos maiores.</p>
@@ -2221,7 +2221,7 @@
   }
 })();
 </script>
-<script src="/i18n.js?v=respingo1"></script>
+<script src="/i18n.js?v=respingo2"></script>
 <script>
   // Mini gráficos dos cards, a partir de dados/vitrine.json (gerado por scripts/atualizar_vitrine.py)
   (function () {
