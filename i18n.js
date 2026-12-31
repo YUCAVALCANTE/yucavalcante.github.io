@@ -134,6 +134,14 @@
     'este site e os painéis': 'this site and the dashboards',
 
     // Projetos
+    'Sete perguntas que respondi com dados. Escolha uma e veja a resposta se formar.': 'Seven questions I answered with data. Pick one and watch the answer take shape.',
+    'Seu voo vai atrasar?': 'Will your flight be late?',
+    'Quanto o Brasil vai exportar em 2030?': 'How much will Brazil export in 2030?',
+    'Por onde o Brasil exporta de avião?': 'Where does Brazil export by air?',
+    'Uma IA pronta sabe o que é uma ave?': 'Does an off-the-shelf AI know what a bird is?',
+    'Dá para evoluir um carro sem projetar?': 'Can you evolve a car without designing it?',
+    'Por que o português custa mais para uma IA?': 'Why does Portuguese cost an AI more?',
+    'Quanto a IA acerta sem consultar nada?': 'How much does an AI get right without looking anything up?',
     'Cada projeto tem um painel interativo para explorar os dados e o código aberto no GitHub.': 'Each project has an interactive dashboard to explore the data, and open-source code on GitHub.',
     'Abrir painel →': 'Open dashboard →',
     'Código': 'Code',
@@ -1040,7 +1048,7 @@
     document.querySelector('meta[name="description"]').content = META[novo].desc;
 
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-      acceptNode: (n) => (n.parentElement.closest('script, style, svg[data-viz], .txt-t, [data-auto]') || !n.nodeValue.trim() ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+      acceptNode: (n) => (n.parentElement.closest('script, style, .txt-t, [data-auto]') || !n.nodeValue.trim() ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
     });
     for (let n; (n = w.nextNode());) {
       if (!originais.has(n)) originais.set(n, n.nodeValue);
