@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dá para enganar uma IA sem ninguém perceber? · Yury Cavalcante</title>
+<link rel="canonical" href="https://yucavalcante.com/enganar-ia/">
+<meta name="description" content="Escolha uma foto e o que a IA deve ver nela. Mudanças quase invisíveis nas cores transformam um café em torradeira. Tudo acontece no seu navegador.">
+<meta property="og:title" content="Dá para enganar uma IA sem ninguém perceber?">
+<meta property="og:description" content="Para você, a foto é a mesma. Para a IA, o café virou uma torradeira.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23cf2a15'/%3E%3Ccircle cx='11' cy='12' r='4' fill='white'/%3E%3Ccircle cx='21' cy='12' r='4' fill='white' opacity='.7'/%3E%3Ccircle cx='16' cy='21' r='4' fill='white' opacity='.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top">
+  <a class="marca" href="/">Yury Cavalcante</a>
+  <nav>
+    <a href="#foto">Enganar a IA</a>
+    <a href="#como">Como funciona</a>
+    <a href="https://github.com/YUCAVALCANTE/yucavalcante.github.io/tree/main/enganar-ia">Código</a>
+  </nav>
+</header>
+
+<main>
+<h1>Dá para enganar uma IA sem ninguém perceber?</h1>
+
+<section class="jogo" id="foto" aria-label="Enganar a IA">
+  <div class="palco" id="palco">
+    <div class="par">
+      <figure id="f1"><canvas id="antes" width="672" height="672" role="img" aria-label="Foto original"></canvas><figcaption><span class="nota">Original: a IA vê</span><span class="ve">…</span><span class="certeza nota"></span><div class="barra"><i></i></div></figcaption></figure>
+      <figure id="f2"><canvas id="depois" width="672" height="672" role="img" aria-label="Foto alterada"></canvas><figcaption><span class="nota">Alterada: a IA vê</span><span class="ve">…</span><span class="certeza nota"></span><div class="barra"><i></i></div></figcaption></figure>
+    </div>
+    <div class="amostras" id="amostras" role="group" aria-label="Fotos de exemplo"></div>
+    <div class="acoes"><label class="botao envio">Usar uma foto minha<input id="arquivo" type="file" accept="image/*"></label><button type="button" id="ver" aria-pressed="false">Ver só a mudança</button><button type="button" id="baixar">Guardar a foto</button></div>
+    <p class="nota">A foto não sai do seu aparelho.</p>
+  </div>
+  <div class="lado">
+    <h2>O que a IA deve ver?</h2>
+    <div class="acoes alvos" id="alvos" role="group" aria-label="O que a IA deve ver"></div>
+    <label class="outra"><span class="nota">Ou qualquer um dos 1.000 nomes que ela conhece</span><select id="outra"><option value="">Escolher outro</option></select></label>
+    <label class="regua"><span>Força da mudança: <b id="oF"></b></span><input id="forca" type="range" min="1" max="8" step="1" value="4"></label>
+    <button type="button" class="forte grande" id="enganar" disabled>Fazer a IA ver torradeira</button>
+    <p id="aviso" role="status">Carregando a IA no seu navegador (5 MB)…</p>
+    <div class="testes">
+      <div class="acoes"><button type="button" id="acaso">Embaralhar a mudança</button><button type="button" id="jpeg">Salvar em JPEG</button></div>
+      <p class="nota" id="teste" role="status">Depois de enganar a IA, teste se o truque resiste.</p>
+    </div>
+  </div>
+</section>
+
+<section class="como" id="como">
+  <h2>Como isso é possível</h2>
+  <div class="passos">
+    <div><h3>A IA dá uma nota para cada nome</h3><p>Ela não enxerga um café. Ela recebe 150 mil números, as cores da foto, e calcula uma nota para cada um dos 1.000 nomes que aprendeu. Vence a maior.</p></div>
+    <div><h3>Dá para perguntar o caminho</h3><p>A mesma conta que <a href="/rede-neural/">ensina uma rede neural</a> responde outra pergunta: se esta cor ficar um pouco mais clara, a nota de “torradeira” sobe ou desce?</p></div>
+    <div><h3>Um empurrão mínimo em cada cor</h3><p>O programa empurra cada cor para o lado que ajuda e repete. Sozinho, nenhum empurrão aparece. Somados em 150 mil números, eles mudam a resposta.</p></div>
+  </div>
+  <p>O nome disso é exemplo adversarial. Acontece fora da tela também: pesquisadores colaram adesivos em placas de “Pare” e fizeram um classificador <a href="https://arxiv.org/abs/1707.08945">ler outra placa</a>. Por isso, quem usa IA para enxergar precisa testar também o que acontece quando alguém quer que ela erre.</p>
+</section>
+
+<section class="caixa">
+  <div><h2>Quanto é preciso mudar?</h2><p>Testei 10 fotos com 10 alvos sorteados para cada uma. Com mudanças de até 2 níveis, de 255 possíveis, a IA viu o que eu queria em todas as 100 tentativas.</p><p>A mesma mudança, embaralhada, só trocou a resposta em 16, quase todas no bule e no capacete, fotos em que ela já estava em dúvida.</p></div>
+  <ul id="medidas"></ul>
+</section>
+
+<section class="dados">
+  <h2>O que este teste não mostra</h2>
+  <p>Aqui o programa conhece a IA por dentro, e isso facilita muito. A IA é pequena, a MobileNet, feita para caber em celulares, e erra mais que as grandes. Ela não conhece pessoas: se você usar um retrato, ela vai falar da roupa ou do fundo.</p>
+  <p>A mudança costuma ser difícil de notar com força 4 ou menos. Com 8, ela aparece em áreas lisas, como um céu.</p>
+  <h2>De onde vêm a IA e as fotos</h2>
+  <p>O modelo é a <a href="https://github.com/tensorflow/tfjs-models/tree/master/mobilenet">MobileNet do TensorFlow</a> (licença Apache 2.0), treinada com as fotos da ImageNet. Os 1.000 nomes foram traduzidos para o português nesta página. A gata Chelsea (Stefan van der Walt), o café (Rachel Michetti) e o foguete (SpaceX) são de uso livre e vêm do <a href="https://scikit-image.org/docs/stable/api/skimage.data.html">scikit-image</a>. Os objetos são do acervo aberto do <a href="https://www.clevelandart.org/open-access">Cleveland Museum of Art</a>: <a href="https://clevelandart.org/art/1940.228">bule</a>, <a href="https://clevelandart.org/art/1988.58">trono</a>, <a href="https://clevelandart.org/art/2012.39">capacete</a>, <a href="https://clevelandart.org/art/2017.208">vaso</a>, <a href="https://clevelandart.org/art/1918.358">violão</a>, <a href="https://clevelandart.org/art/1966.476">relógio</a> e <a href="https://clevelandart.org/art/1972.331">máscara</a>.</p>
+  <p>Para refazer as medidas: <code>python enganar-ia/experimentos.py</code>.</p>
+</section>
+</main>
+<footer><a href="/#projeto-enganar">Voltar aos projetos</a></footer>
+<script src="tf.min.js"></script>
+<script type="module" src="pagina.mjs"></script>
+</body>
+</html>

@@ -95,6 +95,17 @@ def boato() -> list[dict]:
     return json.loads((SITE / "boato" / "resultados.json").read_text(encoding="utf-8"))["chance"]
 
 
+def enganar() -> list[dict]:
+    """Tentativas em que a IA foi enganada, por força da mudança (enganar-ia/resultados.json)."""
+    r = json.loads((SITE / "enganar-ia" / "resultados.json").read_text(encoding="utf-8"))["forca"]
+    return [{"maximo": c["maximo"], "enganou": c["enganou"], "acaso": c["acaso"]} for c in r if c["maximo"] <= 2]
+
+
+def som() -> list[dict]:
+    """Parte da foto que chega certa, por nível de barulho (foto-pelo-som/resultados.json)."""
+    return json.loads((SITE / "foto-pelo-som" / "resultados.json").read_text(encoding="utf-8"))["barulho"]
+
+
 def voos() -> list[dict]:
     decis = json.loads((SITE / "voos" / "dados" / "modelo_decis.json").read_text(encoding="utf-8"))
     return [{"decil": d["decil"], "taxa": d["taxa_real"]} for d in decis if d["cenario"] == "Planejamento"]
@@ -171,7 +182,7 @@ def atualizacao() -> dict:
 def main() -> None:
     saida = SITE / "dados" / "vitrine.json"
     saida.parent.mkdir(exist_ok=True)
-    dados = {"rede": rede(), "gasolina": gasolina(), "testeab": testeab(), "streaming": streaming(), "brasil": brasil(), "rota": rota(), "cores": cores(), "boato": boato(), "voos": voos(), "comex": comex(), "aeroportos": aeroportos(), "revoada": revoada(), "geneticos": geneticos(), "llm": llm(), "rag": rag(),
+    dados = {"rede": rede(), "enganar": enganar(), "som": som(), "gasolina": gasolina(), "testeab": testeab(), "streaming": streaming(), "brasil": brasil(), "rota": rota(), "cores": cores(), "boato": boato(), "voos": voos(), "comex": comex(), "aeroportos": aeroportos(), "revoada": revoada(), "geneticos": geneticos(), "llm": llm(), "rag": rag(),
              "atualizacao": atualizacao()}
     saida.write_text(json.dumps(dados, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(json.dumps(dados["aeroportos"], ensure_ascii=False))
