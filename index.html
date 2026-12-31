@@ -244,20 +244,55 @@
   .skill-card li b { font-weight: 600; }
   .skill-card li span { font-size: .82rem; color: var(--muted); text-align: right; }
 
-  /* Projetos: cards planos com o mini gráfico no topo */
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
-  .card { background: var(--panel); border: 1px solid var(--fio); border-top: 2px solid var(--ink); border-radius: 2px; display: flex; flex-direction: column; overflow: hidden; min-width: 0; transition: border-color 200ms var(--ease-out), transform 200ms var(--ease-out); }
-  @media (hover: hover) { .card:hover { transform: translateY(-3px); border-top-color: var(--red); } }
-  .viz { background: var(--fill); margin: 0; padding: 20px 20px 14px; display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid var(--fio); }
-  .viz-title { font-size: .75rem; color: var(--muted); line-height: 1.35; min-height: 2.7em; }
-  .viz svg { display: block; width: 100%; max-width: none; height: 150px; overflow: visible; }
-  .viz svg text { font-family: var(--system); font-size: 10px; fill: var(--muted); }
-  .viz svg .forte { fill: var(--ink); font-weight: 600; }
-  .body { padding: 26px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+  /* Projetos: a lista de perguntas ao lado do palco de círculos (projetos.js) */
+  .perguntas { background: var(--panel); border: 1px solid var(--fio); scroll-margin-top: 84px; }
+  .pq-lista, .pq-palco { display: none; }
+  .pq-item { padding: 28px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .pq-item + .pq-item { border-top: 1px solid var(--fio); }
+  .pq-item h3 { font-weight: 700; font-size: 1.3rem; line-height: 1.2; margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+  .pq-item p { margin: 0; color: var(--muted); font-size: .94rem; line-height: 1.6; max-width: 62ch; text-wrap: pretty; }
+  .pq-item .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pq-item .auto { margin-top: 0; }
+  .viva { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); }
+  .viva .pq-lado { min-width: 0; display: flex; flex-direction: column; }
+  .viva .pq-lista { display: flex; flex-direction: column; min-width: 0; border-right: 1px solid var(--fio); }
+  .pq-lista button { appearance: none; font: inherit; text-align: left; background: none; color: var(--ink); border: 0; border-bottom: 1px solid var(--fio); cursor: pointer; flex: 1; padding: 14px 22px; display: flex; flex-direction: column; justify-content: center; gap: 4px; font-weight: 600; line-height: 1.25; }
+  .pq-lista button:last-child { border-bottom: 0; }
+  .pq-lista button:hover { color: var(--red-ink); }
+  .pq-lista button:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
+  .pq-lista small { font-weight: 500; font-size: .8125rem; color: var(--muted); }
+  .pq-lista button[aria-pressed="true"] { background: var(--red); color: #fffaf0; }
+  .pq-lista button[aria-pressed="true"] small { color: inherit; }
+  .viva .pq-palco { display: block; background: var(--red); color: #fffaf0; padding: 24px 28px; }
+  .pq-leg { margin: 0 0 12px; font-size: .875rem; line-height: 1.45; }
+  .pq-palco canvas { display: block; width: 100%; height: 300px; touch-action: pan-y; }
+  .pq-res { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; min-height: 84px; margin-top: 10px; }
+  .pq-res b { font-size: clamp(2.4rem, 4.6vw, 3.7rem); font-weight: 700; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pq-res p { margin: 0; line-height: 1.4; max-width: 34em; }
+  .pq-ctl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 44px; margin-top: 10px; }
+  .pq-ctl button { appearance: none; font: inherit; font-size: .875rem; font-weight: 600; min-height: 44px; padding: 0 15px; border-radius: 9999px; border: 1.5px solid #fffaf0; background: none; color: #fffaf0; cursor: pointer; }
+  .pq-ctl button[aria-pressed="true"] { background: #fffaf0; color: #8f1d0d; }
+  .pq-ctl label { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; width: 100%; font-size: .9375rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .pq-ctl input { flex: 1 1 200px; min-width: 0; height: 44px; margin: 0; accent-color: #fffaf0; }
+  .pq-palco :focus-visible { outline: 3px solid #fffaf0; outline-offset: 3px; }
+  /* Todos os textos ocupam a mesma célula: a página não pula ao trocar de projeto */
+  .viva .pq-itens { display: grid; flex: 1; }
+  .viva .pq-item { grid-area: 1 / 1; visibility: hidden; border-top: 0; }
+  .viva .pq-item.ativo { visibility: visible; }
+  @media (max-width: 900px) {
+    .viva { grid-template-columns: minmax(0, 1fr); }
+    .viva .pq-lista { flex-direction: row; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: 16px; border-right: 0; }
+    .pq-lista button { flex: 0 0 220px; scroll-snap-align: start; border-bottom: 0; border-right: 1px solid var(--fio); }
+    .viva .pq-palco { padding: 20px 16px; }
+    .pq-palco canvas { height: 290px; }
+    .pq-item { padding: 24px 16px; }
+  }
+  @media (max-width: 560px) {
+    .pq-res { grid-template-columns: minmax(0, 1fr); gap: 6px; align-content: start; }
+    .pq-res p { min-height: 4.2em; }
+  }
   .area { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-size: .72rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .16em; }
   .area::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
-  .card h3 { font-weight: 700; font-size: 1.3rem; line-height: 1.2; margin: 0; letter-spacing: -.02em; text-wrap: balance; }
-  .card p { margin: 0; color: var(--muted); font-size: .94rem; line-height: 1.6; text-wrap: pretty; }
   .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: auto; }
   .stat { display: flex; flex-direction: column; gap: 2px; border-top: 1.5px solid var(--ink); padding-top: 10px; min-width: 0; }
   .stat b { font-weight: 700; font-size: clamp(1.02rem, 1.6vw, 1.3rem); line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
@@ -725,7 +760,6 @@
   @media (max-width: 420px) { .gh-txt { display: none; } }
   @media (max-width: 680px) {
     .band { padding-block: 80px; }
-    .grid { grid-template-columns: 1fr; }
     .foot .cols { grid-template-columns: 1fr 1fr; }
     .foot .cols > div:first-child { grid-column: 1 / -1; }
     .sec-head { margin-bottom: 40px; }
@@ -738,13 +772,7 @@
     .mais { margin-left: 0; }
     .mais .linha-tempo { margin-left: 0; }
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .viz svg .anim { transform-box: fill-box; transform-origin: bottom; animation: sobe .4s var(--ease-out) both; }
-    .viz svg .anim-x { transform-box: fill-box; transform-origin: left; animation: abre .4s var(--ease-out) both; }
-    @keyframes sobe { from { transform: scaleY(.04); } to { transform: scaleY(1); } }
-    @keyframes abre { from { transform: scaleX(.04); } to { transform: scaleX(1); } }
-  }
-  @media (prefers-reduced-motion: reduce) { .btn, .card, .txt-trilha a { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .btn, .txt-trilha a { transition: none; } }
 
   /* Movimento (Luneta): uma coisa por vez. Só roda com JS e sem preferência por movimento reduzido (classe .mv no html). */
   .mv .h-sol { transform-box: fill-box; transform-origin: 50% 50%; animation: lu-cresce 1100ms var(--ease-lu) both; }
@@ -813,9 +841,13 @@
       <div class="nav-item">
         <a href="#projetos" aria-haspopup="true">Projetos</a>
         <div class="nav-sub">
-          <a href="#projetos">Projetos em destaque</a>
-          <a href="/voos/">Painel de atrasos de voos</a>
-          <a href="/comercio-exterior-brasileiro/">Painel de comércio exterior</a>
+          <a href="#projeto-voos">Atrasos de voos no Brasil</a>
+          <a href="#projeto-comercio-exterior">Comércio exterior brasileiro até 2030</a>
+          <a href="#projeto-aeroportos">Exportações aéreas por aeroporto</a>
+          <a href="#projeto-agente">IA que joga sozinha</a>
+          <a href="#projeto-carros">Carros que ninguém projetou</a>
+          <a href="#projeto-llm">LLMs não pensam em palavras</a>
+          <a href="#projeto-rag">RAG na prática</a>
           <a href="#estudos">Mais no GitHub</a>
         </div>
       </div>
@@ -1083,176 +1115,109 @@
   <div class="in">
     <div class="sec-head">
       <h2 id="projetos-titulo">Projetos</h2>
-      <p>Cada projeto tem um painel interativo para explorar os dados e o código aberto no GitHub.</p>
+      <p>Sete perguntas que respondi com dados. Escolha uma e veja a resposta se formar.</p>
     </div>
-    <div class="grid">
 
-      <!--
-        Para adicionar um projeto: copie um <article class="card"> inteiro, troque os textos,
-        os links e o data-viz (ou apague a <figure> se não houver gráfico).
-      -->
-
-      <article class="card">
-        <figure class="viz" style="margin:0">
-          <span class="viz-title">Voos do período de teste em 10 faixas de risco previsto: quantos de fato atrasaram</span>
-          <svg data-viz="voos" viewBox="0 0 300 130" role="img" aria-label="Taxa real de atraso por faixa de risco, de 5% a 42%"></svg>
-        </figure>
-        <div class="body">
-          <span class="area">machine learning</span>
-          <h3>Atrasos de voos no Brasil</h3>
-          <p>Qual a chance de um voo chegar com mais de 15 minutos de atraso? Modelo treinado com os microdados da ANAC e testado em meses que nunca viu.</p>
-          <ul class="tags"><li>LightGBM</li><li>SHAP</li><li>FastAPI</li><li>Docker</li></ul>
-          <div class="stats">
-            <div class="stat"><b>2,5 mi</b><span>voos analisados</span></div>
-            <div class="stat"><b>0,73</b><span>ROC-AUC prevendo 2h antes</span></div>
-            <div class="stat"><b>9×</b><span>mais atraso no maior risco</span></div>
-          </div>
-          <div class="actions">
-            <a class="btn primary" href="/voos/">Abrir painel →</a>
-            <a class="btn" href="https://github.com/YUCAVALCANTE/atrasos-voos-brasil"><svg class="i fill"><use href="#i-github"/></svg>Código</a>
-          </div>
-          <a class="auto" data-auto="voos" href="https://github.com/YUCAVALCANTE/atrasos-voos-brasil/actions/workflows/dados-anac.yml">Atualização automática toda semana · dados até out/2026</a>
+    <!--
+      Cada projeto tem um botão em .pq-lista e um <article class="pq-item"> com o mesmo data-projeto.
+      O desenho e as frases com números ficam em projetos.js; os dados, em dados/vitrine.json.
+    -->
+    <div class="perguntas">
+      <div class="pq-lista" role="group" aria-label="Projetos">
+        <button type="button" data-projeto="voos" aria-pressed="false"><span>Seu voo vai atrasar?</span><small>Atrasos de voos no Brasil</small></button>
+        <button type="button" data-projeto="comex" aria-pressed="false"><span>Quanto o Brasil vai exportar em 2030?</span><small>Comércio exterior brasileiro até 2030</small></button>
+        <button type="button" data-projeto="aeroportos" aria-pressed="false"><span>Por onde o Brasil exporta de avião?</span><small>Exportações aéreas por aeroporto</small></button>
+        <button type="button" data-projeto="revoada" aria-pressed="false"><span>Uma IA pronta sabe o que é uma ave?</span><small>IA que joga sozinha</small></button>
+        <button type="button" data-projeto="geneticos" aria-pressed="false"><span>Dá para evoluir um carro sem projetar?</span><small>Carros que ninguém projetou</small></button>
+        <button type="button" data-projeto="llm" aria-pressed="false"><span>Por que o português custa mais para uma IA?</span><small>LLMs não pensam em palavras</small></button>
+        <button type="button" data-projeto="rag" aria-pressed="false"><span>Quanto a IA acerta sem consultar nada?</span><small>RAG na prática</small></button>
+      </div>
+      <div class="pq-lado">
+        <div class="pq-palco" data-auto="palco">
+          <p class="pq-leg"></p>
+          <canvas role="img"></canvas>
+          <div class="pq-res" aria-live="polite"><b></b><p></p></div>
+          <div class="pq-ctl"></div>
         </div>
-      </article>
+        <div class="pq-itens">
+          <article class="pq-item" id="projeto-voos" data-projeto="voos">
+            <h3>Atrasos de voos no Brasil</h3>
+            <p>Qual a chance de um voo chegar com mais de 15 minutos de atraso? Modelo treinado com os microdados da ANAC e testado em meses que nunca viu.</p>
+            <ul class="tags"><li>LightGBM</li><li>SHAP</li><li>FastAPI</li><li>Docker</li></ul>
+            <div class="actions">
+              <a class="btn primary" href="/voos/">Abrir painel →</a>
+              <a class="btn" href="https://github.com/YUCAVALCANTE/atrasos-voos-brasil"><svg class="i fill"><use href="#i-github"/></svg>Código</a>
+            </div>
+            <a class="auto" data-auto="voos" href="https://github.com/YUCAVALCANTE/atrasos-voos-brasil/actions/workflows/dados-anac.yml">Atualização automática toda semana · dados até out/2026</a>
+          </article>
 
-      <article class="card">
-        <figure class="viz" style="margin:0">
-          <span class="viz-title">Exportações brasileiras de bens por ano, em US$ bilhões FOB: histórico e projeção até 2030</span>
-          <svg data-viz="comex" viewBox="0 0 300 130" role="img" aria-label="Exportações anuais de 1997 a 2025 e projeção até 2030"></svg>
-        </figure>
-        <div class="body">
-          <span class="area">séries temporais · TCC</span>
-          <h3>Comércio exterior brasileiro até 2030</h3>
-          <p>Qual modelo projeta melhor exportações e importações? Três métodos comparados em validação temporal desde 1997, com faixas de erro empíricas.</p>
-          <ul class="tags"><li>Holt-Winters</li><li>DuckDB</li><li>dbt</li><li>Streamlit</li></ul>
-          <div class="stats">
-            <div class="stat"><b>30 anos</b><span>de série mensal oficial</span></div>
-            <div class="stat"><b data-auto="comex-2030">388 bi</b><span>US$ em exportações projetadas em 2030</span></div>
-            <div class="stat"><b>27%</b><span>erro no teste de 4 anos à frente</span></div>
-          </div>
-          <div class="actions">
-            <a class="btn primary" href="/comercio-exterior-brasileiro/">Abrir painel →</a>
-            <a class="btn" href="https://github.com/YUCAVALCANTE/comercio-exterior-brasileiro"><svg class="i fill"><use href="#i-github"/></svg>Código</a>
-          </div>
-          <a class="auto" data-auto="comex" href="https://github.com/YUCAVALCANTE/comercio-exterior-brasileiro/actions/workflows/dados-comex.yml">Atualização automática toda semana · dados até nov/2026</a>
+          <article class="pq-item" id="projeto-comercio-exterior" data-projeto="comex">
+            <h3>Comércio exterior brasileiro até 2030</h3>
+            <p>Qual modelo projeta melhor exportações e importações? Três métodos comparados em validação temporal desde 1997, com faixas de erro empíricas.</p>
+            <ul class="tags"><li>Holt-Winters</li><li>DuckDB</li><li>dbt</li><li>Streamlit</li></ul>
+            <div class="actions">
+              <a class="btn primary" href="/comercio-exterior-brasileiro/">Abrir painel →</a>
+              <a class="btn" href="https://github.com/YUCAVALCANTE/comercio-exterior-brasileiro"><svg class="i fill"><use href="#i-github"/></svg>Código</a>
+            </div>
+            <a class="auto" data-auto="comex" href="https://github.com/YUCAVALCANTE/comercio-exterior-brasileiro/actions/workflows/dados-comex.yml">Atualização automática toda semana · dados até nov/2026</a>
+          </article>
+
+          <article class="pq-item" id="projeto-aeroportos" data-projeto="aeroportos">
+            <h3>Exportações aéreas por aeroporto</h3>
+            <p>O que o Brasil exporta de avião, por onde sai e para onde vai. Busque um produto, escolha o aeroporto e veja a curva mensal e a projeção.</p>
+            <ul class="tags"><li>Comex Stat</li><li>JavaScript</li><li>WAPE</li></ul>
+            <div class="actions">
+              <a class="btn primary" href="/comercio-exterior-brasileiro/?visao=aeroportos">Abrir painel →</a>
+              <a class="btn" href="https://github.com/YUCAVALCANTE/comercio-exterior-brasileiro"><svg class="i fill"><use href="#i-github"/></svg>Código</a>
+            </div>
+            <a class="auto" data-auto="aeroportos" href="https://github.com/YUCAVALCANTE/comercio-exterior-brasileiro/actions/workflows/dados-comex.yml">Atualização automática toda semana · dados até nov/2026</a>
+          </article>
+
+          <article class="pq-item" id="projeto-agente" data-projeto="revoada">
+            <h3>Como uma IA enxerga um jogo e decide onde clicar</h3>
+            <p>Um agente que só vê os pixels de um jogo original, detecta os alvos com YOLOv8 no seu navegador e decide onde atirar. Detector pronto contra detector treinado no jogo, e quanto a latência custa.</p>
+            <ul class="tags"><li>YOLOv8</li><li>ONNX</li><li>Web Worker</li><li>Playwright</li></ul>
+            <div class="actions">
+              <a class="btn primary" href="/agente-revoada/">Jogar com o agente →</a>
+              <a class="btn" href="https://github.com/YUCAVALCANTE/agente-revoada"><svg class="i fill"><use href="#i-github"/></svg>Código</a>
+              <a class="btn" href="https://medium.com/@yucavalcante/como-uma-ia-enxerga-um-jogo-e-decide-onde-clicar-d70ac633f756">Artigo</a>
+            </div>
+          </article>
+
+          <article class="pq-item" id="projeto-carros" data-projeto="geneticos">
+            <h3>Carros que ninguém projetou</h3>
+            <p>Uma população de carros 2D evolui numa pista, ao vivo no seu navegador. Ninguém programou como um bom carro deve ser, só o que conta como bom. Com experimentos sobre aptidão mal formulada, diversidade, generalização e linhas de base.</p>
+            <ul class="tags"><li>Algoritmo genético</li><li>planck.js</li><li>Node</li><li>Simulação determinística</li></ul>
+            <div class="actions">
+              <a class="btn primary" href="/algoritmos-geneticos/">Ver a evolução →</a>
+              <a class="btn" href="https://github.com/YUCAVALCANTE/algoritmos-geneticos"><svg class="i fill"><use href="#i-github"/></svg>Código</a>
+              <a class="btn" href="https://medium.com/@yucavalcante/algoritmos-gen%C3%A9ticos-quando-uma-m%C3%A1quina-encontra-solu%C3%A7%C3%B5es-que-ningu%C3%A9m-programou-1a6fbd77c3da">Artigo</a>
+            </div>
+          </article>
+
+          <article class="pq-item" id="projeto-llm" data-projeto="llm">
+            <h3>LLMs não pensam em palavras</h3>
+            <p>Um GPT-2 em português rodando inteiro no seu navegador: veja os tokens, os vetores, a atenção de cada camada e as probabilidades do próximo token, com temperatura, top-k e top-p. Os números do artigo, agora medidos num modelo de verdade.</p>
+            <ul class="tags"><li>Transformers.js</li><li>ONNX</li><li>PyTorch</li><li>Web Worker</li></ul>
+            <div class="actions">
+              <a class="btn primary" href="/llm-por-dentro/">Ver por dentro →</a>
+              <a class="btn" href="https://github.com/YUCAVALCANTE/llm-por-dentro"><svg class="i fill"><use href="#i-github"/></svg>Código</a>
+            </div>
+          </article>
+
+          <article class="pq-item" id="projeto-rag" data-projeto="rag">
+            <h3>RAG na prática: com e sem RAG</h3>
+            <p>O que é RAG, passo a passo, e um experimento com 176 perguntas sobre a base SQuAD (Kaggle): o mesmo modelo responde com e sem RAG. Mede acerto, recusa quando a resposta não está nos documentos, recall da busca e custo, e mostra quando RAG é a ferramenta errada.</p>
+            <ul class="tags"><li>BM25</li><li>Embeddings</li><li>Reranker</li><li>Transformers</li><li>Avaliação</li></ul>
+            <div class="actions">
+              <a class="btn primary" href="/rag-na-pratica/">Ver o experimento →</a>
+              <a class="btn" href="https://github.com/YUCAVALCANTE/rag-na-pratica"><svg class="i fill"><use href="#i-github"/></svg>Código</a>
+            </div>
+          </article>
         </div>
-      </article>
-
-      <article class="card">
-        <figure class="viz" style="margin:0">
-          <span class="viz-title" data-auto="aero-titulo">Aeroportos que mais exportam, em US$ bilhões FOB (jan/2023 a nov/2026)</span>
-          <svg data-viz="aeroportos" viewBox="0 0 300 130" role="img" aria-label="Cinco aeroportos com maior valor exportado"></svg>
-        </figure>
-        <div class="body">
-          <span class="area">análise de dados</span>
-          <h3>Exportações aéreas por aeroporto</h3>
-          <p>O que o Brasil exporta de avião, por onde sai e para onde vai. Busque um produto, escolha o aeroporto e veja a curva mensal e a projeção.</p>
-          <ul class="tags"><li>Comex Stat</li><li>JavaScript</li><li>WAPE</li></ul>
-          <div class="stats">
-            <div class="stat"><b>7.533</b><span>produtos (códigos NCM)</span></div>
-            <div class="stat"><b data-auto="aero-meses">47</b><span>meses de dados</span></div>
-            <div class="stat"><b data-auto="aero-urfs">21</b><span>unidades de embarque</span></div>
-          </div>
-          <div class="actions">
-            <a class="btn primary" href="/comercio-exterior-brasileiro/?visao=aeroportos">Abrir painel →</a>
-            <a class="btn" href="https://github.com/YUCAVALCANTE/comercio-exterior-brasileiro"><svg class="i fill"><use href="#i-github"/></svg>Código</a>
-          </div>
-          <a class="auto" data-auto="aeroportos" href="https://github.com/YUCAVALCANTE/comercio-exterior-brasileiro/actions/workflows/dados-comex.yml">Atualização automática toda semana · dados até nov/2026</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <figure class="viz" style="margin:0">
-          <span class="viz-title">Que nome um detector pronto (COCO) dá às aves de papel do jogo, em 2.462 aves de teste</span>
-          <svg data-viz="revoada" viewBox="0 0 300 130" role="img" aria-label="59% não detectadas, 40% chamadas de kite e só 1 chamada de bird"></svg>
-        </figure>
-        <div class="body">
-          <span class="area">visão computacional</span>
-          <h3>Como uma IA enxerga um jogo e decide onde clicar</h3>
-          <p>Um agente que só vê os pixels de um jogo original, detecta os alvos com YOLOv8 no seu navegador e decide onde atirar. Detector pronto contra detector treinado no jogo, e quanto a latência custa.</p>
-          <ul class="tags"><li>YOLOv8</li><li>ONNX</li><li>Web Worker</li><li>Playwright</li></ul>
-          <div class="stats">
-            <div class="stat"><b>5 mil</b><span>quadros rotulados pelo próprio jogo</span></div>
-            <div class="stat"><b>1</b><span>de 2.462 aves o COCO chamou de "bird"</span></div>
-            <div class="stat"><b>0,27</b><span>AP@0,5 do COCO tratando bird/kite como alvo</span></div>
-          </div>
-          <div class="actions">
-            <a class="btn primary" href="/agente-revoada/">Jogar com o agente →</a>
-            <a class="btn" href="https://github.com/YUCAVALCANTE/agente-revoada"><svg class="i fill"><use href="#i-github"/></svg>Código</a>
-            <a class="btn" href="https://medium.com/@yucavalcante/como-uma-ia-enxerga-um-jogo-e-decide-onde-clicar-d70ac633f756">Artigo</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <figure class="viz" style="margin:0">
-          <span class="viz-title">Melhor carro encontrado com as mesmas 1.200 avaliações, em metros sem capotar (média de 5 sementes)</span>
-          <svg data-viz="geneticos" viewBox="0 0 300 130" role="img" aria-label="Algoritmo genético 235 m, busca aleatória 213 m, hill climbing 187 m"></svg>
-        </figure>
-        <div class="body">
-          <span class="area">algoritmos genéticos</span>
-          <h3>Carros que ninguém projetou</h3>
-          <p>Uma população de carros 2D evolui numa pista, ao vivo no seu navegador. Ninguém programou como um bom carro deve ser, só o que conta como bom. Com experimentos sobre aptidão mal formulada, diversidade, generalização e linhas de base.</p>
-          <ul class="tags"><li>Algoritmo genético</li><li>planck.js</li><li>Node</li><li>Simulação determinística</li></ul>
-          <div class="stats">
-            <div class="stat"><b>14</b><span>genes descrevem cada carro</span></div>
-            <div class="stat"><b>3 de 5</b><span>campeões da aptidão errada andam de cabeça para baixo</span></div>
-            <div class="stat"><b>−6%</b><span>de distância em pistas nunca vistas</span></div>
-          </div>
-          <div class="actions">
-            <a class="btn primary" href="/algoritmos-geneticos/">Ver a evolução →</a>
-            <a class="btn" href="https://github.com/YUCAVALCANTE/algoritmos-geneticos"><svg class="i fill"><use href="#i-github"/></svg>Código</a>
-            <a class="btn" href="https://medium.com/@yucavalcante/algoritmos-gen%C3%A9ticos-quando-uma-m%C3%A1quina-encontra-solu%C3%A7%C3%B5es-que-ningu%C3%A9m-programou-1a6fbd77c3da">Artigo</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <figure class="viz" style="margin:0">
-          <span class="viz-title">Quantos tokens o português gasta para cada token do inglês, mesmo texto (960 trechos do WMT24++)</span>
-          <svg data-viz="llm" viewBox="0 0 300 130" role="img" aria-label="GPT-2 inglês 1,74 vezes, Qwen2.5 1,35, GPT-4o 1,15 e GPT-2 português 0,72"></svg>
-        </figure>
-        <div class="body">
-          <span class="area">modelos de linguagem</span>
-          <h3>LLMs não pensam em palavras</h3>
-          <p>Um GPT-2 em português rodando inteiro no seu navegador: veja os tokens, os vetores, a atenção de cada camada e as probabilidades do próximo token, com temperatura, top-k e top-p. Os números do artigo, agora medidos num modelo de verdade.</p>
-          <ul class="tags"><li>Transformers.js</li><li>ONNX</li><li>PyTorch</li><li>Web Worker</li></ul>
-          <div class="stats">
-            <div class="stat"><b>124 mi</b><span>parâmetros rodando no navegador</span></div>
-            <div class="stat"><b>1 camada</b><span>basta para separar 83% dos sentidos de "banco"</span></div>
-            <div class="stat"><b>66%</b><span>da atenção vai para o 1º token, que pesa 5%</span></div>
-          </div>
-          <div class="actions">
-            <a class="btn primary" href="/llm-por-dentro/">Ver por dentro →</a>
-            <a class="btn" href="https://github.com/YUCAVALCANTE/llm-por-dentro"><svg class="i fill"><use href="#i-github"/></svg>Código</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <figure class="viz" style="margin:0">
-          <span class="viz-title">Acerto nas perguntas que os documentos respondem, mesmo modelo (Qwen2.5-0.5B), com e sem RAG</span>
-          <svg data-viz="rag" viewBox="0 0 300 130" role="img" aria-label="Sem RAG 7%, RAG BM25 59%, RAG densa 57%, RAG híbrida 58% e oráculo 74%"></svg>
-        </figure>
-        <div class="body">
-          <span class="area">RAG · avaliação</span>
-          <h3>RAG na prática: com e sem RAG</h3>
-          <p>O que é RAG, passo a passo, e um experimento com 176 perguntas sobre a base SQuAD (Kaggle): o mesmo modelo responde com e sem RAG. Mede acerto, recusa quando a resposta não está nos documentos, recall da busca e custo, e mostra quando RAG é a ferramenta errada.</p>
-          <ul class="tags"><li>BM25</li><li>Embeddings</li><li>Reranker</li><li>Transformers</li><li>Avaliação</li></ul>
-          <div class="stats">
-            <div class="stat"><b>7% → 58%</b><span>de acerto ao entregar os trechos ao modelo</span></div>
-            <div class="stat"><b>92%</b><span>de recusa correta fora da base, com portão de relevância</span></div>
-            <div class="stat"><b>0% × 100%</b><span>para contar: RAG contra consulta direta</span></div>
-          </div>
-          <div class="actions">
-            <a class="btn primary" href="/rag-na-pratica/">Ver o experimento →</a>
-            <a class="btn" href="https://github.com/YUCAVALCANTE/rag-na-pratica"><svg class="i fill"><use href="#i-github"/></svg>Código</a>
-          </div>
-        </div>
-      </article>
-
+      </div>
     </div>
-    </div>
+  </div>
 </section>
 
   <section class="band" id="code-fauna" aria-labelledby="fauna-titulo">
@@ -2185,7 +2150,7 @@
   // Movimento (Luneta): marca o que entra na tela. Sem JS ou com movimento reduzido, tudo aparece pronto.
   (function () {
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const SOBE = '.sec-head > *, .about-text > *, .chips, .card, .oss, .libs-head, .lib, .cert, .cert-destaque, .studies li, .txt-panel:not([hidden]) .txt-list li, .acad-top, .acad h3, .soon > *, .contact-card, .sub-h';
+    const SOBE = '.sec-head > *, .about-text > *, .chips, .perguntas, .oss, .libs-head, .lib, .cert, .cert-destaque, .studies li, .txt-panel:not([hidden]) .txt-list li, .acad-top, .acad h3, .soon > *, .contact-card, .sub-h';
     const MARCA = '.skill-card, .exp, .marcos, .linha-tempo, .acad, .trab, .area-card, .form';
     const io = new IntersectionObserver((es) => {
       for (const e of es) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
@@ -2231,164 +2196,8 @@
   }
 })();
 </script>
-<script src="/i18n.js?v=quadros3"></script>
+<script src="/i18n.js?v=perguntas1"></script>
 <script src="/quadros.js?v=1" defer></script>
-<script>
-  // Mini gráficos dos cards, a partir de dados/vitrine.json (gerado por scripts/atualizar_vitrine.py)
-  (function () {
-    const NS = 'http://www.w3.org/2000/svg';
-    const W = 300, H = 130;
-    const el = (tag, attrs, pai) => {
-      const n = document.createElementNS(NS, tag);
-      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
-      if (pai) pai.appendChild(n);
-      return n;
-    };
-    const tr = (s) => (window.t ? window.t(String(s)) : String(s));
-    const txt = (pai, x, y, s, attrs = {}) => { const t = el('text', { x, y, ...attrs }, pai); t.textContent = tr(s); return t; };
-    const num = (v, d = 0) => v.toLocaleString(window.idioma && window.idioma() === 'en' ? 'en-US' : 'pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
-    const cor = () => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
-    const cor2 = () => getComputedStyle(document.documentElement).getPropertyValue('--accent-2').trim();
-    const linha = () => getComputedStyle(document.documentElement).getPropertyValue('--line').trim();
-
-    const desenhos = {
-      voos(svg, d) {
-        const max = Math.max(...d.map((x) => x.taxa));
-        const bw = W / d.length;
-        d.forEach((x, i) => {
-          const h = (x.taxa / max) * (H - 30);
-          const destaque = i === 0 || i === d.length - 1;
-          el('rect', { x: i * bw + 3, y: H - 14 - h, width: bw - 6, height: h, rx: 4, fill: destaque ? cor() : cor2(), class: 'anim', style: `animation-delay:${i * 40}ms` }, svg);
-          if (destaque) txt(svg, i * bw + bw / 2, H - 18 - h, num(x.taxa * 100) + '%', { 'text-anchor': 'middle', class: 'forte' });
-        });
-        txt(svg, 0, H - 1, 'menor risco');
-        txt(svg, W, H - 1, 'maior risco', { 'text-anchor': 'end' });
-      },
-      comex(svg, d) {
-        const anos = d.map((x) => x.ano), vals = d.map((x) => x.exportacao_bi);
-        const x0 = Math.min(...anos), x1 = Math.max(...anos), ymax = Math.max(...vals) * 1.1;
-        const X = (a) => ((a - x0) / (x1 - x0)) * (W - 8) + 2;
-        const Y = (v) => H - 14 - (v / ymax) * (H - 26);
-        el('line', { x1: 0, x2: W, y1: H - 14, y2: H - 14, stroke: linha() }, svg);
-        const obs = d.filter((x) => x.tipo === 'observado');
-        const proj = d.filter((x) => x.tipo !== 'observado');
-        const caminho = (pts) => pts.map((p, i) => (i ? 'L' : 'M') + X(p.ano).toFixed(1) + ',' + Y(p.exportacao_bi).toFixed(1)).join('');
-        el('path', { d: caminho(obs), fill: 'none', stroke: cor(), 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke' }, svg);
-        if (proj.length) {
-          el('path', { d: caminho([obs[obs.length - 1], ...proj]), fill: 'none', stroke: cor(), 'stroke-width': 2, 'stroke-dasharray': '4 4', 'vector-effect': 'non-scaling-stroke' }, svg);
-          const ult = proj[proj.length - 1];
-          el('circle', { cx: X(ult.ano), cy: Y(ult.exportacao_bi), r: 3, fill: cor() }, svg);
-          txt(svg, X(ult.ano) - 4, Y(ult.exportacao_bi) - 8, `${ult.ano}: ${num(ult.exportacao_bi)}`, { 'text-anchor': 'end', class: 'forte' });
-        }
-        const prim = obs[0];
-        txt(svg, X(prim.ano) + 2, Y(prim.exportacao_bi) - 8, `${prim.ano}: ${num(prim.exportacao_bi)}`, { class: 'forte' });
-        txt(svg, 0, H - 1, String(x0));
-        txt(svg, W, H - 1, String(x1), { 'text-anchor': 'end' });
-      },
-      aeroportos(svg, d) {
-        const max = Math.max(...d.map((x) => x.fob_bi));
-        const lh = (H - 4) / d.length, rot = 96, valW = 34;
-        d.forEach((x, i) => {
-          const y = i * lh + 2;
-          txt(svg, 0, y + lh / 2 + 3, x.aeroporto, i === 0 ? { class: 'forte' } : {});
-          const w = (x.fob_bi / max) * (W - rot - valW);
-          el('rect', { x: rot, y: y + 4, width: w, height: lh - 8, rx: 4, fill: i === 0 ? cor() : cor2(), class: 'anim-x', style: `animation-delay:${i * 60}ms` }, svg);
-          txt(svg, rot + w + 4, y + lh / 2 + 3, num(x.fob_bi, 1), i === 0 ? { class: 'forte' } : {});
-        });
-      },
-      revoada(svg, d) {
-        const lh = (H - 4) / d.length, rot = 96, valW = 40;
-        d.forEach((x, i) => {
-          const y = i * lh + 2;
-          const destaque = x.classe === 'kite';
-          txt(svg, 0, y + lh / 2 + 3, x.classe, destaque ? { class: 'forte' } : {});
-          const w = Math.max(2, x.fracao * (W - rot - valW));
-          el('rect', { x: rot, y: y + 4, width: w, height: lh - 8, rx: 4, fill: destaque ? cor() : cor2(), class: 'anim-x', style: `animation-delay:${i * 60}ms` }, svg);
-          const rotulo = x.fracao >= 0.01 ? num(x.fracao * 100) + '%' : `${x.n} ${tr(x.n === 1 ? 'ave' : 'aves')}`;
-          txt(svg, rot + w + 4, y + lh / 2 + 3, rotulo, destaque ? { class: 'forte' } : {});
-        });
-      },
-      geneticos(svg, d) {
-        const max = Math.max(...d.map((x) => x.valor));
-        const lh = (H - 4) / d.length, rot = 112, valW = 44;
-        d.forEach((x, i) => {
-          const y = i * lh + 2;
-          txt(svg, 0, y + lh / 2 + 3, x.metodo, i === 0 ? { class: 'forte' } : {});
-          const w = (x.valor / max) * (W - rot - valW);
-          el('rect', { x: rot, y: y + 6, width: w, height: lh - 12, rx: 4, fill: i === 0 ? cor() : cor2(), class: 'anim-x', style: `animation-delay:${i * 60}ms` }, svg);
-          txt(svg, rot + w + 4, y + lh / 2 + 3, num(x.valor) + ' m', i === 0 ? { class: 'forte' } : {});
-        });
-      },
-      llm(svg, d) {
-        const max = Math.max(...d.map((x) => x.razao));
-        const lh = (H - 4) / d.length, rot = 112, valW = 40;
-        d.forEach((x, i) => {
-          const y = i * lh + 2;
-          txt(svg, 0, y + lh / 2 + 3, x.tokenizador, i === 0 ? { class: 'forte' } : {});
-          const w = (x.razao / max) * (W - rot - valW);
-          el('rect', { x: rot, y: y + 6, width: w, height: lh - 12, rx: 4, fill: i === 0 ? cor() : cor2(), class: 'anim-x', style: `animation-delay:${i * 60}ms` }, svg);
-          txt(svg, rot + w + 4, y + lh / 2 + 3, num(x.razao, 2) + '×', i === 0 ? { class: 'forte' } : {});
-        });
-      },
-      rag(svg, d) {
-        const lh = (H - 4) / d.length, rot = 96, valW = 36;
-        d.forEach((x, i) => {
-          const y = i * lh + 2;
-          const destaque = x.destaque;
-          txt(svg, 0, y + lh / 2 + 3, tr(x.condicao), destaque ? { class: 'forte' } : {});
-          const w = Math.max(2, x.acerto * (W - rot - valW));
-          el('rect', { x: rot, y: y + 5, width: w, height: lh - 10, rx: 4, fill: destaque ? cor() : cor2(), class: 'anim-x', style: `animation-delay:${i * 60}ms` }, svg);
-          txt(svg, rot + w + 4, y + lh / 2 + 3, num(x.acerto * 100) + '%', destaque ? { class: 'forte' } : {});
-        });
-      },
-    };
-
-    const desenhar = (dados) => {
-      for (const svg of document.querySelectorAll('svg[data-viz]')) {
-        const fn = desenhos[svg.dataset.viz];
-        const d = dados[svg.dataset.viz];
-        svg.replaceChildren();
-        if (fn && d && d.length) fn(svg, d);
-        else svg.closest('figure').hidden = true;
-      }
-    };
-
-    // Selos "atualização automática" e números que mudam a cada semana (workflows dos repositórios)
-    const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const mesAno = (s) => {
-      const [a, m] = s.split('-').map(Number);
-      return window.idioma && window.idioma() === 'en' ? `${MONTHS[m - 1]} ${a}` : `${MESES[m - 1]}/${a}`;
-    };
-    const atualizacao = (u) => {
-      if (!u) return;
-      const en = window.idioma && window.idioma() === 'en';
-      const pos = (k, s) => { const e = document.querySelector(`[data-auto="${k}"]`); if (e && s != null) e.textContent = s; };
-      for (const k of ['voos', 'comex', 'aeroportos']) {
-        if (u[k]) pos(k, (en ? 'Updated automatically every week · data through ' : 'Atualização automática toda semana · dados até ') + mesAno(u[k].ate));
-      }
-      if (u.comex) pos('comex-2030', `${num(u.comex.exportacao_2030_bi)} ${en ? 'B' : 'bi'}`);
-      if (u.aeroportos) {
-        const a = u.aeroportos;
-        pos('aero-meses', num(a.meses));
-        pos('aero-urfs', num(a.urfs));
-        pos('aero-titulo', en
-          ? `Top exporting airports, US$ billion FOB (${mesAno(a.inicio)} to ${mesAno(a.ate)})`
-          : `Aeroportos que mais exportam, em US$ bilhões FOB (${mesAno(a.inicio)} a ${mesAno(a.ate)})`);
-      }
-    };
-
-    fetch('/dados/vitrine.json', { cache: 'no-cache' })
-      .then((r) => r.json())
-      .then((dados) => {
-        desenhar(dados);
-        atualizacao(dados.atualizacao);
-        document.addEventListener('idioma', () => atualizacao(dados.atualizacao));
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => desenhar(dados));
-        document.addEventListener('idioma', () => desenhar(dados));
-      })
-      .catch(() => document.querySelectorAll('svg[data-viz]').forEach((s) => { s.closest('figure').hidden = true; }));
-  })();
-</script>
+<script src="/projetos.js?v=1"></script>
 </body>
 </html>
