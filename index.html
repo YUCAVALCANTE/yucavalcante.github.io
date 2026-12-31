@@ -81,8 +81,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@700&text=Heilos&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Charis+SIL:wght@700&text=Jansu&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@800&text=Haehpstu&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700&text=Eaehilnrt&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&text=Respingo&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700;800&text=Entrelinha%207.49136dopuaset%C3%A7&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&text=RespingoTr%C3%AAsDoisladNaTwhn%20&display=swap" rel="stylesheet">
 <style>
   /* Estética editorial: papel creme, tinta quase preta, um único vermelho (#cf2a15), fios finos
      verde-acinzentados e silhuetas pequenas. Cabeçalhos de seção numerados e alinhados à esquerda,
@@ -368,7 +368,6 @@
   @media (prefers-reduced-motion: reduce) { .q-hephaestus .brasa { display: none; } }
   .q-entrelinha { --q-fundo: #272a68; --q-tinta: #f7f3ea; scroll-margin-top: 90px; margin-top: 64px; }
   .quadro.largo.q-entrelinha { grid-template-columns: minmax(0, 1fr); }
-  .q-entrelinha figure { aspect-ratio: 1440 / 868; background: #ebe6dc; }
   .q-entrelinha:hover img { scale: 1; }
   .quadro.largo.q-entrelinha .quadro-t { padding: 36px 48px 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 64px; }
   .q-entrelinha h3 { font: 700 clamp(2.5rem, 6cqi, 4.5rem)/1 Gabarito, 'Inter Tight', sans-serif; letter-spacing: -.04em; }
@@ -379,7 +378,6 @@
   .q-entrelinha .quadro-r a { white-space: nowrap; }
   @media (max-width: 760px) {
     .q-entrelinha { margin-top: 44px; }
-    .q-entrelinha figure { aspect-ratio: 390 / 574; }
     .q-entrelinha .quadro-r { flex-wrap: wrap; gap: 0 16px; }
     .quadro.largo.q-entrelinha .quadro-t { grid-template-columns: minmax(0, 1fr); padding: 24px 20px 16px; }
     .q-entrelinha .en-d .quadro-k { margin-top: 12px; }
@@ -387,7 +385,6 @@
   /* Respingo */
   .q-respingo { --q-fundo: #5e0e2b; --q-tinta: #fdf3e2; scroll-margin-top: 90px; margin-top: 64px; }
   .quadro.largo.q-respingo { grid-template-columns: minmax(0, 1fr); }
-  .q-respingo figure { aspect-ratio: 1440 / 868; background: #efe6d6; }
   .q-respingo:hover img { scale: 1; }
   .quadro.largo.q-respingo .quadro-t { padding: 36px 48px 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 64px; }
   .q-respingo h3 { font: 400 clamp(2.75rem, 6.4cqi, 4.75rem)/1 'IM Fell English', Georgia, serif; letter-spacing: -.02em; }
@@ -398,11 +395,22 @@
   .q-respingo .quadro-r a { white-space: nowrap; }
   @media (max-width: 760px) {
     .q-respingo { margin-top: 44px; }
-    .q-respingo figure { aspect-ratio: 390 / 574; }
     .q-respingo .quadro-r { flex-wrap: wrap; gap: 0 16px; }
     .quadro.largo.q-respingo .quadro-t { grid-template-columns: minmax(0, 1fr); padding: 24px 20px 16px; }
     .q-respingo .rs-d .quadro-k { margin-top: 12px; }
   }
+  /* quadros com cena animada (quadros.js) */
+  :is(.q-entrelinha, .q-respingo) figure { position: relative; aspect-ratio: 1240 / 846; overflow: hidden; }
+  .quadro:is(.q-entrelinha, .q-respingo):hover img { scale: 1; }
+  :is(.q-entrelinha, .q-respingo) figure > :is(svg, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+  :is(.q-entrelinha, .q-respingo) figure.viva > :is(svg, canvas) { opacity: 1; }
+  .q-entrelinha figure::after { content: ""; position: absolute; inset: 0; background: url(img/grao.webp) 0 0 / 180px; pointer-events: none; }
+  :is(.q-entrelinha, .q-respingo) .dedalo-n + .quadro-r { margin-top: 28px; }
+  @media (max-width: 760px) { .q-entrelinha figure::after { background-size: 90px; opacity: .6; } }
+  .q-entrelinha .dedalo-n b { font-family: Gabarito, 'Inter Tight', sans-serif; letter-spacing: -.02em; }
+  .q-respingo .dedalo-n b { font: 400 2.25rem/1.1 'IM Fell English', Georgia, serif; letter-spacing: -.02em; }
+  .q-entrelinha .dedalo-n li { border-color: #ff8a3a; } .q-entrelinha .dedalo-n li + li { border-color: #e0407c; } .q-entrelinha .dedalo-n li + li + li { border-color: #46a2ee; }
+  .q-respingo .dedalo-n li { border-color: #e9ac35; } .q-respingo .dedalo-n li + li { border-color: #e2607a; } .q-respingo .dedalo-n li + li + li { border-color: #3f9a72; }
   /* fim dos quadros */
   /* Quadro do Daedalus: o nome é um labirinto no céu e os aviões andam nos corredores */
   .dedalo { --q-fundo: #fffaf0; --q-tinta: #0b2a80; }
@@ -1441,7 +1449,7 @@
       </ol>
     </div>
     <article class="quadro largo q-entrelinha" id="entrelinha">
-      <figure><picture><source media="(max-width: 760px)" srcset="img/entrelinha-alto.webp?v=2"><img src="img/entrelinha-largo.webp?v=2" width="1440" height="868" loading="lazy" alt="O nome Entrelinha entre duas linhas de formas coloridas, com fios que saem das letras"></picture></figure>
+      <figure><img src="img/entrelinha-quadro.webp" width="1600" height="1092" loading="lazy" alt="O nome Entrelinha escrito com cápsulas coloridas em duas linhas; entre elas caminha o Bandeira, um tamanduá de cartola e monóculo que examina as letras"></figure>
       <div class="quadro-t">
         <div>
           <h3><a href="/entrelinha/">Entrelinha</a></h3>
@@ -1452,11 +1460,12 @@
           <p class="quadro-k">Usa um modelo multimodal para ler a foto e a legenda, e busca na internet para trazer as fontes. Uma rede neural própria, treinada do zero, já reconhece pinturas do Metropolitan.</p>
           <ul class="tags"><li>modelo multimodal</li><li>busca com fontes</li><li>visão computacional</li></ul>
         </div>
+        <ul class="dedalo-n"><li><b>7.494 pinturas</b>para comparar com a foto no próprio celular</li><li><b>193 de 200</b>obras certas em fotos simuladas da rede própria</li><li><b>6 etapas</b>do teste em casa ao site aberto e gratuito</li></ul>
         <p class="quadro-r"><span>Educativo e sem fins lucrativos, em teste</span><a href="/entrelinha/">Ver o projeto</a></p>
       </div>
     </article>
     <article class="quadro largo q-respingo" id="respingo">
-      <figure><picture><source media="(max-width: 760px)" srcset="img/respingo-alto.webp?v=1"><img src="img/respingo-largo.webp?v=1" width="1440" height="868" loading="lazy" alt="O nome Respingo bordado em ponto cruz numa toalha de linho, com uma taça de vinho tinto vista de cima e uma mancha"></picture></figure>
+      <figure><img src="img/respingo-quadro.webp" width="1600" height="1092" loading="lazy" alt="O nome Respingo bordado em ponto cruz numa toalha de linho manchada de vinho, com a enóloga Nair desenhada no prato que faz a letra O"></figure>
       <div class="quadro-t">
         <div>
           <h3><a href="/respingo/">Respingo</a></h3>
@@ -1464,9 +1473,10 @@
           <p class="quadro-p">Fotografe o rótulo ou a carta de vinhos e saiba se combina com o tempo e com o prato, em palavras simples.</p>
         </div>
         <div class="rs-d">
-          <p class="quadro-k">Um modelo multimodal lê a foto, e regras de conferência dão prioridade ao que está escrito na garrafa. O tempo pela localização vem depois.</p>
-          <ul class="tags"><li>modelo multimodal</li><li>leitura de rótulos</li><li>JavaScript</li><li>Canvas</li></ul>
+          <p class="quadro-k">Lê a foto dentro do celular, mesmo sem internet. Uma rede neural pequena, treinada do zero, ajuda a entender o rótulo, e regras escritas dão a resposta.</p>
+          <ul class="tags"><li>leitura no aparelho</li><li>rede neural própria</li><li>funciona sem internet</li><li>ONNX Runtime Web</li></ul>
         </div>
+        <ul class="dedalo-n"><li><b>Três respostas</b>pode pedir, só fresco ou hoje não</li><li><b>Dois lados</b>da garrafa: o verso corrige o que a frente não conta</li><li><b>Nair</b>a enóloga da casa, que admite quando não sabe</li></ul>
         <p class="quadro-r"><span>Primeira versão em teste, ainda fechada</span><a href="/respingo/">Ver o projeto</a></p>
       </div>
     </article>
@@ -2221,7 +2231,8 @@
   }
 })();
 </script>
-<script src="/i18n.js?v=respingo2"></script>
+<script src="/i18n.js?v=quadros2"></script>
+<script src="/quadros.js?v=1" defer></script>
 <script>
   // Mini gráficos dos cards, a partir de dados/vitrine.json (gerado por scripts/atualizar_vitrine.py)
   (function () {
