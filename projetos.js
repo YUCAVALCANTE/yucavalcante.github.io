@@ -32,6 +32,17 @@
   };
   const cem = (n) => (W, H) => ({ pts: grade(100, W, H, (i) => i < n, 34, true) });
 
+  // tempo de quebra de senha, em palavras (PT/EN), a partir de segundos
+  const tempoSenha = (seg) => {
+    if (seg < 1) return L('menos de 1 segundo', 'under 1 second');
+    const u = [[1, 'segundo', 'segundos', 'second', 'seconds'], [60, 'minuto', 'minutos', 'minute', 'minutes'], [3600, 'hora', 'horas', 'hour', 'hours'], [86400, 'dia', 'dias', 'day', 'days'], [31557600, 'ano', 'anos', 'year', 'years'], [3155760000, 'século', 'séculos', 'century', 'centuries'], [3.155760e16, 'bilhão de anos', 'bilhões de anos', 'billion years', 'billion years']];
+    let i = 0;
+    while (i < u.length - 1 && seg >= u[i + 1][0]) i++;
+    const v = Math.round(seg / u[i][0]);
+    const pt = `${num(v)} ${v < 2 ? u[i][1] : u[i][2]}`, ing = `${num(v)} ${v < 2 ? u[i][3] : u[i][4]}`;
+    return L(pt, ing);
+  };
+
   // uma faixa por item; cada círculo vale `unidade`
   const faixas = (itens, sel, unidade) => (W, H) => {
     const pts = [], txt = [], alt = H / itens.length;
@@ -325,6 +336,45 @@
         ver: (i) => { const n = Math.round(d[i].acerto * 100); return { n: `${n}%`, s: textos[d[i].condicao] ? L(...textos[d[i].condicao][1]) : '', d: cem(n) }; },
       };
     },
+
+    maestro: (d) => ({
+      legenda: () => L('100 círculos são as batidas de uma música. Cheio: a câmera percebeu a batida no tempo certo.', '100 circles are the beats of a piece of music. Filled: the camera caught the beat on time.'),
+      opcoes: () => d.map((x) => L(`${x.quadros} quadros por segundo`, `${x.quadros} frames per second`)),
+      de: 0, ate: d.length - 1,
+      ver: (i) => {
+        const n = d[i].certas;
+        return {
+          n: L(`${n} em 100`, `${n} in 100`), d: cem(n),
+          s: n >= 100 ? L('batidas pegas. Nessa taxa a câmera acompanha a mão sem perder o compasso.', 'beats caught. At this rate the camera follows your hand without missing the beat.')
+            : n < 50 ? L('batidas pegas. Poucos quadros por segundo e a mão some entre uma leitura e outra.', 'beats caught. With few frames per second, the hand slips by between readings.')
+              : L('batidas pegas. Melhora rápido com mais quadros por segundo.', 'beats caught. It improves fast with more frames per second.'),
+        };
+      },
+    }),
+
+    senha: (d) => ({
+      legenda: () => L('100 círculos medem a força de uma senha: quanto mais cheios, mais tempo ela aguenta.', 'The 100 circles measure a password’s strength: the more are filled, the longer it lasts.'),
+      opcoes: () => d.map((x) => L(`${x.L} letras minúsculas`, `${x.L} lowercase letters`)),
+      de: 0, ate: d.length - 1,
+      ver: (i) => ({
+        n: tempoSenha(d[i].seg), d: cem(d[i].forca),
+        s: L('é quanto uma placa de vídeo levaria para quebrar essa senha, testando bilhões por segundo.', 'is how long a graphics card would take to crack this password, trying billions per second.'),
+      }),
+    }),
+
+    qr: (d) => ({
+      legenda: () => L('100 círculos são a área de um QR code. Cheio: dá para estragar e ele ainda lê.', '100 circles are the area of a QR code. Filled: you can ruin that much and it still reads.'),
+      opcoes: () => d.map((x) => L(`Correção nível ${x.nivel}`, `Error correction level ${x.nivel}`)),
+      de: 0, ate: d.length - 1,
+      ver: (i) => {
+        const n = d[i].aguenta;
+        return {
+          n: L(`${n}% da área`, `${n}% of the area`), d: cem(n),
+          s: n === 0 ? L('é o que esse nível aguenta de mancha contígua sem deixar de ler na maioria das posições.', 'is how much of a solid blot this level takes while still reading in most positions.')
+            : L('de mancha contígua esse nível aguenta sem deixar de ler na maioria das posições.', 'of a solid blot this level takes while still reading in most positions.'),
+        };
+      },
+    }),
   };
 
   /* ---------- Palco: anima os círculos de uma formação para a outra ---------- */

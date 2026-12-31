@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dá para reger uma música sem encostar em nada? · Yury Cavalcante</title>
+<link rel="canonical" href="https://yucavalcante.com/maestro/">
+<meta name="description" content="Ligue a câmera e reja uma orquestra com as mãos: uma marca o ritmo, a outra o volume. Uma IA acha as suas mãos no próprio navegador.">
+<meta property="og:title" content="Dá para reger uma música sem encostar em nada?">
+<meta property="og:description" content="Reja uma orquestra com as mãos, pela câmera. A imagem não sai do seu aparelho.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23cf2a15'/%3E%3Ccircle cx='11' cy='12' r='4' fill='white'/%3E%3Ccircle cx='21' cy='12' r='4' fill='white' opacity='.7'/%3E%3Ccircle cx='16' cy='21' r='4' fill='white' opacity='.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top">
+  <a class="marca" href="/">Yury Cavalcante</a>
+  <nav>
+    <a href="#jogo">Reger</a>
+    <a href="#como">Como funciona</a>
+    <a href="https://github.com/YUCAVALCANTE/yucavalcante.github.io/tree/main/maestro">Código</a>
+  </nav>
+</header>
+
+<main>
+<h1>Dá para reger uma música sem encostar em nada?</h1>
+
+<section class="jogo" id="jogo" aria-label="Reger a orquestra">
+  <div class="palco">
+    <canvas id="palco" role="img" aria-label="A orquestra, com as suas mãos marcadas"></canvas>
+    <video id="video" playsinline muted></video>
+  </div>
+  <div class="lado">
+    <p class="nota aviso-grande" id="aviso" role="status">Carregando…</p>
+    <div class="acoes"><button type="button" class="forte grande" id="camera">Reger com a câmera</button><button type="button" id="mouse">Reger com o mouse</button></div>
+    <button type="button" id="parar" hidden>Parar</button>
+    <div class="bpm"><span class="numero" id="bpm" data-v="0">–</span><span class="nota">batidas por minuto que você está marcando</span></div>
+    <label class="regua"><span>Volume: <b id="oV"></b></span><input id="volume" type="range" min="0" max="100" step="1" value="60"></label>
+    <div><p class="nota">Instrumentos (mão esquerda: 1 a 4 dedos)</p><div class="naipes" id="naipes" role="group" aria-label="Ligar e desligar instrumentos"></div></div>
+    <p class="nota">A câmera é lida no seu aparelho. Nenhuma imagem é gravada nem enviada.</p>
+  </div>
+</section>
+
+<section class="como" id="como">
+  <h2>Como as mãos viram música</h2>
+  <div class="passos">
+    <div><h3>A IA acha 21 pontos na mão</h3><p>Uma rede neural do Google, a MediaPipe, roda no seu navegador e marca as juntas de cada mão em cada quadro da câmera, sem mandar a imagem para lugar nenhum.</p></div>
+    <div><h3>A descida é a batida</h3><p>A mão da direita sobe e desce, como a batuta de um maestro. O programa acha o fundo de cada descida e mede o intervalo entre elas: é o seu ritmo.</p></div>
+    <div><h3>A música segue você</h3><p>A orquestra, feita só de sons sintetizados, apressa ou segura a "Na gruta do rei da montanha" para bater com o seu compasso. A mão esquerda controla o volume e quantos instrumentos tocam.</p></div>
+  </div>
+  <p>Instrumentos tocados no ar não são novidade, como o <a href="https://pt.wikipedia.org/wiki/Teremim">teremim</a>, de 1920, tocado sem toque. A diferença aqui é que você não toca uma nota: você rege uma música inteira, decidindo o ritmo com o gesto.</p>
+</section>
+
+<section class="caixa">
+  <div><h2>A câmera é rápida o bastante?</h2><p>Batidas que o programa pegou dos gestos simulados, por velocidade da câmera. A partir de 10 quadros por segundo, pega todas.</p></div>
+  <ul id="medidas"></ul>
+</section>
+
+<section class="dados">
+  <h2>Para funcionar bem</h2>
+  <p>Fique num lugar claro, com a mão inteira aparecendo na metade direita da tela. A câmera de um celular ou laptop comum, a 30 quadros por segundo, dá conta. Se travar, é a IA pesando no aparelho: feche outras abas, ou use o mouse, que rege do mesmo jeito.</p>
+  <p>A música é "Na gruta do rei da montanha", de Edvard Grieg (1875), em domínio público, recriada com osciladores, sem nenhuma gravação. A IA é a <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker">MediaPipe Hand Landmarker</a> do Google (licença Apache 2.0). Para refazer as medidas: <code>node maestro/experimentos.mjs</code>.</p>
+</section>
+</main>
+<footer><a href="/#projeto-maestro">Voltar aos projetos</a></footer>
+<script type="module" src="pagina.mjs"></script>
+</body>
+</html>

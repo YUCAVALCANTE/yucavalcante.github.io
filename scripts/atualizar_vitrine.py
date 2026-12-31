@@ -106,6 +106,29 @@ def som() -> list[dict]:
     return json.loads((SITE / "foto-pelo-som" / "resultados.json").read_text(encoding="utf-8"))["barulho"]
 
 
+def maestro() -> list[dict]:
+    """Batidas que o programa pega, por velocidade da câmera (maestro/resultados.json)."""
+    r = json.loads((SITE / "maestro" / "resultados.json").read_text(encoding="utf-8"))["camera"]
+    return [{"quadros": c["quadros"], "certas": c["certas"]} for c in r]
+
+
+def senha() -> list[dict]:
+    """Tempo numa placa de vídeo (em segundos) e força visual, por comprimento (só minúsculas)."""
+    import math as _m
+    out = []
+    for L in (4, 6, 8, 10, 12):
+        seg = 26 ** L / 2 / 27.7e9
+        forca = max(0, min(100, round((_m.log10(26 ** L) - 4) / (18 - 4) * 100)))
+        out.append({"L": L, "seg": round(seg, 3), "forca": forca})
+    return out
+
+
+def qr() -> list[dict]:
+    """Maior mancha que cada nível de correção aguenta (qr/resultados.json)."""
+    r = json.loads((SITE / "qr" / "resultados.json").read_text(encoding="utf-8"))["niveis"]
+    return [{"nivel": c["nivel"], "aguenta": c["aguenta"]} for c in r]
+
+
 def voos() -> list[dict]:
     decis = json.loads((SITE / "voos" / "dados" / "modelo_decis.json").read_text(encoding="utf-8"))
     return [{"decil": d["decil"], "taxa": d["taxa_real"]} for d in decis if d["cenario"] == "Planejamento"]
@@ -182,7 +205,7 @@ def atualizacao() -> dict:
 def main() -> None:
     saida = SITE / "dados" / "vitrine.json"
     saida.parent.mkdir(exist_ok=True)
-    dados = {"rede": rede(), "enganar": enganar(), "som": som(), "gasolina": gasolina(), "testeab": testeab(), "streaming": streaming(), "brasil": brasil(), "rota": rota(), "cores": cores(), "boato": boato(), "voos": voos(), "comex": comex(), "aeroportos": aeroportos(), "revoada": revoada(), "geneticos": geneticos(), "llm": llm(), "rag": rag(),
+    dados = {"rede": rede(), "enganar": enganar(), "som": som(), "maestro": maestro(), "senha": senha(), "qr": qr(), "gasolina": gasolina(), "testeab": testeab(), "streaming": streaming(), "brasil": brasil(), "rota": rota(), "cores": cores(), "boato": boato(), "voos": voos(), "comex": comex(), "aeroportos": aeroportos(), "revoada": revoada(), "geneticos": geneticos(), "llm": llm(), "rag": rag(),
              "atualizacao": atualizacao()}
     saida.write_text(json.dumps(dados, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(json.dumps(dados["aeroportos"], ensure_ascii=False))

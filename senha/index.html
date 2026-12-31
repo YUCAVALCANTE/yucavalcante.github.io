@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto tempo a sua senha aguenta? · Yury Cavalcante</title>
+<link rel="canonical" href="https://yucavalcante.com/senha/">
+<meta name="description" content="Digite uma senha e veja o seu próprio navegador tentar quebrá-la, letra por letra. Nada é enviado para lugar nenhum.">
+<meta property="og:title" content="Quanto tempo a sua senha aguenta?">
+<meta property="og:description" content="Seu navegador tenta quebrar a senha na sua frente. Veja quanto tempo ela aguenta.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23cf2a15'/%3E%3Ccircle cx='11' cy='12' r='4' fill='white'/%3E%3Ccircle cx='21' cy='12' r='4' fill='white' opacity='.7'/%3E%3Ccircle cx='16' cy='21' r='4' fill='white' opacity='.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top">
+  <a class="marca" href="/">Yury Cavalcante</a>
+  <nav>
+    <a href="#jogo">Testar</a>
+    <a href="#como">Como funciona</a>
+    <a href="https://github.com/YUCAVALCANTE/yucavalcante.github.io/tree/main/senha">Código</a>
+  </nav>
+</header>
+
+<main>
+<h1>Quanto tempo a sua senha aguenta?</h1>
+
+<section class="jogo" id="jogo" aria-label="Testar uma senha">
+  <div class="palco">
+    <div class="visor">
+      <p class="atual" id="atual" aria-hidden="true"></p>
+      <p class="numero" id="relogio">0,0 s</p>
+      <p class="nota"><b id="tentativas">0</b> tentativas</p>
+    </div>
+    <p class="nota aviso-grande resultado" id="aviso" role="status">Digite uma senha inventada e veja quanto ela aguenta. Não use uma senha de verdade.</p>
+  </div>
+  <div class="lado">
+    <div class="campo"><input id="senha" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="invente uma senha" aria-label="Senha para testar"><button type="button" id="ver" aria-pressed="false">Mostrar</button></div>
+    <button type="button" class="forte grande" id="quebrar">Quebrar a minha senha</button>
+    <div><p class="nota">Ou experimente:</p><div class="acoes exemplos" id="exemplos" role="group" aria-label="Senhas de exemplo"></div></div>
+    <div class="ficha" id="ficha" hidden>
+      <div class="linha"><span>A senha tem</span><b id="tipo"></b></div>
+      <div class="linha"><span>Uma placa de vídeo potente levaria</span><b id="placa"></b></div>
+      <p class="nota" id="dica"></p>
+    </div>
+    <p class="nota">Nada é enviado. A conta acontece inteira no seu navegador.</p>
+  </div>
+</section>
+
+<section class="como" id="como">
+  <h2>Como a conta é feita</h2>
+  <div class="passos">
+    <div><h3>Sites não guardam a sua senha</h3><p>Eles guardam um resumo embaralhado dela, o "hash". Da senha dá para chegar ao resumo, mas do resumo não dá para voltar à senha. Quando você entra, o site embaralha de novo e compara.</p></div>
+    <div><h3>Quebrar é tentar tudo</h3><p>Quem rouba os resumos tenta uma senha atrás da outra, embaralha cada uma e vê se bate. É o que o seu navegador faz aqui, com o SHA-256, um dos resumos mais usados.</p></div>
+    <div><h3>Cada caractere multiplica</h3><p>Uma letra a mais não soma: multiplica o número de tentativas. Por isso o tamanho vence a complicação. Uma frase longa ganha de uma palavra curta cheia de símbolos.</p></div>
+  </div>
+  <p>O seu navegador testa cerca de um milhão de senhas por segundo. Uma placa de vídeo boa passa de vinte bilhões, e quem ataca de verdade usa várias. A conta da placa usa a <a href="https://www.hivesystems.com/blog/are-your-passwords-in-the-green">medida de uma RTX 5090</a> em SHA-256.</p>
+</section>
+
+<section class="caixa">
+  <div><h2>O tamanho vence</h2><p>Só letras minúsculas, numa placa de vídeo potente. Cada duas letras a mais já trocam segundos por anos.</p></div>
+  <ul id="medidas"></ul>
+</section>
+
+<section class="dados">
+  <h2>O que este teste simplifica</h2>
+  <p>Sites sérios não usam só o SHA-256 para senhas: usam funções de propósito, como o bcrypt, feitas para serem lentas e tornar o ataque milhares de vezes mais caro. E a maioria das senhas cai bem antes da força bruta, porque está numa lista de senhas vazadas ou é uma palavra do dicionário. Aqui eu só testo força bruta, caractere por caractere.</p>
+  <p>Mesmo assim, a lição vale: comprimento é o que mais protege. Para refazer as medidas: <code>node senha/experimentos.mjs</code>.</p>
+</section>
+</main>
+<footer><a href="/#projeto-senha">Voltar aos projetos</a></footer>
+<script type="module" src="pagina.mjs"></script>
+</body>
+</html>
