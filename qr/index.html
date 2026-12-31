@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto dá para estragar um QR code? · Yury Cavalcante</title>
+<link rel="canonical" href="https://yucavalcante.com/qr/">
+<meta name="description" content="Risque, apague e desenhe por cima de um QR code e veja, ao vivo, até onde ele continua funcionando. Tudo no seu navegador.">
+<meta property="og:title" content="Quanto dá para estragar um QR code?">
+<meta property="og:description" content="Risque um QR code até ele parar de funcionar e descubra por que ele resiste tanto.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23cf2a15'/%3E%3Ccircle cx='11' cy='12' r='4' fill='white'/%3E%3Ccircle cx='21' cy='12' r='4' fill='white' opacity='.7'/%3E%3Ccircle cx='16' cy='21' r='4' fill='white' opacity='.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top">
+  <a class="marca" href="/">Yury Cavalcante</a>
+  <nav>
+    <a href="#jogo">Estragar</a>
+    <a href="#como">Como funciona</a>
+    <a href="https://github.com/YUCAVALCANTE/yucavalcante.github.io/tree/main/qr">Código</a>
+  </nav>
+</header>
+
+<main>
+<h1>Quanto dá para estragar um QR code?</h1>
+
+<section class="jogo" id="jogo" aria-label="Estragar um QR code">
+  <div class="palco" id="palco">
+    <canvas id="tela" role="img" aria-label="QR code para riscar"></canvas>
+    <div class="estado" id="estado"><span class="bolinha" aria-hidden="true"></span><span id="estado-txt">Lendo…</span></div>
+    <p class="nota" id="aviso" role="status">Risque, apague ou desenhe por cima. A luz acima mostra se ainda dá para ler.</p>
+  </div>
+  <div class="lado">
+    <div><p class="nota">Pincel</p><div class="pincel" id="pincel" role="group" aria-label="Escolher o pincel"></div></div>
+    <div class="acoes"><button type="button" id="refazer">Começar de novo</button><button type="button" id="baixar">Guardar a imagem</button></div>
+    <label class="botao envio forte">Pôr um desenho no meio<input id="figura" type="file" accept="image/*"></label>
+    <label class="outra"><span class="nota">O que o QR code abre</span><input id="texto" type="text" autocomplete="off" aria-label="Texto do QR code"></label>
+    <label class="outra"><span class="nota">Correção de erros: <b id="nivel-txt"></b></span><select id="nivel" aria-label="Nível de correção de erros"></select></label>
+    <p class="nota">A leitura é feita aqui mesmo, no seu navegador.</p>
+  </div>
+</section>
+
+<section class="como" id="como">
+  <h2>Por que ele resiste tanto</h2>
+  <div class="passos">
+    <div><h3>Sobra informação de propósito</h3><p>Um QR code guarda cópias de reserva dos dados. Mesmo que parte suma, o resto costuma bastar para remontar a mensagem inteira.</p></div>
+    <div><h3>Matemática que conserta</h3><p>A reserva usa o código de Reed-Solomon, o mesmo que protege CDs e sondas espaciais. Ele não só percebe o que faltou: calcula de volta o valor certo.</p></div>
+    <div><h3>Você escolhe quanta reserva</h3><p>São quatro níveis, de 7% a 30% dos dados recuperáveis. Quanto mais reserva, mais o código aguenta, mas maior ele fica para caber a mesma mensagem.</p></div>
+  </div>
+  <p>É por isso que marcas põem um logotipo no meio de um QR code: elas contam com a reserva para cobrir aquele pedaço. Experimente o botão "Pôr um desenho no meio" e depois use o pincel "consertar" nas bordas até ele voltar a ler.</p>
+</section>
+
+<section class="caixa">
+  <div><h2>Quanto cada nível aguenta</h2><p>A maior mancha preta que o código aguenta antes de parar de ler, nas posições sorteadas do teste. O nível alto aguenta o triplo do médio.</p></div>
+  <ul id="medidas"></ul>
+</section>
+
+<section class="dados">
+  <h2>Como eu medi</h2>
+  <p>Para cada nível, cobri de preto um quadrado em posições sorteadas do código, de tamanho crescente, e li o resultado como uma câmera leria. A porcentagem é a maior mancha que ainda era lida na maioria das posições. Um buraco concentrado num canto é o pior caso: espalhado, o código aguenta bem mais.</p>
+  <p>Os três quadrados grandes dos cantos não podem sumir: são as miras que o leitor usa para se achar. Para refazer: <code>node qr/experimentos.mjs</code>. O código usa as bibliotecas <a href="https://github.com/kazuhikoarase/qrcode-generator">qrcode-generator</a> (MIT) e <a href="https://github.com/cozmo/jsQR">jsQR</a> (Apache 2.0).</p>
+</section>
+</main>
+<footer><a href="/#projeto-qr">Voltar aos projetos</a></footer>
+<script type="module" src="pagina.mjs"></script>
+</body>
+</html>
