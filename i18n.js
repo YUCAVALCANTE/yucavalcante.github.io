@@ -233,16 +233,17 @@
 
     // Open source
     'Open source': 'Open source',
-    'Catorze projetos de pesquisa aplicada, do espaço às cidades. Cada um parte de uma pergunta própria e é construído em público, com o código no GitHub.': 'Fourteen applied research projects, from space to cities. Each one starts from a question of its own and is built in public, with the code on GitHub.',
+    'Quinze projetos, do espaço aos museus. Cada um parte de uma pergunta própria, com o código aberto ou a caminho de abrir.': 'Fifteen projects, from space to museums. Each one starts from its own question, with the code open or on its way to being open.',
+    'Educativo e sem fins lucrativos, em teste': 'Educational and non-profit, being tested',
     // Entrelinha
     'O nome Entrelinha entre duas linhas de formas coloridas, com fios que saem das letras': 'The name Entrelinha between two rows of colored shapes, with threads coming out of the letters',
     'Um guia para ler obras de arte': 'A guide to reading works of art',
     'Fotografe a obra e leia o nome, o autor e o que as fontes contam sobre ela. Cada frase aponta um detalhe do quadro.': 'Photograph the work and read its title, its artist and what the sources say about it. Each sentence points to a detail in the painting.',
-    'Usa um modelo multimodal para ler a foto e a legenda, e busca na internet para trazer as fontes. Uma rede neural própria, treinada do zero, vem depois.': 'It uses a multimodal model to read the photo and the label, and web search to bring in the sources. Its own neural network, trained from scratch, comes later.',
+    'Usa um modelo multimodal para ler a foto e a legenda, e busca na internet para trazer as fontes. Uma rede neural própria, treinada do zero, já reconhece pinturas do Metropolitan.': 'It uses a multimodal model to read the photo and the label, and web search to bring in the sources. Its own neural network, trained from scratch, already recognizes paintings from the Metropolitan.',
     'modelo multimodal': 'multimodal model',
     'busca com fontes': 'sourced search',
     'Primeira versão em teste, ainda fechada': 'First version being tested, not public yet',
-    'Um guia de obras de arte, bibliotecas Python, tecnologia para a autonomia das pessoas e correções enviadas a projetos de outros autores.': 'A guide to works of art, Python libraries, technology for human autonomy, and fixes contributed to other people\'s projects.',
+    'Bibliotecas Python, tecnologia para a autonomia das pessoas e correções enviadas a projetos de outros autores.': 'Python libraries, technology for human autonomy, and fixes contributed to other people\'s projects.',
     'em planejamento': 'planning',
     'início jan/2027': 'starts Jan 2027',
     'v1.0 dez/2027': 'v1.0 Dec 2027',

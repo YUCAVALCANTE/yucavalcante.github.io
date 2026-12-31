@@ -83,6 +83,22 @@ h2{font-weight:700;font-size:clamp(2.25rem,5.2vw,4.5rem);line-height:1;letter-sp
 .passos li{flex:1;min-height:250px;border-radius:125px;padding:74px 72px 40px 80px;display:flex;flex-direction:column;justify-content:flex-start;mix-blend-mode:multiply;background:linear-gradient(100deg,var(--f),var(--g));line-height:1.35;font-size:1.0625rem}
 .passos li+li{margin-left:-58px}.passos li:first-child{padding-left:60px}
 .passos b{font-size:1.625rem;line-height:1.1;letter-spacing:-.02em;margin-bottom:8px}
+/* roadmap */
+.rumo-abre{max-width:38em;text-wrap:balance;margin-top:28px}
+.rumo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,13fr);gap:0 40px;margin-top:clamp(40px,5vw,72px)}
+.rumo+.rumo{margin-top:0}
+.rumo h3{font-weight:700;font-size:1.375rem;line-height:1.15;letter-spacing:-.01em;padding-top:34px;border-top:2px solid var(--tinta)}
+.rumo ol{margin:0;padding:0;list-style:none;border-top:2px solid var(--tinta)}
+.rumo li{position:relative;display:grid;grid-template-columns:120px minmax(0,4fr) minmax(0,6fr);gap:0 36px;padding:32px 0 40px}
+.leque{position:absolute;left:0;top:0;width:120px;height:100%;overflow:visible}
+.leque path{fill:none;stroke-width:1}.leque circle{stroke-width:2.5}
+.casa .leque{stroke:var(--terra)}.ar .leque{stroke:var(--roxo)}
+.rumo h4{grid-column:2;margin:0;font-weight:700;font-size:1.625rem;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.rumo h4 i{display:block;width:fit-content;font-style:normal;font-weight:500;font-size:1rem;letter-spacing:0;line-height:1;padding:6px 12px 7px;border-radius:20px;background:var(--laranja);margin:0 0 10px}
+.rumo .passa{margin-top:14px;font-size:1.0625rem}
+.rumo .passa b{font-weight:700}
+@media (max-width:1000px){.rumo{grid-template-columns:minmax(0,1fr)}.rumo+.rumo{margin-top:24px}.rumo h3{padding:18px 0}.rumo ol{border-top:0}}
+@media (max-width:700px){.rumo li{grid-template-columns:52px minmax(0,1fr);gap:12px 20px;padding:20px 0 36px}.leque{width:52px}.rumo li div{grid-column:2}}
 /* estado */
 .estado{display:grid;grid-template-columns:1fr 1fr;gap:56px 72px;margin-top:clamp(36px,5vw,64px)}
 .estado h3{font-weight:700;font-size:1.625rem;line-height:1.1;letter-spacing:-.02em;padding:22px 32px;border-radius:60px;border:2px solid var(--laranja);background:var(--laranja);margin-bottom:32px}
@@ -125,7 +141,7 @@ footer a{display:inline-block;padding:6px 0}
 <div class="in abre">
  <p class="gr"><span lang="pt-BR">Fotografe uma obra de arte. O Entrelinha diz o nome, o autor e o que dá para ler nela.</span><span lang="en">Photograph a work of art. Entrelinha tells you its title, its artist and what there is to read in it.</span></p>
  <div><p><span lang="pt-BR">É um guia de bolso para usar diante do quadro. O que vem das fontes aparece com o link. O que é interpretação aparece separado, com esse nome.</span><span lang="en">It is a pocket guide to use in front of the painting. What comes from sources carries a link. What is interpretation is kept apart and labelled as such.</span></p>
- <p><span lang="pt-BR">A primeira versão está em teste, ainda fechada ao público.</span><span lang="en">The first version is being tested and is not open to the public yet. The name is Portuguese for “between the lines”.</span></p></div>
+ <p><span lang="pt-BR">A primeira versão já foi usada numa visita ao MASP e continua em teste, fechada ao público. O projeto é educativo, de código aberto e sem fins lucrativos.</span><span lang="en">The first version has already been used on a visit to MASP and is still being tested, not open to the public. It is an educational, open source, non-profit project. The name is Portuguese for “between the lines”.</span></p></div>
 </div>
 
 <section class="in parte seg" id="porque">
@@ -169,17 +185,34 @@ footer a{display:inline-block;padding:6px 0}
  <div class="estado">
   <div><h3><span lang="pt-BR">Já existe, em teste</span><span lang="en">Already there, being tested</span></h3><ul>
    <li><span lang="pt-BR"><b>Modelo multimodal.</b> Um serviço externo de IA lê a foto da obra, a da legenda e escreve a explicação.</span><span lang="en"><b>Multimodal model.</b> An external AI service reads the photo of the work and of the label, and writes the explanation.</span></li>
-   <li><span lang="pt-BR"><b>Lista do MASP.</b> Os nomes de 491 obras do museu ajudam a conferir a resposta.</span><span lang="en"><b>MASP list.</b> The names of 491 works from the museum help check the answer.</span></li>
+   <li><span lang="pt-BR"><b>Lista do MASP.</b> Os títulos das obras do museu ajudam a conferir a resposta.</span><span lang="en"><b>MASP list.</b> The titles of the museum’s works help check the answer.</span></li>
    <li><span lang="pt-BR"><b>Busca na internet.</b> As afirmações sobre a obra vêm acompanhadas das fontes.</span><span lang="en"><b>Web search.</b> Statements about the work come with their sources.</span></li>
    <li><span lang="pt-BR"><b>Tela para celular.</b> Fios até os detalhes, explicação em áudio e perguntas sobre a obra.</span><span lang="en"><b>Phone interface.</b> Threads to the details, spoken explanation and questions about the work.</span></li>
+   <li><span lang="pt-BR"><b>Acervo pessoal.</b> As obras fotografadas ficam guardadas com a foto e a explicação.</span><span lang="en"><b>Personal collection.</b> Photographed works are kept with the photo and the explanation.</span></li>
+   <li><span lang="pt-BR"><b>Rede própria.</b> Treinada do zero, compara a foto com 7.494 pinturas do Metropolitan no próprio celular. Em fotos simuladas, acertou 193 de 200. Falta medir com fotos reais.</span><span lang="en"><b>Its own network.</b> Trained from scratch, it compares the photo with 7,494 paintings from the Metropolitan on the phone itself. On simulated photos it got 193 out of 200. Real photos are still to be measured.</span></li>
   </ul></div>
-  <div><h3><span lang="pt-BR">Falta fazer</span><span lang="en">Still to do</span></h3><ul>
-   <li><span lang="pt-BR"><b>Rede própria.</b> Uma rede neural pequena, treinada do zero, para reconhecer a obra no próprio celular. O código está escrito, o treino ainda não começou.</span><span lang="en"><b>Its own network.</b> A small neural network, trained from scratch, to recognise the work on the phone itself. The code is written, training has not started.</span></li>
-   <li><span lang="pt-BR"><b>Acervo de imagens livres.</b> É com ele que a rede vai aprender e comparar.</span><span lang="en"><b>Open image collection.</b> What the network will learn from and compare against.</span></li>
-   <li><span lang="pt-BR"><b>Medir os erros.</b> Fotos tortas, com reflexo no vidro e com moldura. Ainda não há número de acerto para mostrar.</span><span lang="en"><b>Measuring errors.</b> Crooked photos, reflections on glass, frames. There is no accuracy figure to show yet.</span></li>
-   <li><span lang="pt-BR"><b>Abrir.</b> Publicar o código e uma versão que qualquer pessoa possa usar.</span><span lang="en"><b>Opening it up.</b> Publishing the code and a version anyone can use.</span></li>
+  <div><h3><span lang="pt-BR">Na versão pública</span><span lang="en">In the public version</span></h3><ul>
+   <li><span lang="pt-BR"><b>Site estático.</b> As páginas, a rede e os textos ficam no GitHub Pages, sem servidor para manter.</span><span lang="en"><b>Static site.</b> Pages, network and texts live on GitHub Pages, with no server to run.</span></li>
+   <li><span lang="pt-BR"><b>Fotos com quem tirou.</b> O acervo de cada pessoa mora no celular dela. A cópia na nuvem é opcional, em uma conta no Supabase.</span><span lang="en"><b>Photos stay with you.</b> Each collection lives on its owner’s phone. A cloud copy is optional, in a Supabase account.</span></li>
+   <li><span lang="pt-BR"><b>Legenda sem sinal.</b> A leitura e a tradução rodam no navegador, com Tesseract e os modelos abertos do Firefox. Ainda não foram testadas em celular.</span><span lang="en"><b>Labels with no signal.</b> Reading and translation run in the browser, with Tesseract and the open Firefox models. Not tested on a phone yet.</span></li>
+   <li><span lang="pt-BR"><b>Imagens livres.</b> O site só mostra reproduções de obras em domínio público ou com licença livre.</span><span lang="en"><b>Open images.</b> The site only shows reproductions of works that are in the public domain or freely licensed.</span></li>
   </ul></div>
  </div>
+</section>
+
+<section class="in parte" id="roadmap">
+ <h2><span lang="pt-BR">Primeiro em casa, depois no ar</span><span lang="en">First at home, then online</span></h2>
+ <p class="rumo-abre"><span lang="pt-BR">O Entrelinha foi pensado para quem está num museu de outro país e não lê a legenda. São seis etapas, e cada uma só termina quando passa no próprio teste.</span><span lang="en">Entrelinha is meant for someone in a museum abroad who cannot read the label. There are six stages, and each one ends only when it passes its own test.</span></p>
+ <div class="rumo casa"><h3><span lang="pt-BR">Rodando localmente</span><span lang="en">Running locally</span></h3><ol>
+  <li><svg class="leque" aria-hidden="true"></svg><h4><span lang="pt-BR">Traduzir a legenda</span><span lang="en">Translate the label</span></h4><div><p><span lang="pt-BR">A foto da legenda vira texto e sai traduzida no próprio celular, sem sinal. Vale para qualquer museu e qualquer obra. Os idiomas são baixados antes da viagem.</span><span lang="en">A photo of the label becomes text and comes out translated on the phone itself, with no signal. It works for any museum and any work. Languages are downloaded before the trip.</span></p><p class="passa"><b><span lang="pt-BR">Passa quando</span><span lang="en">Done when</span></b> <span lang="pt-BR">legendas em inglês, francês, espanhol e italiano são lidas em modo avião, em iPhone e Android.</span><span lang="en">labels in English, French, Spanish and Italian can be read in airplane mode, on iPhone and Android.</span></p></div></li>
+  <li><svg class="leque" aria-hidden="true"></svg><h4><i><span lang="pt-BR">agora</span><span lang="en">now</span></i><span lang="pt-BR">Reconhecer sem ajuda</span><span lang="en">Recognise unaided</span></h4><div><p><span lang="pt-BR">Uma rede própria já aprendeu com pinturas do Metropolitan, de Nova York. Agora estuda os acervos abertos de Chicago, Amsterdã, Washington e Cleveland.</span><span lang="en">Its own network has already learned from paintings at the Metropolitan in New York. It is now studying the open collections of Chicago, Amsterdam, Washington and Cleveland.</span></p><p class="passa"><b><span lang="pt-BR">Passa quando</span><span lang="en">Done when</span></b> <span lang="pt-BR">ele acerta pelo menos 95 de cada 100 nomes que diz. No resto, pede a legenda.</span><span lang="en">at least 95 of every 100 titles it gives are right. Otherwise it asks for the label.</span></p></div></li>
+  <li><svg class="leque" aria-hidden="true"></svg><h4><span lang="pt-BR">Escrever as explicações</span><span lang="en">Write the explanations</span></h4><div><p><span lang="pt-BR">Uma seleção de obras ganha texto próprio, com fontes e revisão. As outras mostram a legenda traduzida e o que a Wikipédia conta.</span><span lang="en">A selection of works gets its own text, sourced and reviewed. The others show the translated label and what Wikipedia says.</span></p><p class="passa"><b><span lang="pt-BR">Passa quando</span><span lang="en">Done when</span></b> <span lang="pt-BR">toda afirmação tem uma fonte que abre. A interpretação continua separada.</span><span lang="en">every statement has a source that opens. Interpretation stays apart.</span></p></div></li>
+  <li><svg class="leque" aria-hidden="true"></svg><h4><span lang="pt-BR">Guardar o acervo</span><span lang="en">Keep the collection</span></h4><div><p><span lang="pt-BR">As fotos ficam no celular de quem tirou. Quem quiser cria uma conta e guarda uma cópia, que só a própria pessoa vê.</span><span lang="en">Photos stay on the phone that took them. Anyone who wants to can create an account and keep a copy only they can see.</span></p><p class="passa"><b><span lang="pt-BR">Passa quando</span><span lang="en">Done when</span></b> <span lang="pt-BR">trocar de celular traz tudo de volta e apagar a conta apaga tudo.</span><span lang="en">changing phones brings everything back and deleting the account deletes everything.</span></p></div></li>
+ </ol></div>
+ <div class="rumo ar"><h3><span lang="pt-BR">No ar</span><span lang="en">Online</span></h3><ol start="5">
+  <li><svg class="leque" aria-hidden="true"></svg><h4><span lang="pt-BR">Testar com pouca gente</span><span lang="en">Test with a few people</span></h4><div><p><span lang="pt-BR">O endereço entra no ar só para convidados, até dez pessoas, usando o aplicativo diante das obras.</span><span lang="en">The address goes live for guests only, up to ten people, using the app in front of the works.</span></p><p class="passa"><b><span lang="pt-BR">Passa quando</span><span lang="en">Done when</span></b> <span lang="pt-BR">duas semanas se completam sem falha grave e com custo zero.</span><span lang="en">two weeks go by with no serious failure and at zero cost.</span></p></div></li>
+  <li><svg class="leque" aria-hidden="true"></svg><h4><span lang="pt-BR">Abrir para todos</span><span lang="en">Open to everyone</span></h4><div><p><span lang="pt-BR">Uso gratuito e sem cadastro. A cópia do acervo começa com 30 contas, o que cabe no espaço gratuito. O código também é publicado.</span><span lang="en">Free to use, no sign-up. Collection copies start with 30 accounts, which fits the free storage. The code is published too.</span></p><p class="passa"><b><span lang="pt-BR">Passa quando</span><span lang="en">Done when</span></b> <span lang="pt-BR">qualquer pessoa abre o endereço e usa, ainda com custo zero.</span><span lang="en">anyone can open the address and use it, still at zero cost.</span></p></div></li>
+ </ol></div>
 </section>
 </main>
 <footer><div class="in">
@@ -207,15 +240,23 @@ function fios(){
   }
   svg.innerHTML=h;
 }
+function leques(){
+  for(const s of document.querySelectorAll('.leque')){
+    const w=s.clientWidth,h=s.clientHeight,agora=!!s.parentNode.querySelector('h4 i'),n=agora?26:9,x=w-12,y=innerWidth>700?46:33,R=9;let d='';
+    // cada etapa puxa os fios da sua altura inteira; a de agora tem o leque cheio
+    for(let i=0;i<=n;i++){const v=h*i/n,g=Math.atan2(v-y,-x);d+=`M0 ${v}L${x+R*Math.cos(g)} ${y+R*Math.sin(g)}`}
+    s.innerHTML=`<path d="${d}"/><circle cx="${x}" cy="${y}" r="${R}" fill="${agora?'var(--laranja)':'none'}"/>`;
+  }
+}
 function idioma(i){
   raiz.lang=i==='en'?'en':'pt-BR';document.title=META[i][0];document.querySelector('meta[name=description]').content=META[i][1];
   img.dataset.pt=img.dataset.pt||img.alt;img.alt=i==='en'?img.dataset.en:img.dataset.pt;
   for(const b of document.querySelectorAll('.idiomas button'))b.setAttribute('aria-pressed',b.dataset.lang===i);
-  fios();
+  fios();leques();
 }
 for(const b of document.querySelectorAll('.idiomas button'))b.onclick=()=>{idioma(b.dataset.lang);try{localStorage.setItem('idioma',b.dataset.lang)}catch(e){}const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.set('lang',b.dataset.lang);history.replaceState(null,'',u)}};
 idioma(raiz.lang==='en'?'en':'pt');
-new ResizeObserver(fios).observe(sala);document.fonts&&document.fonts.ready.then(fios);
+new ResizeObserver(fios).observe(sala);new ResizeObserver(leques).observe(document.getElementById('roadmap'));document.fonts&&document.fonts.ready.then(fios);
 </script>
 </body>
 </html>
