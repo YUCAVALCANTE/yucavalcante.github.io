@@ -11,8 +11,9 @@ Site pessoal de Yury Cavalcante, publicado pelo GitHub Pages.
 ## Adicionar um projeto à vitrine
 
 1. Ligue o GitHub Pages no repositório do projeto (**Settings → Pages**). Ele passa a ser servido em `yucavalcante.com/<nome-do-repositório>/`.
-2. Em `index.html`, copie um `<article class="card">` e troque os textos e os links.
-3. Para o mini gráfico, acrescente uma função em `desenhos` (no fim de `index.html`) e os dados em `scripts/atualizar_vitrine.py`, depois rode `python scripts/atualizar_vitrine.py`. Sem gráfico, apague a `<figure>` do card.
+2. Em `index.html`, na seção `#projetos`, copie um botão de `.pq-lista` e um `<article class="pq-item">`, com o mesmo `data-projeto` nos dois. Acrescente o link ao menu "Projetos" (`#projeto-<nome>`) e ajuste o número de perguntas no texto da seção.
+3. Acrescente os dados em `scripts/atualizar_vitrine.py` e rode `python scripts/atualizar_vitrine.py`.
+4. Em `projetos.js`, acrescente a mesma chave em `PROJETOS`: a legenda, os controles e a formação dos círculos, com as frases em português e inglês.
 
 ## Português e inglês
 
