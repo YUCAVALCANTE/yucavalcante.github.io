@@ -234,6 +234,12 @@
     // Open source
     'Open source': 'Open source',
     'Quinze projetos, do espaço aos museus. Cada um parte de uma pergunta própria, com o código aberto ou a caminho de abrir.': 'Fifteen projects, from space to museums. Each one starts from its own question, with the code open or on its way to being open.',
+    // Respingo
+    'O nome Respingo bordado em ponto cruz numa toalha de linho, com uma taça de vinho tinto vista de cima e uma mancha': 'The name Respingo in cross-stitch on a linen tablecloth, with a glass of red wine seen from above and a stain',
+    'O vinho certo, sem lorota': 'The right wine, no sales talk',
+    'Fotografe o rótulo ou a carta de vinhos e saiba se combina com o tempo e com o prato, em palavras simples.': 'Photograph the label or the wine list and find out, in plain words, if it suits the weather and the food.',
+    'Um modelo multimodal lê a foto, e regras de conferência dão prioridade ao que está escrito na garrafa. O tempo pela localização vem depois.': 'A multimodal model reads the photo, and checking rules give priority to what is written on the bottle. Weather from location comes later.',
+    'leitura de rótulos': 'label reading',
     'Educativo e sem fins lucrativos, em teste': 'Educational and non-profit, being tested',
     // Entrelinha
     'O nome Entrelinha entre duas linhas de formas coloridas, com fios que saem das letras': 'The name Entrelinha between two rows of colored shapes, with threads coming out of the letters',
@@ -243,7 +249,7 @@
     'modelo multimodal': 'multimodal model',
     'busca com fontes': 'sourced search',
     'Primeira versão em teste, ainda fechada': 'First version being tested, not public yet',
-    'Bibliotecas Python, tecnologia para a autonomia das pessoas e correções enviadas a projetos de outros autores.': 'Python libraries, technology for human autonomy, and fixes contributed to other people\'s projects.',
+    'Um conselheiro de vinhos, bibliotecas Python, tecnologia para a autonomia das pessoas e correções enviadas a projetos de outros autores.': 'A wine adviser, Python libraries, technology for human autonomy, and fixes contributed to other people\'s projects.',
     'em planejamento': 'planning',
     'início jan/2027': 'starts Jan 2027',
     'v1.0 dez/2027': 'v1.0 Dec 2027',
