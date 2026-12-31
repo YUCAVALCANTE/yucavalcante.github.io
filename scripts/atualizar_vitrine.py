@@ -28,6 +28,12 @@ def baixar(url: str) -> bytes:
         return r.read()
 
 
+def rede() -> list[dict]:
+    """Acerto no círculo por número de neurônios (rede-neural/resultados.json, gerado por experimentos.mjs)."""
+    r = json.loads((SITE / "rede-neural" / "resultados.json").read_text(encoding="utf-8"))
+    return [{"neuronios": x["neuronios"], "acerto": x["teste"]} for x in r["neuronios"]]
+
+
 def voos() -> list[dict]:
     decis = json.loads((SITE / "voos" / "dados" / "modelo_decis.json").read_text(encoding="utf-8"))
     return [{"decil": d["decil"], "taxa": d["taxa_real"]} for d in decis if d["cenario"] == "Planejamento"]
@@ -103,7 +109,7 @@ def atualizacao() -> dict:
 def main() -> None:
     saida = SITE / "dados" / "vitrine.json"
     saida.parent.mkdir(exist_ok=True)
-    dados = {"voos": voos(), "comex": comex(), "aeroportos": aeroportos(), "revoada": revoada(), "geneticos": geneticos(), "llm": llm(), "rag": rag(),
+    dados = {"rede": rede(), "voos": voos(), "comex": comex(), "aeroportos": aeroportos(), "revoada": revoada(), "geneticos": geneticos(), "llm": llm(), "rag": rag(),
              "atualizacao": atualizacao()}
     saida.write_text(json.dumps(dados, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(json.dumps(dados["aeroportos"], ensure_ascii=False))

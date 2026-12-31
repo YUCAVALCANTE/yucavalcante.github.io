@@ -1,0 +1,88 @@
+{
+ "config": {
+  "sementes": 10,
+  "treino": 200,
+  "teste": 1000
+ },
+ "neuronios": [
+  {
+   "neuronios": 0,
+   "treino": 0.5495,
+   "teste": 0.4926
+  },
+  {
+   "neuronios": 1,
+   "treino": 0.6735,
+   "teste": 0.6514
+  },
+  {
+   "neuronios": 2,
+   "treino": 0.8605,
+   "teste": 0.8043
+  },
+  {
+   "neuronios": 3,
+   "treino": 1,
+   "teste": 0.9901
+  },
+  {
+   "neuronios": 4,
+   "treino": 1,
+   "teste": 0.996
+  }
+ ],
+ "ritmo": [
+  {
+   "ritmo": 0.001,
+   "treino": 0.5495,
+   "teste": 0.5441
+  },
+  {
+   "ritmo": 0.01,
+   "treino": 0.6625,
+   "teste": 0.6189
+  },
+  {
+   "ritmo": 0.1,
+   "treino": 0.9585,
+   "teste": 0.9486
+  },
+  {
+   "ritmo": 0.3,
+   "treino": 1,
+   "teste": 0.9971
+  },
+  {
+   "ritmo": 3,
+   "treino": 0.973,
+   "teste": 0.9511
+  },
+  {
+   "ritmo": 10,
+   "treino": 0.671,
+   "teste": 0.6332
+  },
+  {
+   "ritmo": 30,
+   "treino": 0.5,
+   "teste": 0.5
+  }
+ ],
+ "decorar": [
+  {
+   "camadas": [
+    2
+   ],
+   "treino": 0.875,
+   "teste": 0.9657
+  },
+  {
+   "camadas": [
+    8,
+    8
+   ],
+   "treino": 0.9275,
+   "teste": 0.9149
+  }
+ ]
+}

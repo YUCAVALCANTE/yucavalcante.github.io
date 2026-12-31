@@ -245,7 +245,7 @@
   .skill-card li span { font-size: .82rem; color: var(--muted); text-align: right; }
 
   /* Projetos: a lista de perguntas ao lado do palco de círculos (projetos.js) */
-  .perguntas { background: var(--panel); border: 1px solid var(--fio); scroll-margin-top: 84px; }
+  .perguntas { background: var(--panel); border: 1px solid var(--fio); scroll-margin-top: 12px; }
   .pq-lista, .pq-palco { display: none; }
   .pq-item { padding: 28px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
   .pq-item + .pq-item { border-top: 1px solid var(--fio); }
@@ -841,6 +841,7 @@
       <div class="nav-item">
         <a href="#projetos" aria-haspopup="true">Projetos</a>
         <div class="nav-sub">
+          <a href="#projeto-rede-neural">Como uma rede neural aprende?</a>
           <a href="#projeto-voos">Atrasos de voos no Brasil</a>
           <a href="#projeto-comercio-exterior">Comércio exterior brasileiro até 2030</a>
           <a href="#projeto-aeroportos">Exportações aéreas por aeroporto</a>
@@ -1115,7 +1116,7 @@
   <div class="in">
     <div class="sec-head">
       <h2 id="projetos-titulo">Projetos</h2>
-      <p>Sete perguntas que respondi com dados. Escolha uma e veja a resposta se formar.</p>
+      <p>Oito perguntas que respondi com dados. Escolha uma e veja a resposta se formar.</p>
     </div>
 
     <!--
@@ -1124,6 +1125,7 @@
     -->
     <div class="perguntas">
       <div class="pq-lista" role="group" aria-label="Projetos">
+        <button type="button" data-projeto="rede" aria-pressed="false"><span>Quantos neurônios fecham um círculo?</span><small>Como uma rede neural aprende?</small></button>
         <button type="button" data-projeto="voos" aria-pressed="false"><span>Seu voo vai atrasar?</span><small>Atrasos de voos no Brasil</small></button>
         <button type="button" data-projeto="comex" aria-pressed="false"><span>Quanto o Brasil vai exportar em 2030?</span><small>Comércio exterior brasileiro até 2030</small></button>
         <button type="button" data-projeto="aeroportos" aria-pressed="false"><span>Por onde o Brasil exporta de avião?</span><small>Exportações aéreas por aeroporto</small></button>
@@ -1140,6 +1142,17 @@
           <div class="pq-ctl"></div>
         </div>
         <div class="pq-itens">
+          <article class="pq-item" id="projeto-rede-neural" data-projeto="rede">
+            <h3>Como uma rede neural aprende?</h3>
+            <p>Uma rede escrita do zero aprende ao vivo no seu navegador. Desenhe os pontos, mude os neurônios e o ritmo e veja o que cada neurônio enxerga. Com missões guiadas, um ajuste visto número a número e medidas em dez redes de cada tipo.</p>
+            <ul class="tags"><li>Rede neural do zero</li><li>JavaScript</li><li>Canvas</li><li>Retropropagação</li></ul>
+            <div class="actions">
+              <a class="btn primary" href="/rede-neural/">Treinar a rede →</a>
+              <a class="btn" href="https://github.com/YUCAVALCANTE/yucavalcante.github.io/tree/main/rede-neural"><svg class="i fill"><use href="#i-github"/></svg>Código</a>
+              <a class="btn" href="https://medium.com/@yucavalcante/rede-neural-n%C3%A3o-%C3%A9-c%C3%A9rebro-o-que-realmente-acontece-quando-uma-m%C3%A1quina-aprende-003c1bf67609">Artigo</a>
+            </div>
+          </article>
+
           <article class="pq-item" id="projeto-voos" data-projeto="voos">
             <h3>Atrasos de voos no Brasil</h3>
             <p>Qual a chance de um voo chegar com mais de 15 minutos de atraso? Modelo treinado com os microdados da ANAC e testado em meses que nunca viu.</p>
@@ -2136,6 +2149,7 @@
           <li><a href="/voos/">Atrasos de voos no Brasil</a></li>
           <li><a href="/comercio-exterior-brasileiro/">Comércio exterior até 2030</a></li>
           <li><a href="/agente-revoada/">IA que joga sozinha</a></li>
+          <li><a href="/rede-neural/">Como uma rede neural aprende?</a></li>
           <li><a href="/algoritmos-geneticos/">Carros que evoluem</a></li>
           <li><a href="/llm-por-dentro/">Como um LLM pensa</a></li>
           <li><a href="/rag-na-pratica/">Com e sem RAG</a></li>
@@ -2196,8 +2210,8 @@
   }
 })();
 </script>
-<script src="/i18n.js?v=perguntas1"></script>
+<script src="/i18n.js?v=rede1"></script>
 <script src="/quadros.js?v=1" defer></script>
-<script src="/projetos.js?v=1"></script>
+<script src="/projetos.js?v=2"></script>
 </body>
 </html>
