@@ -54,28 +54,28 @@ h3{font-size:1.25rem;font-weight:700;line-height:1.25}
 .gr{position:absolute;z-index:3;left:max(22px,calc((100vw - 1240px)/2 + min(5vw,64px)));top:clamp(30px,5vw,80px);width:min(24em,34vw);font:400 clamp(1.7rem,2.75vw,2.6rem)/1.14 Fell,Georgia,serif;text-wrap:pretty}
 .barra{overflow:hidden;height:104px;display:flex;justify-content:center;align-items:center}.barra canvas{max-width:none;height:100px;flex:none}
 /* por que */
-.pq{display:grid;grid-template-columns:7fr 5fr;gap:36px 80px;align-items:end}
+.pq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 72px;align-items:start}.pq .tx{padding-top:10px;font-size:1.25rem}
 .pq .tx p+p{margin-top:16px}
 /* amostra */
-.am{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px;margin-top:48px;align-items:start}
-.am h3{margin:0 0 20px}.am .bl:first-child h3{margin-bottom:28px}.am .bl+.bl{margin-top:34px}
-.bts{display:flex;gap:4px;max-width:440px;justify-content:space-between}
+.am{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:36px;background:var(--papel);box-shadow:0 1px 2px #32140a4d,0 14px 30px #32140a24;outline:2px dashed #8a234299;outline-offset:-14px}.am>div{padding:clamp(40px,4.4vw,60px)}.am>.ver{border-left:2px dashed #8a234299;margin:14px 0}
+.am h3{margin:0 0 20px}.am .bl:first-child h3{margin-bottom:28px}.am .bl+.bl{margin-top:34px;padding-top:28px;border-top:1.5px solid #2c0d1826}
+.bts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .mot{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:62px;padding:8px 4px 6px;font:500 1rem Fam;color:inherit;background:none;border:2px dashed transparent;cursor:pointer;border-radius:3px}
 .mot canvas{width:46px}.mot[aria-pressed=true]{border-color:var(--tinto);font-weight:700}
-.rots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:500px}
+.rots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .rot{position:relative;padding:0;border:0;background:none;cursor:pointer;transform:rotate(var(--g));transition:transform .25s;filter:drop-shadow(0 1px 1px rgba(50,20,10,.35)) drop-shadow(0 6px 8px rgba(50,20,10,.16))}
 .rot svg{display:block;width:100%}.rot[aria-pressed=true]{transform:rotate(0) translateY(-6px)}
 .rot[aria-pressed=true]:after{content:"";position:absolute;inset:-7px;border:2px dashed var(--tinto);border-radius:3px}
-.ver{text-align:center}#amostra{overflow:clip}.anel{position:relative;width:min(100%,460px);aspect-ratio:1;margin:0 auto;display:grid;place-items:center}
+.ver{text-align:center}#amostra{overflow:clip}.anel{position:relative;width:min(100%,370px);aspect-ratio:1;margin:0 auto;display:grid;place-items:center}
 .anel>img{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;animation:cai .75s cubic-bezier(.15,.8,.3,1) both}
 .anel canvas{position:relative;width:58%}.anel>img.dr{inset:-14% -14% 0 -10%;width:124%;height:124%;max-width:none}.anel>img.dr+canvas{width:52%;left:0;top:-8%}
 @keyframes cai{from{opacity:0;transform:scale(var(--de,.9))}to{opacity:1;transform:none}}
-.papel{position:relative;text-align:left;max-width:440px;margin:-20px auto 0;background:var(--papel);padding:22px 24px;transform:rotate(-.7deg);filter:drop-shadow(0 1px 1px rgba(50,20,10,.3)) drop-shadow(0 8px 12px rgba(50,20,10,.14))}
-.papel p{font-weight:700;font-size:1.25rem;line-height:1.3;text-wrap:pretty}.papel dl{margin-top:14px;border-top:1.5px solid #2c0d1838}
-.papel dl div{display:grid;grid-template-columns:116px 1fr;gap:12px;padding:10px 0;border-bottom:1.5px solid #2c0d1838}.papel dt{font-weight:700;color:var(--tinto)}
-.quem{display:flex;align-items:center;gap:16px;max-width:440px;margin:28px auto 0;text-align:left}.quem img{width:132px;height:132px;flex:none;mix-blend-mode:multiply;margin-left:-12px}.quem canvas{height:36px;margin-bottom:8px}
+.fala{display:grid;grid-template-columns:128px minmax(0,1fr);gap:24px;align-items:start;text-align:left;margin-top:20px}.nair img{display:block;width:132px;height:132px;mix-blend-mode:multiply;margin:-10px 0 4px -6px}.nair canvas{height:32px;margin:0 auto}
+#papel{min-height:215px}#papel p{font-weight:700;font-size:1.375rem;line-height:1.28;text-wrap:pretty}#papel dl{margin-top:16px;border-top:1.5px solid #2c0d1838}
+#papel dl div{padding:9px 0;border-bottom:1.5px solid #2c0d1838}#papel dt{font-weight:700;color:var(--tinto)}
+.quem{text-align:left;font-size:1rem;margin-top:18px}
 .fim .br{display:flex;align-items:center;gap:14px;margin-left:-10px}
-.nota{margin-top:18px;font-size:1rem}
+.nota{margin-top:20px}
 /* pano tinto */
 .tinto{color:var(--creme);background:linear-gradient(#5b0d29e8,#5b0d29e8),url(linho.jpg) 0 0/512px;background-blend-mode:multiply}
 .tinto{background:url(linho.jpg) 0 0/512px;isolation:isolate}.tinto:before{content:"";position:absolute;inset:0;background:#5e0e2b;mix-blend-mode:multiply;z-index:-1}
@@ -87,7 +87,7 @@ h3{font-size:1.25rem;font-weight:700;line-height:1.25}
 .reg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:56px -10px 0}
 .reg li{position:relative;text-align:center;margin:0 -14px}.reg .an2{position:relative;aspect-ratio:1;display:grid;place-items:center}
 .reg img{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}.reg canvas{position:relative;height:clamp(40px,4.6vw,62px)}
-.reg li:nth-child(even) .an2{transform:translateY(-26px)}.reg span{margin-top:6px!important}
+.reg span{margin-top:6px!important}
 .reg img.dr{inset:-12% -14% 0 -12%;width:124%;height:124%;max-width:none}.reg span{display:block;max-width:10.5em;margin:0 auto;font-weight:700;line-height:1.25}
 /* passos */
 .passos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:52px}.passos canvas{height:104px;margin-bottom:18px}.passos p{max-width:17em}.passos h3{margin-bottom:6px}.passos li{position:relative}
@@ -101,21 +101,27 @@ h3{font-size:1.25rem;font-weight:700;line-height:1.25}
 .carta{display:block;width:min(100%,440px);margin-top:26px;filter:drop-shadow(0 8px 12px rgba(20,0,8,.45))}.nu{font:800 1.08em/1 Sho}.leg{margin-bottom:20px}.leg li{display:flex;align-items:center;gap:14px;padding:6px 0;font-size:1.25rem}.leg canvas{width:30px}.leg b{font:800 2rem/1 Sho;margin-right:4px}
 .lado{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px;margin-top:64px;padding-top:44px;border-top:3px dashed #fdf3e270}
 .bar{display:grid;grid-template-columns:86px 1fr;gap:0 14px;align-items:center;margin-bottom:38px}.bar b{font:800 2.5rem/1 Sho}.bar i{position:relative;height:22px;background:#fdf3e226}.bar i:before{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);background:repeating-linear-gradient(90deg,#fdf3e2 0 9px,#e9d8bd 9px 12px)}.bar i:after{content:"";position:absolute;top:-7px;bottom:-7px;left:var(--c);width:4px;background:#c0832a}.bar b{grid-row:2}.bar i{grid-row:2;grid-column:2}.bar>span{grid-column:2;grid-row:1;margin-bottom:8px}.bar em{position:absolute;left:var(--c);top:100%;margin:8px 0 0 -2px;font:700 1rem/1.2 Fam;color:#e6b750;white-space:nowrap}
-.dett{font:400 1.9rem/1.1 Fell,Georgia,serif;margin-top:56px;padding-bottom:12px;border-bottom:3px dashed #6b113080}.det div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 28px;padding:16px 0;border-bottom:1.5px solid #2c0d1830}.det div:last-child{border:0}.det dt{font-weight:700}.det dd{max-width:44em}
+.det div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 28px;padding:16px 0;border-bottom:1.5px solid #2c0d1830}.det div:last-child{border:0}.det dt{font-weight:700}.det dd{max-width:44em}
 @media(max-width:900px){.cinco{grid-template-columns:minmax(0,1fr);gap:34px}.cinco li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:20px;align-items:start}.cinco svg,.fim5{margin:0}.cem,.lado{grid-template-columns:minmax(0,1fr)}.det div{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.cinco li{grid-template-columns:104px minmax(0,1fr);gap:16px}}
-/* tecnologia, sobre o xadrez */
-.xadrez{overflow:hidden;background:#f6f1e4;background-image:linear-gradient(90deg,#1f5a3c80 50%,transparent 50%),linear-gradient(#1f5a3c80 50%,transparent 50%);background-size:52px 52px;padding:clamp(48px,7vw,104px) max(18px,4vw)}
-.toalha{position:relative;max-width:1180px;margin:0 auto;background:url(linho.jpg) 0 0/512px;padding:clamp(40px,6vw,84px) clamp(24px,5.5vw,80px);box-shadow:0 2px 3px #2008,0 20px 40px #2005;outline:2px dashed #8a2342;outline-offset:-14px}
-.duas{display:grid;grid-template-columns:1fr 1fr;gap:40px 64px;margin-top:44px}.duas h3{font:400 1.9rem/1.1 Fell;padding-bottom:12px;border-bottom:3px dashed #6b113080}
-.duas li{padding:14px 0;border-bottom:1.5px solid #2c0d1830}.duas li:last-child{border:0}
+/* caminho de mesa sobre o xadrez */
+.xadrez{overflow:hidden;background:linear-gradient(90deg,#55652f8c 50%,transparent 50%) 0 0/44px 44px,linear-gradient(#55652f8c 50%,transparent 50%) 0 0/44px 44px,url(linho.jpg) 0 0/512px;padding:66px 0}
+.corredor{position:relative;background:url(linho.jpg) 0 0/512px;box-shadow:0 0 3px #32140a59,0 0 22px #32140a4d;padding:14px 0;overflow:hidden}.greca{max-width:none}
+.corredor .in{padding-top:clamp(48px,6vw,84px);padding-bottom:clamp(48px,6vw,84px)}
+.mesaposta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:36px;margin-top:48px}.mesaposta li{position:relative}.copo{margin-bottom:20px}.copo canvas{display:block;width:138px;height:auto;margin-left:-22px}
+@media(min-width:901px){.mesaposta li:not(:last-child):after{content:"";position:absolute;top:196px;left:106px;right:-30px;border-top:3px dashed #8f7676a0}.mesaposta li:first-child:after{border-color:var(--tinto)}}
+.mesaposta h3{font:400 1.9rem/1.1 Fell,Georgia,serif;margin-bottom:8px}.mesaposta p{font-size:1.0625rem}.mesaposta .est{font-weight:700;color:var(--tinto);line-height:30px;margin-bottom:8px}
+.agora .est span{background:var(--tinto);color:var(--creme);padding:0 12px}html[lang="en"] .agora .est [lang="en"],html[lang="pt-BR"] .agora .est [lang="pt-BR"]{display:inline-block}
+details{margin-top:52px;border-top:3px dashed #6b113080;border-bottom:3px dashed #6b113080}summary{cursor:pointer;font:400 1.7rem/1.2 Fell,Georgia,serif;padding:20px 0;list-style:none;display:flex;justify-content:space-between;gap:20px}summary::-webkit-details-marker{display:none}summary:after{content:"+";font:700 2rem/1 Fam;color:var(--tinto)}details[open] summary:after{content:"\2212"}summary:focus-visible{outline:3px solid #35566e;outline-offset:3px}
+.fim ul{flex-direction:column}
+#df{transform:rotate(-70deg);width:420px;right:-130px;bottom:-150px}
 .fim{position:relative;overflow:hidden;padding:clamp(64px,8vw,110px) 0 48px}.fim p{max-width:46em}.fim ul{margin:22px 0;display:flex;flex-wrap:wrap;gap:4px 28px}.fim li a{min-height:44px;display:inline-flex;align-items:center}
-@media(max-width:900px){.pq,.am,.gar,.duas{grid-template-columns:minmax(0,1fr)}.gar .contra{order:-1;max-width:340px;margin:0 auto 36px}.passos{grid-template-columns:1fr 1fr}
+@media(max-width:900px){.pq,.am,.gar{grid-template-columns:minmax(0,1fr)}.am>div{padding:38px 28px}.am>.ver{border-left:0;border-top:2px dashed #8a234299;margin:0 14px;padding:30px 14px 38px}.mesaposta{grid-template-columns:minmax(0,1fr);gap:36px}.mesaposta li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:start}.copo{margin:0}.copo canvas{width:112px;margin:0}.gar .contra{order:-1;max-width:340px;margin:0 auto 36px}.passos{grid-template-columns:1fr 1fr}
  .abre{min-height:0}.gr{position:relative;left:0;top:0;width:auto;padding:26px 22px 0;font-size:1.8rem}.mesa{padding-bottom:350px}
  .abre .taca{top:auto;bottom:24px;right:5%;width:270px}.abre .der{top:auto;bottom:-10px;right:32%;width:380px}.abre .an{top:auto;bottom:18px;right:-34%;width:300px}
  .reg{grid-template-columns:1fr 1fr;gap:44px 0;margin:36px 0 0}.reg li{margin:0 -4px}.reg canvas{height:50px}.reg li:last-child{grid-column:1/-1;width:62%;margin:36px auto 0}}
-@media(max-width:700px){#anelt{width:140px;right:-58px;top:-64px}#df{width:230px;right:-110px;bottom:-105px}#gp{width:110px;right:1%;top:0}}
-@media(max-width:480px){.passos{gap:32px 18px}.passos canvas{height:78px}.mot{min-width:52px;font-size:.9375rem}.mot canvas{width:40px}.rots{gap:18px}.barra{height:84px}.barra canvas{height:80px}.xadrez{background-size:36px 36px}.toalha{outline-offset:-9px}}
+@media(max-width:700px){#df{width:230px;right:-110px;bottom:-105px}}@media(max-width:480px){.fala{grid-template-columns:92px minmax(0,1fr);gap:16px}.nair img{width:98px;height:98px}.nair canvas{height:25px}.am>div{padding:36px 24px}.am>.ver{padding:26px 8px 34px}.mesaposta li{grid-template-columns:104px minmax(0,1fr)}.copo canvas{width:96px}#papel p{font-size:1.25rem}.am .mot{min-width:0;padding:8px 1px 6px}}
+@media(max-width:480px){.passos{gap:32px 18px}.passos canvas{height:78px}.mot{min-width:52px;font-size:.9375rem}.mot canvas{width:40px}.rots{gap:18px}.barra{height:84px}.barra canvas{height:80px}.xadrez{padding:44px 0}}
 @media(prefers-reduced-motion:reduce){.anel>img{animation:none}.rot{transition:none}}
 </style>
 </head>
@@ -125,13 +131,13 @@ h3{font-size:1.25rem;font-weight:700;line-height:1.25}
 <header class="topo"><a href="/#respingo">Yury Cavalcante</a><div class="idiomas"><button type="button" data-lang="pt" aria-label="Português">pt</button><button type="button" data-lang="en" aria-label="English">en</button></div></header>
 <h1 aria-label="Respingo"><canvas id="nome"></canvas></h1>
 <div class="mesa">
- <img class="m der" src="derrame-b.webp" alt=""><img class="m an" src="anel-tinto.webp" alt=""><img class="m" src="pingo1.webp" alt="" style="width:210px;left:38%;bottom:4%"><img class="m" src="pingo3.webp" alt="" style="width:150px;left:3%;bottom:2%">
+ <img class="m der" src="derrame-b.webp" alt="">
  <p class="gr"><span lang="pt-BR">Fotografe o rótulo ou a carta de vinhos. O Respingo diz se combina com o tempo e com o prato.</span><span lang="en">Photograph the label or the wine list. Respingo tells you if it suits the weather and the food.</span></p>
  <div class="taca" id="taca"></div>
 </div></div>
 <div class="barra"><canvas class="vinha"></canvas></div>
 <main>
-<section class="parte" id="porque" style="overflow:hidden"><img class="m" src="pingo2.webp" alt="" id="gp"><div class="in pq">
+<section class="parte" id="porque" style="overflow:hidden"><div class="in pq">
  <h2><span lang="pt-BR">A garrafa chega antes de você entender a carta</span><span lang="en">The bottle arrives before you make sense of the list</span></h2>
  <div class="tx"><p><span lang="pt-BR">Quem não conhece vinho costuma aceitar o que o garçom indica. Pode ser uma boa indicação, ou só o que a casa precisa vender. Falta uma segunda opinião que caiba no tempo do pedido.</span><span lang="en">People who don’t know wine usually take what the waiter suggests. It may be good advice, or just what the house needs to sell. What is missing is a second opinion, quick enough for the time it takes to order.</span></p>
  <p><span lang="pt-BR">Na primeira garrafa testada, uma loja dizia “seco”. O contrarrótulo dizia “meio seco”. O Respingo nasceu para reparar nisso por você.</span><span lang="en">With the first bottle tested, a shop said “dry”. The back label said “off-dry”. Respingo exists to notice that for you. The name is Portuguese for the drop of wine that lands on the tablecloth.</span></p></div>
@@ -139,12 +145,12 @@ h3{font-size:1.25rem;font-weight:700;line-height:1.25}
 
 <section class="parte" id="amostra" style="padding-top:0"><div class="in">
  <h2><span lang="pt-BR">Pode pedir?</span><span lang="en">Should you order it?</span></h2>
+ <p class="nota"><span lang="pt-BR">Exemplo com rótulos inventados e respostas escritas para esta página.</span><span lang="en">An example with made-up labels and answers written for this page.</span></p>
  <div class="am"><div>
   <div class="bl"><h3><span lang="pt-BR">O vinho</span><span lang="en">The wine</span></h3><div class="rots" id="rots"></div></div>
-  <div class="bl"><h3><span lang="pt-BR">O tempo</span><span lang="en">The weather</span></h3><div class="bts" id="climas" style="max-width:250px"></div></div>
+  <div class="bl"><h3><span lang="pt-BR">O tempo</span><span lang="en">The weather</span></h3><div class="bts" id="climas"></div></div>
   <div class="bl"><h3><span lang="pt-BR">O prato</span><span lang="en">The food</span></h3><div class="bts" id="pratos"></div></div>
-  <p class="nota"><span lang="pt-BR">Exemplo com rótulos inventados e respostas escritas para esta página.</span><span lang="en">An example with made-up labels and answers written for this page.</span></p>
- </div><div class="ver" aria-live="polite"><div class="anel" id="anel"></div><div class="papel" id="papel"></div><div class="quem"><img id="rosto" src="nair-nao-p.webp" width="192" height="192" alt="Nair"><div><canvas data-g="nair" aria-hidden="true"></canvas><p><span lang="pt-BR">A enóloga do Respingo, uma personagem. Responde em poucas palavras e admite quando não sabe.</span><span lang="en">Respingo’s winemaker, a fictional character. She answers in a few words and admits when she doesn’t know.</span></p></div></div></div></div>
+ </div><div class="ver" aria-live="polite"><div class="anel" id="anel"></div><div class="fala"><div class="nair"><img id="rosto" src="nair-nao-p.webp" width="192" height="192" alt="Nair"><canvas data-g="nair" aria-hidden="true"></canvas></div><div id="papel"></div></div><div class="quem"><p><span lang="pt-BR">A enóloga do Respingo, uma personagem. Responde em poucas palavras e admite quando não sabe.</span><span lang="en">Respingo’s winemaker, a fictional character. She answers in a few words and admits when she doesn’t know.</span></p></div></div></div>
 </div></section>
 
 <section class="parte tinto" id="rotulo"><div class="in">
@@ -158,7 +164,7 @@ h3{font-size:1.25rem;font-weight:700;line-height:1.25}
   <div><h3><span lang="pt-BR">Ninguém escreve</span><span lang="en">Never in writing</span></h3><ul>
    <li><span lang="pt-BR"><b>Se o vinho é bom</b>“Reservado”, no Brasil, é vinho jovem e pronto para beber. Não é prêmio.</span><span lang="en"><b>Whether the wine is good</b>In Brazil, “reservado” means young and ready to drink. It is not an award.</span></li>
    <li><span lang="pt-BR"><b>Se foi bem guardado</b>Calor e sol estragam a garrafa, e o rótulo continua igual.</span><span lang="en"><b>Whether it was stored well</b>Heat and sun ruin a bottle and the label stays the same.</span></li>
-   <li><span lang="pt-BR"><b>O preço justo</b>O Respingo só compara com o preço de uma loja, com link e data. Sem isso, diz que não sabe.</span><span lang="en"><b>The fair price</b>Respingo only compares with a shop price, with a link and a date. Without one, it says it doesn’t know.</span></li></ul></div>
+   <li><span lang="pt-BR"><b>O preço justo</b>Muda de loja para loja, e o Respingo ainda não faz essa comparação.</span><span lang="en"><b>The fair price</b>It changes from shop to shop, and Respingo doesn’t compare prices yet.</span></li></ul></div>
  </div></div></section>
 
 <section class="parte" id="temperatura" style="overflow:hidden"><div class="in">
@@ -184,6 +190,17 @@ h3{font-size:1.25rem;font-weight:700;line-height:1.25}
   <li><div class="fim5"><img src="anel-leve.webp" alt=""><canvas data-g="fresco" lang="pt-BR"></canvas><canvas data-g="fresco_en" lang="en"></canvas></div><div><h3><span lang="pt-BR">Decidir</span><span lang="en">Decide</span></h3><p><span lang="pt-BR">Regras escritas, que dá para ler e explicar, juntam vinho, tempo e comida: pode pedir, só fresco ou hoje não.</span><span lang="en">Written rules that anyone can read and explain bring wine, weather and food together: go for it, chill it or not today.</span></p></div></li>
  </ol>
  <p class="sinal"><span lang="pt-BR">Sem sinal, você toca no tempo que está fazendo e ele responde do mesmo jeito.</span><span lang="en">With no signal, you tap the weather yourself and it answers just the same.</span></p>
+ <details><summary><span lang="pt-BR">Para quem quer os detalhes</span><span lang="en">For those who want the details</span></summary>
+ <dl class="det">
+  <div><dt><span lang="pt-BR">Leitura</span><span lang="en">Reading</span></dt><dd><span lang="pt-BR">Modelos abertos <a href="https://github.com/PaddlePaddle/PaddleOCR">PP-OCRv6</a> (PaddleOCR, Apache 2.0), executados no navegador com ONNX Runtime Web. O alfabeto foi cortado de 18.710 para 534 sinais, só os latinos, e os pesos ficaram com 16 bits. Os dois modelos caíram de 31 MB para 11 MB.</span><span lang="en">Open <a href="https://github.com/PaddlePaddle/PaddleOCR">PP-OCRv6</a> models (PaddleOCR, Apache 2.0), run in the browser with ONNX Runtime Web. The alphabet was cut from 18,710 to 534 signs, Latin only, and the weights are stored in 16 bits. The two models went from 31 MB to 11 MB.</span></dd></div>
+  <div><dt><span lang="pt-BR">Linha curva</span><span lang="en">Curved lines</span></dt><dd><span lang="pt-BR">Uma parábola é ajustada pelo centro das letras de cada linha. A imagem é copiada em fatias de 3 pixels, cada uma na altura do arco.</span><span lang="en">A parabola is fitted through the middle of the letters in each line. The image is copied in 3-pixel slices, each at the height of the arc.</span></dd></div>
+  <div><dt><span lang="pt-BR">Rede própria</span><span lang="en">Our own network</span></dt><dd><span lang="pt-BR">1,3 milhão de números em 1,5 MB. Lê pedaços de 3 a 5 letras e estima cor, força, acidez e 11 grupos de comida. Foi treinada do zero com 91.441 vinhos da base aberta <a href="https://doi.org/10.3390/bdcc7010020">X-Wines</a>, com letras trocadas de propósito para aguentar erro de leitura.</span><span lang="en">1.3 million numbers in 1.5 MB. It reads pieces of 3 to 5 letters and estimates colour, body, acidity and 11 food groups. It was trained from scratch on 91,441 wines from the open <a href="https://doi.org/10.3390/bdcc7010020">X-Wines</a> dataset, with letters swapped on purpose so it can cope with reading errors.</span></dd></div>
+  <div><dt><span lang="pt-BR">Decisão</span><span lang="en">Decision</span></dt><dd><span lang="pt-BR">A rede desempata, mas não escreve a resposta. O motivo vem sempre de uma regra.</span><span lang="en">The network breaks ties but never writes the answer. The reason always comes from a rule.</span></dd></div>
+  <div><dt><span lang="pt-BR">Garçom</span><span lang="en">The waiter</span></dt><dd><span lang="pt-BR">O app compara o que foi dito na mesa com o que está escrito na garrafa.</span><span lang="en">The app compares what was said at the table with what is written on the bottle.</span></dd></div>
+  <div><dt><span lang="pt-BR">Tamanho</span><span lang="en">Size</span></dt><dd><span lang="pt-BR">Cerca de 17 MB na primeira vez, e depois fica guardado no aparelho.</span><span lang="en">About 17 MB the first time, then it is kept on the device.</span></dd></div>
+  <div><dt><span lang="pt-BR">Tempo de leitura</span><span lang="en">Reading time</span></dt><dd><span lang="pt-BR">De 4 a 7 segundos por foto no computador de teste. No celular ainda falta medir.</span><span lang="en">4 to 7 seconds per photo on the test computer. Phones are still to be measured.</span></dd></div>
+  <div><dt><span lang="pt-BR">Privacidade</span><span lang="en">Privacy</span></dt><dd><span lang="pt-BR">Sem cadastro. A foto fica no aparelho. Se você pedir o tempo pela localização, ela é arredondada para cerca de 11 km e enviada ao <a href="https://open-meteo.com/">Open-Meteo</a>.</span><span lang="en">No sign-up. The photo stays on the device. If you ask for the weather by location, it is rounded to about 11 km and sent to <a href="https://open-meteo.com/">Open-Meteo</a>.</span></dd></div>
+  </dl></details>
 </div></section>
 <section class="parte tinto" id="medidas"><div class="in">
  <h2><span lang="pt-BR">O que já medimos</span><span lang="en">What we have measured</span></h2>
@@ -194,35 +211,22 @@ h3{font-size:1.25rem;font-weight:700;line-height:1.25}
   <div><h3><span lang="pt-BR"><span class="nu">78 de 78</span> preços da carta ligados ao vinho certo</span><span lang="en"><span class="nu">78 of 78</span> wine-list prices matched to the right wine</span></h3><p><span lang="pt-BR">Em 6 fotos simuladas, também usadas para ajustar as regras. Ainda falta medir com cartas de verdade.</span><span lang="en">In 6 simulated photos, also used to tune the rules. Real wine lists are still to be measured.</span></p><svg class="carta" viewBox="0 0 440 214" aria-hidden="true"><g transform="rotate(-1.2 220 107)"><path d="M8 10h424v194H8z" fill="#f3ead3"/><path d="M18 20h404v174H18z" fill="none" stroke="#6b1130" stroke-width="1.5"/><text x="34" y="56" font-family="Fell" font-size="27" fill="#2c0d18">Primitivo</text><path d="M150 49H340" stroke="#a3243f" stroke-width="3.5" stroke-dasharray="9 6" stroke-linecap="round"/><circle cx="348" cy="49" r="4.5" fill="#a3243f"/><text x="406" y="57" font-family="Sho" font-size="28" fill="#6b1130" text-anchor="end">96</text><text x="34" y="95" font-family="Fell" font-size="27" fill="#2c0d18">Malbec</text><path d="M134 88H340" stroke="#a3243f" stroke-width="3.5" stroke-dasharray="9 6" stroke-linecap="round"/><circle cx="348" cy="88" r="4.5" fill="#a3243f"/><text x="406" y="96" font-family="Sho" font-size="28" fill="#6b1130" text-anchor="end">118</text><text x="34" y="134" font-family="Fell" font-size="27" fill="#2c0d18">Pinot Noir</text><path d="M172 127H340" stroke="#a3243f" stroke-width="3.5" stroke-dasharray="9 6" stroke-linecap="round"/><circle cx="348" cy="127" r="4.5" fill="#a3243f"/><text x="406" y="135" font-family="Sho" font-size="28" fill="#6b1130" text-anchor="end">134</text><text x="34" y="173" font-family="Fell" font-size="27" fill="#2c0d18">Sauvignon Blanc</text><path d="M238 166H340" stroke="#a3243f" stroke-width="3.5" stroke-dasharray="9 6" stroke-linecap="round"/><circle cx="348" cy="166" r="4.5" fill="#a3243f"/><text x="406" y="174" font-family="Sho" font-size="28" fill="#6b1130" text-anchor="end">89</text></g></svg></div></div></div>
 </div></section>
 
-<section class="xadrez" id="tecnologia"><div class="toalha"><img class="m" src="anel-tinto.webp" alt="" id="anelt">
- <h2><span lang="pt-BR">O que funciona e o que falta</span><span lang="en">What works and what is missing</span></h2>
- <div class="duas"><div><h3><span lang="pt-BR">Em teste, ainda fechado</span><span lang="en">Being tested, still private</span></h3><ul>
-   <li><span lang="pt-BR"><b>Leitura no aparelho.</b> Rótulo e carta de vinhos, sem mandar a foto para fora.</span><span lang="en"><b>On-device reading.</b> Labels and wine lists, without sending the photo anywhere.</span></li>
-   <li><span lang="pt-BR"><b>Uso sem internet.</b> Cerca de 17 MB na primeira vez, e depois fica guardado no aparelho.</span><span lang="en"><b>Offline use.</b> About 17 MB the first time, then it is kept on the device.</span></li>
-   <li><span lang="pt-BR"><b>Tempo pela localização.</b> Só se você pedir. Ela é arredondada para cerca de 11 km e enviada ao <a href="https://open-meteo.com/">Open-Meteo</a>.</span><span lang="en"><b>Weather from location.</b> Only if you ask. It is rounded to about 11 km and sent to <a href="https://open-meteo.com/">Open-Meteo</a>.</span></li>
-   <li><span lang="pt-BR"><b>Conferência do garçom.</b> O app compara o que foi dito com o que está na garrafa.</span><span lang="en"><b>Checking the waiter.</b> The app compares what was said with what is on the bottle.</span></li>
-</ul></div>
-  <div><h3><span lang="pt-BR">Planejado</span><span lang="en">Planned</span></h3><ul>
-   <li><span lang="pt-BR"><b>Cartas de verdade.</b> Medir em restaurantes, fora das fotos simuladas.</span><span lang="en"><b>Real wine lists.</b> Measuring in restaurants, beyond simulated photos.</span></li>
-   <li><span lang="pt-BR"><b>Celulares diferentes.</b> No computador de teste a leitura leva de 4 a 7 segundos por foto. No celular ainda falta medir.</span><span lang="en"><b>Different phones.</b> On the test computer reading takes 4 to 7 seconds per photo. Phones are still to be measured.</span></li>
-   <li><span lang="pt-BR"><b>Versão em inglês.</b> O aplicativo hoje só fala português.</span><span lang="en"><b>An English version.</b> The app only speaks Portuguese today.</span></li>
-   <li><span lang="pt-BR"><b>Código aberto.</b> Ainda sem data.</span><span lang="en"><b>Open code.</b> No date yet.</span></li>
-</ul></div></div>
- <h3 class="dett"><span lang="pt-BR">Para quem quer os detalhes</span><span lang="en">For those who want the details</span></h3>
- <dl class="det">
-  <div><dt><span lang="pt-BR">Leitura</span><span lang="en">Reading</span></dt><dd><span lang="pt-BR">Modelos abertos <a href="https://github.com/PaddlePaddle/PaddleOCR">PP-OCRv6</a> (PaddleOCR, Apache 2.0), executados no navegador com ONNX Runtime Web. O alfabeto foi cortado de 18.710 para 534 sinais, só os latinos, e os pesos ficaram com 16 bits. Os dois modelos caíram de 31 MB para 11 MB.</span><span lang="en">Open <a href="https://github.com/PaddlePaddle/PaddleOCR">PP-OCRv6</a> models (PaddleOCR, Apache 2.0), run in the browser with ONNX Runtime Web. The alphabet was cut from 18,710 to 534 signs, Latin only, and the weights are stored in 16 bits. The two models went from 31 MB to 11 MB.</span></dd></div>
-  <div><dt><span lang="pt-BR">Linha curva</span><span lang="en">Curved lines</span></dt><dd><span lang="pt-BR">Uma parábola é ajustada pelo centro das letras de cada linha. A imagem é copiada em fatias de 3 pixels, cada uma na altura do arco.</span><span lang="en">A parabola is fitted through the middle of the letters in each line. The image is copied in 3-pixel slices, each at the height of the arc.</span></dd></div>
-  <div><dt><span lang="pt-BR">Rede própria</span><span lang="en">Our own network</span></dt><dd><span lang="pt-BR">1,3 milhão de números em 1,5 MB. Lê pedaços de 3 a 5 letras e estima cor, força, acidez e 11 grupos de comida. Foi treinada do zero com 91.441 vinhos da base aberta <a href="https://doi.org/10.3390/bdcc7010020">X-Wines</a>, com letras trocadas de propósito para aguentar erro de leitura.</span><span lang="en">1.3 million numbers in 1.5 MB. It reads pieces of 3 to 5 letters and estimates colour, body, acidity and 11 food groups. It was trained from scratch on 91,441 wines from the open <a href="https://doi.org/10.3390/bdcc7010020">X-Wines</a> dataset, with letters swapped on purpose so it can cope with reading errors.</span></dd></div>
-  <div><dt><span lang="pt-BR">Decisão</span><span lang="en">Decision</span></dt><dd><span lang="pt-BR">A rede desempata, mas não escreve a resposta. O motivo vem sempre de uma regra.</span><span lang="en">The network breaks ties but never writes the answer. The reason always comes from a rule.</span></dd></div>
-  <div><dt><span lang="pt-BR">Privacidade</span><span lang="en">Privacy</span></dt><dd><span lang="pt-BR">Sem cadastro. A foto fica no aparelho.</span><span lang="en">No sign-up. The photo stays on the device.</span></dd></div>
- </dl>
-</div></section>
+<section class="xadrez" id="roadmap"><div class="corredor"><canvas class="greca" aria-hidden="true"></canvas><div class="in">
+ <h2><span lang="pt-BR">O caminho do Respingo</span><span lang="en">Where Respingo is going</span></h2>
+ <ol class="mesaposta">
+  <li><div class="copo"><canvas data-n="0" aria-hidden="true"></canvas></div><div><p class="est"><span lang="pt-BR">Pronto, em teste</span><span lang="en">Ready, in testing</span></p><h3><span lang="pt-BR">Ler o vinho</span><span lang="en">Read the wine</span></h3><p><span lang="pt-BR">Lê o rótulo ou a carta no próprio celular, mesmo sem internet, e responde pelo tempo e pela comida.</span><span lang="en">Reads the label or the wine list on the phone itself, even offline, and answers based on the weather and the food.</span></p></div></li>
+  <li class=agora><div class="copo"><canvas data-n="1" aria-hidden="true"></canvas></div><div><p class="est"><span lang="pt-BR">Agora</span><span lang="en">Now</span></p><h3><span lang="pt-BR">Provar na mesa</span><span lang="en">Try it at the table</span></h3><p><span lang="pt-BR">Testar com garrafas, cartas e celulares de verdade, e corrigir o que falhar.</span><span lang="en">Test with real bottles, wine lists and phones, and fix what fails.</span></p></div></li>
+  <li><div class="copo"><canvas data-n="2" aria-hidden="true"></canvas></div><div><p class="est"><span lang="pt-BR">A seguir</span><span lang="en">Next</span></p><h3><span lang="pt-BR">Abrir para todos</span><span lang="en">Open to everyone</span></h3><p><span lang="pt-BR">Grátis, sem cadastro e para maiores de 18 anos.</span><span lang="en">Free, no sign-up, for adults aged 18 and over.</span></p></div></li>
+  <li><div class="copo"><canvas data-n="3" aria-hidden="true"></canvas></div><div><p class="est"><span lang="pt-BR">Planejado</span><span lang="en">Planned</span></p><h3><span lang="pt-BR">Aprender mais</span><span lang="en">Learn more</span></h3><p><span lang="pt-BR">Aplicativo em inglês, mais pratos brasileiros, mais vinhos nacionais e a rede treinada de novo com os erros encontrados.</span><span lang="en">The app in English, more Brazilian dishes, more Brazilian wines, and the network retrained on the mistakes we find.</span></p></div></li>
+  <li><div class="copo"><canvas data-n="4" aria-hidden="true"></canvas></div><div><p class="est"><span lang="pt-BR">Depois</span><span lang="en">Later</span></p><h3><span lang="pt-BR">Abrir o código</span><span lang="en">Open the code</span></h3><p><span lang="pt-BR">Qualquer pessoa poderá ver como funciona. Também vamos estudar a comparação de preço com lojas, se houver uma fonte gratuita e confiável.</span><span lang="en">Anyone will be able to see how it works. We will also look into comparing prices with shops, if there is a free and reliable source.</span></p></div></li>
+ </ol>
+</div><canvas class="greca" aria-hidden="true"></canvas></div></section>
 </main>
 <footer class="fim"><img class="m" src="derrame-c.webp" alt="" id="df"><div class="in">
  <h3><span lang="pt-BR">Fontes</span><span lang="en">Sources</span></h3>
  <ul><li><a href="https://www.gov.br/agricultura/pt-br/assuntos/noticias/mapa-atualiza-padroes-de-vinho-uva-e-derivados/INMAPA142018PIQVinhoseDerivados.pdf"><span lang="pt-BR">Ministério da Agricultura, Instrução Normativa 14/2018</span><span lang="en">Brazilian Ministry of Agriculture, Normative Instruction 14/2018 (in Portuguese)</span></a></li>
  <li><a href="https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/543899/1/temperaturavinho.pdf"><span lang="pt-BR">Embrapa, temperatura de serviço do vinho</span><span lang="en">Embrapa, wine serving temperature (in Portuguese)</span></a></li>
- <li><a href="https://doi.org/10.3390/bdcc7010020">de Azambuja, Morais e Filipe, X-Wines, <i>Big Data and Cognitive Computing</i>, 2023</a></li></ul>
+ <li><a href="https://doi.org/10.3390/bdcc7010020"><span>de Azambuja, Morais e Filipe, X-Wines, <i>Big Data and Cognitive Computing</i>, 2023</span></a></li></ul>
  <p class="br"><img src="nair-brinde-p.webp" width="132" height="132" alt=""><span lang="pt-BR">Para maiores de 18 anos. Se beber, não dirija.</span><span lang="en">For adults only. Don’t drink and drive.</span></p>
 </div></footer>
 <script>
@@ -298,6 +302,15 @@ Object.keys(V).forEach((v,i)=>$('rots').insertAdjacentHTML('beforeend',`<button 
 for(const v in CL)bot('climas','c',v,CL[v][0]);for(const v in PR)bot('pratos','p',v,v);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){S[b.dataset.k]=b.dataset.v;mostra()}});
 ponto($('nome'),G.nome,24);$('taca').innerHTML=tacaDeCima('t');
+// taças bordadas do caminho: cheia, sendo servida e à espera
+{const L=23,H=34,topo=7,meia=[6,6,7,7,8,8,8,8,8,7,7,6,5,3],taca=(nivel,jorro)=>{const g=Array.from({length:H},()=>Array(L).fill('.')),c=11,k=nivel==null?'M':'W',p=(x,y,v)=>{if(y>=0&&y<H&&x>=0&&x<L)g[y][x]=v};
+ meia.forEach((m,i)=>{const y=topo+i;if(nivel!=null&&i>=nivel)for(let x=c-m+1;x<c+m;x++)p(x,y,'W');for(let q=Math.min(m,(meia[i+1]??2)+1);q<=m;q++){p(c-q,y,k);p(c+q,y,k)}});if(nivel==null)for(let x=c-5;x<=c+5;x+=2)p(x,topo,k);
+ if(nivel!=null){for(let x=c-meia[nivel]+1;x<c+meia[nivel];x++)p(x,topo+nivel,'P');[2,3,4].forEach(i=>p(c-meia[nivel+i]+2,topo+nivel+i,'P'))}
+ for(let x=c-2;x<=c+2;x++)p(x,topo+meia.length,k);for(let y=topo+meia.length+1;y<H-2;y++)p(c,y,k);for(let x=c-3;x<=c+3;x++)p(x,H-2,k);for(let x=c-7;x<=c+7;x++)p(x,H-1,k);
+ if(jorro){for(let y=0;y<=topo+nivel;y++)p(c+2,y,'W');[[c-1,topo+nivel-2],[c+5,topo+nivel-2],[c-3,topo+nivel-3]].forEach(([x,y])=>p(x,y,'P'))}
+ return g.map(l=>l.join(''))};
+document.querySelectorAll('.copo canvas').forEach(c=>{const n=+c.dataset.n;ponto(c,n===0?taca(3):n===1?taca(7,1):taca(null),12)})}
+{const N=Math.ceil(Math.max(innerWidth,screen.width||0)/7)+9,g=[0,1,2,3,4].map(y=>Array.from({length:N},(_,x)=>{const m=x%8,d=Math.abs(m-4);return d===y?'W':m===4&&y===3?'Y':m===0&&y===1?'O':'.'}).join(''));document.querySelectorAll('.greca').forEach(c=>ponto(c,g,7))}
 document.querySelectorAll('.vinha').forEach(c=>ponto(c,parreira(34*Math.ceil(Math.max(innerWidth,screen.width||0)/130+3)),8));
 document.querySelectorAll('[data-g]').forEach(c=>ponto(c,G[c.dataset.g],12,c.dataset.c||(c.closest('.tinto')?'#fdf3e2':'')));
 ponto($('cem'),Array.from({length:10},(_,y)=>Array.from({length:10},(_,x)=>{const n=y*10+x;return(n<88?'K':n<98?'Y':'P')+'.'}).join('').slice(0,19)).flatMap(l=>[l,'.'.repeat(19)]).slice(0,19),20);document.querySelectorAll('[data-x]').forEach(c=>ponto(c,[c.dataset.x],30));
