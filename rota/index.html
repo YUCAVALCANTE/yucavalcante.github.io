@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qual é o menor caminho pelas 27 capitais? · Yury Cavalcante</title>
+<link rel="canonical" href="https://yucavalcante.com/rota/">
+<meta name="description" content="Desenhe uma viagem por todas as capitais do Brasil e veja o computador desfazer os cruzamentos até chegar perto do menor caminho possível.">
+<meta property="og:title" content="Qual é o menor caminho pelas 27 capitais?">
+<meta property="og:description" content="Desenhe a sua viagem e tente bater os 13.792 km.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23cf2a15'/%3E%3Cpath d='M8 22L14 9l5 11 5-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top">
+  <a class="marca" href="/">Yury Cavalcante</a>
+  <nav>
+    <a href="#desafio">Desafio</a>
+    <a href="#como">Como funciona</a>
+    <a href="https://github.com/YUCAVALCANTE/yucavalcante.github.io/tree/main/rota">Código</a>
+  </nav>
+</header>
+
+<main>
+<h1>Qual é o menor caminho pelas 27 capitais?</h1>
+
+<section class="jogo" id="desafio" aria-label="Desafio">
+  <div class="palco"><canvas id="mapa" role="img" aria-label="Mapa do Brasil com as 27 capitais"></canvas></div>
+  <div class="lado">
+    <p id="pedido">Toque nas capitais na ordem em que você viajaria. Passe por todas uma vez, e a volta ao começo entra na conta.</p>
+    <div aria-live="polite"><p class="numero" id="km"></p><p id="fala"></p></div>
+    <div class="acoes" id="acoes"></div>
+    <ul class="placar" id="placar" hidden></ul>
+    <details><summary>Escolher pela sigla</summary><div class="ufs" id="ufs"></div></details>
+  </div>
+</section>
+
+<section class="como" id="como">
+  <h2>Como o computador faz</h2>
+  <div class="passos">
+    <div><h3>Testar tudo não dá</h3><p>São mais de 200 septilhões de viagens diferentes. Testando um bilhão por segundo, levaria cerca de 6 bilhões de anos.</p></div>
+    <div><h3>Ir sempre à mais perto</h3><p>É rápido e parece esperto. Só que as capitais deixadas para trás cobram caro no fim, com um salto enorme para buscar a última.</p></div>
+    <div><h3>Desfazer nós</h3><p>Quando dois trechos se cruzam, inverter o pedaço entre eles sempre encurta a viagem. O computador repete a melhor troca até nenhuma ajudar.</p></div>
+  </div>
+</section>
+
+<section class="caixa">
+  <div><h2>Melhorar aos poucos pode travar</h2><p id="trava"></p><p>É o mesmo problema de quem entrega encomendas, fura placas de circuito ou planeja a coleta de lixo. Quase sempre, a solução boa e rápida vence a perfeita e demorada.</p></div>
+  <ul id="medidas"></ul>
+</section>
+
+<section class="dados">
+  <h2>De onde vêm os números</h2>
+  <p>As coordenadas são da <a href="https://www.wikidata.org/">Wikidata</a>. A distância é em linha reta, sem estradas nem rotas aéreas, então serve para comparar viagens, não para planejar uma.</p>
+  <p>Que 13.792 km é mesmo o mínimo, provei com programação inteira, um método que descarta todas as alternativas sem visitar cada uma. Para refazer: <code>node rota/experimentos.mjs</code> e <code>python rota/otimo.py</code>.</p>
+</section>
+</main>
+<footer><a href="/#projeto-rota">Voltar aos projetos</a></footer>
+<script type="module" src="pagina.mjs"></script>
+</body>
+</html>

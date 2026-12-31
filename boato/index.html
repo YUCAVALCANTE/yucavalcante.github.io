@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como um boato se espalha? · Yury Cavalcante</title>
+<link rel="canonical" href="https://yucavalcante.com/boato/">
+<meta name="description" content="Escolha cinco pessoas para não repassar um boato e veja se você consegue segurar a cidade. Um jogo sobre redes, contágio e ponto de virada.">
+<meta property="og:title" content="Como um boato se espalha?">
+<meta property="og:description" content="Cinco pessoas podem segurar um boato, se forem as certas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23cf2a15'/%3E%3Cpath d='M9 22L16 10l7 12M16 10v0' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='16' cy='10' r='4' fill='white'/%3E%3Ccircle cx='9' cy='22' r='3' fill='white'/%3E%3Ccircle cx='23' cy='22' r='3' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top">
+  <a class="marca" href="/">Yury Cavalcante</a>
+  <nav>
+    <a href="#jogo">Jogo</a>
+    <a href="#como">Como funciona</a>
+    <a href="https://github.com/YUCAVALCANTE/yucavalcante.github.io/tree/main/boato">Código</a>
+  </nav>
+</header>
+
+<main>
+<h1>Como um boato se espalha?</h1>
+
+<section class="jogo" id="jogo" aria-label="Jogo">
+  <div class="palco"><canvas id="rede" tabindex="0" role="application" aria-label="Rede com 200 pessoas. Use as setas para andar entre elas e Enter para escolher."></canvas></div>
+  <div class="lado">
+    <p id="pedido">Um boato vai sair nesta cidade. Cada círculo é uma pessoa, e cada linha, dois conhecidos. Convença cinco pessoas a não repassar: toque nelas.</p>
+    <div aria-live="polite"><p class="numero" id="numero"></p><p id="fala"></p></div>
+    <label class="regua"><span>Chance de cada um repassar a um conhecido: <b id="oChance"></b></span><input id="chance" type="range" min="5" max="50" step="5" value="25"></label>
+    <div class="acoes" id="acoes"></div>
+    <div id="medias" hidden><p class="nota">Em média, em 3.000 boatos soltos nesta cidade:</p><ul class="placar" id="placar"></ul></div>
+  </div>
+</section>
+
+<section class="como" id="como">
+  <h2>O que acontece aqui</h2>
+  <div class="passos">
+    <div><h3>Uma chance por conhecido</h3><p>Quem acredita conta para os conhecidos uma única vez. Cada um pode acreditar ou não, conforme a chance que você escolheu.</p></div>
+    <div><h3>Existe um ponto de virada</h3><p>Se cada pessoa convence menos de uma, o boato morre sozinho. Se convence mais de uma, ele cresce em ondas. Uma mudança pequena na chance decide qual dos dois acontece.</p></div>
+    <div><h3>Nem todo mundo pesa igual</h3><p>Poucas pessoas conhecem muita gente e ligam bairros distantes. Convencer essas vale muito mais do que convencer qualquer um.</p></div>
+  </div>
+</section>
+
+<section class="caixa">
+  <div><h2>De 25% para 50%, e quase toda a cidade acredita</h2><p id="virada"></p><p id="defesa"></p></div>
+  <ul id="medidas"></ul>
+</section>
+
+<section class="dados">
+  <h2>Isto é uma simulação</h2>
+  <p>A cidade é inventada: 200 pessoas em nove bairros, com cinco conhecidos em média, e dez delas com muitos mais. Não há dados de pessoas reais, e boatos de verdade também dependem do assunto, da emoção e de quem conta.</p>
+  <p>O modelo se chama cascata independente e é parecido com os usados para estudar epidemias. As médias da caixa vermelha vêm de 60 cidades sorteadas, com 200 boatos em cada. Para refazer: <code>node boato/experimentos.mjs</code>.</p>
+</section>
+</main>
+<footer><a href="/#projeto-boato">Voltar aos projetos</a></footer>
+<script type="module" src="pagina.mjs"></script>
+</body>
+</html>

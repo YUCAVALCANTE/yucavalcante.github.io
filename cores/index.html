@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantas cores tem a sua foto? · Yury Cavalcante</title>
+<link rel="canonical" href="https://yucavalcante.com/cores/">
+<meta name="description" content="Escolha uma foto e veja um algoritmo descobrir as cores que resumem a imagem. Tudo acontece no seu navegador, e a foto não é enviada para lugar nenhum.">
+<meta property="og:title" content="Quantas cores tem a sua foto?">
+<meta property="og:description" content="Uma foto tem milhares de cores. Oito já contam quase tudo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23cf2a15'/%3E%3Ccircle cx='11' cy='12' r='4' fill='white'/%3E%3Ccircle cx='21' cy='12' r='4' fill='white' opacity='.7'/%3E%3Ccircle cx='16' cy='21' r='4' fill='white' opacity='.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top">
+  <a class="marca" href="/">Yury Cavalcante</a>
+  <nav>
+    <a href="#foto">A sua foto</a>
+    <a href="#como">Como funciona</a>
+    <a href="https://github.com/YUCAVALCANTE/yucavalcante.github.io/tree/main/cores">Código</a>
+  </nav>
+</header>
+
+<main>
+<h1>Quantas cores tem a sua foto?</h1>
+
+<section class="jogo" id="foto" aria-label="A sua foto">
+  <div class="palco" id="palco">
+    <canvas id="tela" role="img" aria-label="Imagem redesenhada com poucas cores"></canvas>
+    <div class="acoes" id="modos" role="group" aria-label="Como mostrar a imagem"></div>
+  </div>
+  <div class="lado">
+    <div class="acoes"><label class="botao forte envio">Escolher uma foto<input id="arquivo" type="file" accept="image/*"></label><button type="button" id="baixar">Guardar a imagem</button></div>
+    <p class="nota" id="aviso" role="status">A foto não sai do seu aparelho. Você também pode arrastar ou colar uma imagem.</p>
+    <div class="amostras" id="amostras" role="group" aria-label="Pinturas de exemplo"></div>
+    <label class="regua"><span><b id="oK"></b></span><input id="k" type="range" min="2" max="24" step="1" value="8"></label>
+    <div><p class="numero" id="guarda"></p><p id="frase"></p></div>
+    <div id="paleta" class="paleta" role="group" aria-label="Cores encontradas. Toque para copiar o código."></div>
+  </div>
+</section>
+
+<section class="como" id="como">
+  <h2>Como ele escolhe as cores</h2>
+  <div class="explica">
+    <div><canvas id="nuvem" role="img" aria-label="Pontos da imagem espalhados por cor, com os centros dos grupos"></canvas><div class="acoes"><button type="button" class="forte" id="passo">Ver os centros andarem</button><span class="nota" id="volta" aria-live="polite"></span></div></div>
+    <div class="passos">
+      <div><h3>Cada ponto da foto vira um lugar</h3><p>Cores parecidas ficam perto umas das outras. No desenho, o verde fica à esquerda, o vermelho à direita, o azul embaixo e o amarelo em cima.</p></div>
+      <div><h3>Os centros são jogados ali</h3><p>Se você pediu oito cores, entram oito centros. Cada ponto passa a pertencer ao centro mais próximo.</p></div>
+      <div><h3>Cada centro vai para o meio do seu grupo</h3><p>Aí os grupos mudam, e ele repete até quase nada se mexer. As posições finais são as cores que você vê. O nome disso é k-means.</p></div>
+    </div>
+  </div>
+  <p>Ninguém diz ao computador quais são as cores certas. Por isso se chama agrupamento, e não classificação. Falo mais no artigo <a href="https://medium.com/@yucavalcante/quando-n%C3%A3o-existe-resposta-certa-entendendo-clusteriza%C3%A7%C3%A3o-c74002ba4b10">Quando não existe resposta certa</a>.</p>
+</section>
+
+<section class="caixa">
+  <div><h2>Oito cores já contam quase tudo</h2><p>Medi quanto da variação de cor sobra em quatro pinturas. As primeiras cores fazem quase todo o trabalho, e depois cada nova cor acrescenta menos.</p><p>É por isso que não existe um número certo de cores: você escolhe onde o ganho deixa de valer a pena.</p></div>
+  <ul id="medidas"></ul>
+</section>
+
+<section class="dados">
+  <h2>De onde vêm as pinturas</h2>
+  <p>São de domínio público, do acervo aberto do <a href="https://www.clevelandart.org/open-access">Cleveland Museum of Art</a>: <a href="https://www.clevelandart.org/art/1942.647">Turner</a> (1835), <a href="https://www.clevelandart.org/art/1947.209">Van Gogh</a> (1889), <a href="https://www.clevelandart.org/art/1965.233">Church</a> (1860) e <a href="https://www.clevelandart.org/art/1960.81">Monet</a> (c. 1915–26).</p>
+  <p>As contas usam uma cópia de até 160 pontos de lado e o espaço OKLab, em que a distância entre duas cores se parece com a que o olho percebe. Para refazer as medidas: <code>node cores/experimentos.mjs</code>.</p>
+</section>
+</main>
+<footer><a href="/#projeto-cores">Voltar aos projetos</a></footer>
+<script type="module" src="pagina.mjs"></script>
+</body>
+</html>
