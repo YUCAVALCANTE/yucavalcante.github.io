@@ -7,155 +7,38 @@
 <link rel="canonical" href="https://yucavalcante.com/capstone-spacex/">
 <meta name="description" content="O projeto final do IBM Data Science Professional Certificate (prever o pouso do primeiro estágio do Falcon 9), revisto: o que eu fiz em 2024 e o que eu faria hoje.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23030213'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-weight='700' font-size='18' fill='white'%3EY%3C/text%3E%3C/svg%3E">
-<style>
-  /* Mesmos tokens e linguagem visual da página inicial */
-  :root {
-    color-scheme: light;
-    --bg: #ffffff; --band: #f8f8fa; --panel: #ffffff; --fill: #f3f3f5; --ink: #030213; --on-ink: #ffffff; --ink-2: #3f3f4a;
-    --muted: #6b6b7b; --line: rgba(3, 2, 19, .10); --accent-2: #cbced4; --badge: #ececf0; --falha: #d4473f;
-    --shadow: 0 1px 2px rgba(3, 2, 19, .04), 0 8px 24px rgba(3, 2, 19, .05); --focus-ring: 0 0 0 3px rgba(3, 2, 19, .25);
-    --nav-bg: rgba(255, 255, 255, .8);
-    --system: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    --ease-out: cubic-bezier(0, 0, .58, 1);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      color-scheme: dark;
-      --bg: #0b0b10; --band: #121218; --panel: #16161d; --fill: #1f1f28; --ink: #f4f4f6; --on-ink: #0b0b10; --ink-2: #d4d4dc;
-      --muted: #9b9bab; --line: rgba(255, 255, 255, .10); --accent-2: #44444f; --badge: #24242e; --falha: #f0645b;
-      --shadow: none; --focus-ring: 0 0 0 3px rgba(255, 255, 255, .3); --nav-bg: rgba(11, 11, 16, .8);
-    }
-  }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --bg: #0b0b10; --band: #121218; --panel: #16161d; --fill: #1f1f28; --ink: #f4f4f6; --on-ink: #0b0b10; --ink-2: #d4d4dc;
-    --muted: #9b9bab; --line: rgba(255, 255, 255, .10); --accent-2: #44444f; --badge: #24242e; --falha: #f0645b;
-    --shadow: none; --focus-ring: 0 0 0 3px rgba(255, 255, 255, .3); --nav-bg: rgba(11, 11, 16, .8);
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body { background: var(--bg); color: var(--ink); font-family: var(--system); font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-  a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
-  a:hover { text-decoration-color: currentColor; }
-  a:focus-visible, button:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 8px; }
-
-  .top { position: sticky; top: 0; z-index: 10; background: var(--nav-bg); backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px); border-bottom: 1px solid var(--line); }
-  .top .in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; padding: 0 16px; max-width: 1152px; margin: 0 auto; }
-  .brand { font-size: 1.125rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
-  .lang { display: inline-flex; padding: 3px; gap: 2px; border-radius: 9999px; background: var(--fill); }
-  .lang button { appearance: none; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: .8125rem; font-weight: 600; min-width: 36px; min-height: 30px; padding: 0 10px; border-radius: 9999px; cursor: pointer; }
-  .lang button[aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px rgba(3, 2, 19, .12); }
-
-  .band { padding: 72px 16px; }
-  .band.alt { background: var(--band); }
-  .in { max-width: 920px; margin: 0 auto; }
-  .hero { padding: 72px 16px 56px; background: linear-gradient(180deg, var(--bg) 0%, var(--band) 100%); }
-  .kicker { font-size: .8125rem; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 12px; }
-  h1 { font-weight: 500; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.1; letter-spacing: -.03em; margin: 0 0 20px; text-wrap: balance; }
-  .lead { font-size: 1.1875rem; color: var(--ink-2); margin: 0 0 12px; max-width: 760px; text-wrap: pretty; }
-  h2 { font-weight: 500; font-size: clamp(1.625rem, 3.5vw, 2.25rem); letter-spacing: -.02em; line-height: 1.2; margin: 0 0 12px; }
-  h3 { font-size: 1.1875rem; font-weight: 600; margin: 0 0 8px; letter-spacing: -.01em; }
-  p { margin: 0 0 14px; color: var(--ink-2); }
-  .sub { color: var(--muted); font-size: 1.0625rem; margin-bottom: 32px; }
-
-  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; }
-  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); }
-  .stat b { display: block; font-size: 1.5rem; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; }
-  .stat span { font-size: .8125rem; color: var(--muted); line-height: 1.35; display: block; margin-top: 4px; }
-
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .steps li { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); }
-  .steps b { display: block; font-weight: 600; margin-bottom: 4px; }
-  .steps span { font-size: .875rem; color: var(--muted); }
-
-  .slides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
-  figure { margin: 0; }
-  .slides figure { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
-  .slides img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #f2f3f7; }
-  figcaption { font-size: .8125rem; color: var(--muted); padding: 10px 14px 12px; line-height: 1.4; }
-
-  .ponto { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; padding: 32px 0; border-top: 1px solid var(--line); }
-  .ponto:first-of-type { border-top: 0; padding-top: 8px; }
-  .num { width: 36px; height: 36px; border-radius: 9999px; background: var(--ink); color: var(--on-ink); display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: .9375rem; }
-  .grafico { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-top: 16px; box-shadow: var(--shadow); }
-  .grafico-titulo { font-size: .875rem; font-weight: 600; margin: 0 0 4px; color: var(--ink); }
-  .grafico-sub { font-size: .8125rem; color: var(--muted); margin: 0 0 12px; }
-  .grafico svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .grafico svg text { font-family: var(--system); font-size: 11px; fill: var(--muted); }
-  .grafico svg .forte { fill: var(--ink); font-weight: 600; }
-  .legenda { display: flex; flex-wrap: wrap; gap: 16px; font-size: .8125rem; color: var(--muted); margin-top: 10px; padding: 0; list-style: none; }
-  .legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
-  .callouts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
-  .callouts .stat b { font-size: 1.375rem; }
-
-  pre { background: var(--fill); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-size: .875rem; line-height: 1.5; margin: 0 0 14px; }
-  code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .9em; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 8px; font-size: .9375rem; font-weight: 600; text-decoration: none; background: var(--panel); color: var(--ink); border: 1px solid var(--line); }
-  .btn.primary { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
-  .btn:hover { opacity: .88; }
-  .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-  .foot { border-top: 1px solid var(--line); padding: 32px 16px; background: var(--band); font-size: .8125rem; color: var(--muted); text-align: center; }
-  .foot p { color: var(--muted); margin: 0 auto; max-width: 720px; }
-
-  @media (max-width: 760px) {
-    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .steps, .slides, .callouts { grid-template-columns: 1fr; }
-    .ponto { grid-template-columns: 1fr; gap: 10px; }
-    .band { padding-block: 56px; }
-  }
-</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style id="tema-editorial">
-  /* Estética editorial de yucavalcante.com: papel, tinta e um único vermelho */
-  :root, :root:not([data-theme="light"]) { color-scheme: light; --bg: #f1ede4; --band: #ebe6da; --panel: #f7f4ed; --fill: #e6e0d2; --ink: #151515; --on-ink: #f7f4ed; --ink-2: #2f2e2a; --muted: #66635c; --line: rgba(21,21,21,.14); --accent: #cf2a15; --accent-2: #d6cfbf; --badge: transparent; --falha: #cf2a15; --shadow: none; --nav-bg: color-mix(in srgb, #f1ede4 90%, transparent); --system: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
-  @media (prefers-color-scheme: dark) { :root, :root:not([data-theme="light"]) { color-scheme: dark; --bg: #161513; --band: #1c1b18; --panel: #201f1b; --fill: #2a2924; --ink: #f1ede4; --on-ink: #201f1b; --ink-2: #dcd7cc; --muted: #a39e93; --line: rgba(241,237,228,.14); --accent: #e0432a; --accent-2: #3a3833; --badge: transparent; --falha: #e0432a; --shadow: none; --nav-bg: color-mix(in srgb, #161513 90%, transparent); --system: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; } }
-  :root[data-theme="dark"] { color-scheme: dark; --bg: #161513; --band: #1c1b18; --panel: #201f1b; --fill: #2a2924; --ink: #f1ede4; --on-ink: #201f1b; --ink-2: #dcd7cc; --muted: #a39e93; --line: rgba(241,237,228,.14); --accent: #e0432a; --accent-2: #3a3833; --badge: transparent; --falha: #e0432a; --shadow: none; --nav-bg: color-mix(in srgb, #161513 90%, transparent); --system: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
-
-  body { font-family: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-  h1, h2 { letter-spacing: -.03em; font-weight: 700; }
-  ::selection { background: rgba(207, 42, 21, .22); }
-  body::after { content: "Keep moving forward."; display: block; clear: both; text-align: center; padding: 48px 16px 56px; font-weight: 700; font-size: 1.1rem; letter-spacing: -.01em; color: #cf2a15; }
-
-  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700 !important; letter-spacing: -.02em; }
-  .brand::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
-  .btn { border-radius: 999px !important; border: 1.5px solid var(--ink) !important; background: transparent !important; }
-  .btn:hover { background: var(--ink) !important; color: var(--on-ink) !important; }
-  .btn.primary { background: var(--accent) !important; border-color: var(--accent) !important; color: #fff !important; }
-  .lang { background: transparent !important; border: 1px solid var(--line); }
-  .lang button[aria-pressed="true"] { background: var(--ink) !important; color: var(--on-ink) !important; box-shadow: none !important; }
-  .card, .panel, .bloco, .stat, figure, .viz, table { border-radius: 4px !important; box-shadow: none !important; }
-  .tags li, .status, .chips li { background: transparent !important; border: 1px solid var(--line); }
-</style>
+<link rel="stylesheet" href="/academico/cartaz.css?v=1">
 <script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body>
+<p class="palavra" aria-hidden="true">Falcon 9</p>
+<div class="wrap">
 
-<header class="top">
-  <div class="in">
+<nav class="top">
     <a class="brand" href="/#academico">← Yury Cavalcante</a>
     <div class="lang" role="group" aria-label="Idioma">
       <button type="button" data-lang="pt" aria-pressed="true" lang="pt-BR">PT</button>
       <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
     </div>
-  </div>
-</header>
+</nav>
 
 <main>
-<section class="hero">
-  <div class="in">
-    <p class="kicker">Trabalho acadêmico · IBM Data Science Professional Certificate</p>
-    <h1>Pouso do Falcon 9: o capstone da IBM, revisitado</h1>
-    <p class="lead">Em janeiro de 2024 concluí o projeto final da formação em ciência de dados da IBM. A pergunta era prever se o primeiro estágio do Falcon 9 voltaria inteiro depois do lançamento.</p>
-    <p class="lead">Gostei bastante de fazer esse projeto, porque ele passa por todas as etapas: coleta de dados numa API, raspagem de página, SQL, mapas, dashboard e modelos. Abaixo está o que eu fiz na época e, com o mesmo conjunto de dados, o que eu faria diferente hoje.</p>
-  </div>
-</section>
+<header class="cartaz">
+    <h1>Pouso do Falcon 9: o capstone da IBM, revisitado</h1>
+    <ul class="ficha">
+      <li>Trabalho acadêmico</li>
+      <li>IBM Data Science Professional Certificate</li>
+      <li>90 voos, 2010 a 2020</li>
+    </ul>
+    <p class="lede">Em janeiro de 2024 concluí o projeto final da formação em ciência de dados da IBM. A pergunta era prever se o primeiro estágio do Falcon 9 voltaria inteiro depois do lançamento.</p>
+    <p class="lede">Gostei bastante de fazer esse projeto, porque ele passa por todas as etapas: coleta de dados numa API, raspagem de página, SQL, mapas, dashboard e modelos. Abaixo está o que eu fiz na época e, com o mesmo conjunto de dados, o que eu faria diferente hoje.</p>
+    <figure class="arte"><!-- arte --><svg viewBox="0 0 1080 560" aria-hidden="true" focusable="false"><g fill="none" stroke="var(--accent)"><path d="M520.2 560A19.8 19.8 0 0 1 559.8 560" stroke-width=".7"/><path d="M514.4 560A25.6 25.6 0 0 1 565.6 560" stroke-width=".7"/><path d="M508.6 560A31.4 31.4 0 0 1 571.4 560" stroke-width=".7"/><path d="M502.8 560A37.2 37.2 0 0 1 577.2 560" stroke-width="4.1" stroke="var(--text)"/><path d="M497.0 560A43.0 43.0 0 0 1 583.0 560" stroke-width=".7"/><path d="M491.2 560A48.8 48.8 0 0 1 588.8 560" stroke-width=".7"/><path d="M485.4 560A54.6 54.6 0 0 1 594.6 560" stroke-width="4.1"/><path d="M479.6 560A60.4 60.4 0 0 1 600.4 560" stroke-width="4.1"/><path d="M473.8 560A66.2 66.2 0 0 1 606.2 560" stroke-width=".7"/><path d="M468.0 560A72.0 72.0 0 0 1 612.0 560" stroke-width=".7"/><path d="M462.2 560A77.8 77.8 0 0 1 617.8 560" stroke-width="4.1" stroke="var(--text)"/><path d="M456.4 560A83.6 83.6 0 0 1 623.6 560" stroke-width="4.1" stroke="var(--text)"/><path d="M450.6 560A89.4 89.4 0 0 1 629.4 560" stroke-width="4.1"/><path d="M444.8 560A95.2 95.2 0 0 1 635.2 560" stroke-width="4.1" stroke="var(--text)"/><path d="M439.0 560A101.0 101.0 0 0 1 641.0 560" stroke-width=".7"/><path d="M433.2 560A106.8 106.8 0 0 1 646.8 560" stroke-width=".7"/><path d="M427.4 560A112.6 112.6 0 0 1 652.6 560" stroke-width="4.1"/><path d="M421.6 560A118.4 118.4 0 0 1 658.4 560" stroke-width="4.1" stroke="var(--text)"/><path d="M415.8 560A124.2 124.2 0 0 1 664.2 560" stroke-width="4.1" stroke="var(--text)"/><path d="M410.0 560A130.0 130.0 0 0 1 670.0 560" stroke-width="4.1"/><path d="M404.2 560A135.8 135.8 0 0 1 675.8 560" stroke-width="4.1"/><path d="M398.4 560A141.6 141.6 0 0 1 681.6 560" stroke-width="4.1"/><path d="M392.6 560A147.4 147.4 0 0 1 687.4 560" stroke-width="4.1"/><path d="M386.8 560A153.2 153.2 0 0 1 693.2 560" stroke-width="4.1"/><path d="M381.0 560A159.0 159.0 0 0 1 699.0 560" stroke-width=".7"/><path d="M375.2 560A164.8 164.8 0 0 1 704.8 560" stroke-width="4.1"/><path d="M369.4 560A170.6 170.6 0 0 1 710.6 560" stroke-width="4.1"/><path d="M363.6 560A176.4 176.4 0 0 1 716.4 560" stroke-width=".7"/><path d="M357.8 560A182.2 182.2 0 0 1 722.2 560" stroke-width="4.1"/><path d="M352.0 560A188.0 188.0 0 0 1 728.0 560" stroke-width="4.1"/><path d="M346.2 560A193.8 193.8 0 0 1 733.8 560" stroke-width=".7"/><path d="M340.4 560A199.6 199.6 0 0 1 739.6 560" stroke-width="4.1"/><path d="M334.6 560A205.4 205.4 0 0 1 745.4 560" stroke-width="4.1"/><path d="M328.8 560A211.2 211.2 0 0 1 751.2 560" stroke-width="4.1"/><path d="M323.0 560A217.0 217.0 0 0 1 757.0 560" stroke-width=".7"/><path d="M317.2 560A222.8 222.8 0 0 1 762.8 560" stroke-width="4.1"/><path d="M311.4 560A228.6 228.6 0 0 1 768.6 560" stroke-width="4.1"/><path d="M305.6 560A234.4 234.4 0 0 1 774.4 560" stroke-width="4.1"/><path d="M299.8 560A240.2 240.2 0 0 1 780.2 560" stroke-width="4.1"/><path d="M294.0 560A246.0 246.0 0 0 1 786.0 560" stroke-width="4.1"/><path d="M288.2 560A251.8 251.8 0 0 1 791.8 560" stroke-width="4.1"/><path d="M282.4 560A257.6 257.6 0 0 1 797.6 560" stroke-width="4.1"/><path d="M276.6 560A263.4 263.4 0 0 1 803.4 560" stroke-width="4.1"/><path d="M270.8 560A269.2 269.2 0 0 1 809.2 560" stroke-width="4.1"/><path d="M265.0 560A275.0 275.0 0 0 1 815.0 560" stroke-width="4.1"/><path d="M259.2 560A280.8 280.8 0 0 1 820.8 560" stroke-width=".7"/><path d="M253.4 560A286.6 286.6 0 0 1 826.6 560" stroke-width=".7"/><path d="M247.6 560A292.4 292.4 0 0 1 832.4 560" stroke-width=".7"/><path d="M241.8 560A298.2 298.2 0 0 1 838.2 560" stroke-width="4.1"/><path d="M236.0 560A304.0 304.0 0 0 1 844.0 560" stroke-width="4.1"/><path d="M230.2 560A309.8 309.8 0 0 1 849.8 560" stroke-width=".7"/><path d="M224.4 560A315.6 315.6 0 0 1 855.6 560" stroke-width=".7"/><path d="M218.6 560A321.4 321.4 0 0 1 861.4 560" stroke-width="4.1"/><path d="M212.8 560A327.2 327.2 0 0 1 867.2 560" stroke-width="4.1"/><path d="M207.0 560A333.0 333.0 0 0 1 873.0 560" stroke-width="4.1"/><path d="M201.2 560A338.8 338.8 0 0 1 878.8 560" stroke-width="4.1"/><path d="M195.4 560A344.6 344.6 0 0 1 884.6 560" stroke-width="4.1"/><path d="M189.6 560A350.4 350.4 0 0 1 890.4 560" stroke-width="4.1"/><path d="M183.8 560A356.2 356.2 0 0 1 896.2 560" stroke-width="4.1"/><path d="M178.0 560A362.0 362.0 0 0 1 902.0 560" stroke-width="4.1" stroke="var(--text)"/><path d="M172.2 560A367.8 367.8 0 0 1 907.8 560" stroke-width=".7"/><path d="M166.4 560A373.6 373.6 0 0 1 913.6 560" stroke-width="4.1"/><path d="M160.6 560A379.4 379.4 0 0 1 919.4 560" stroke-width="4.1"/><path d="M154.8 560A385.2 385.2 0 0 1 925.2 560" stroke-width="4.1"/><path d="M149.0 560A391.0 391.0 0 0 1 931.0 560" stroke-width="4.1"/><path d="M143.2 560A396.8 396.8 0 0 1 936.8 560" stroke-width="4.1"/><path d="M137.4 560A402.6 402.6 0 0 1 942.6 560" stroke-width="4.1"/><path d="M131.6 560A408.4 408.4 0 0 1 948.4 560" stroke-width=".7"/><path d="M125.8 560A414.2 414.2 0 0 1 954.2 560" stroke-width="4.1"/><path d="M120.0 560A420.0 420.0 0 0 1 960.0 560" stroke-width="4.1"/><path d="M114.2 560A425.8 425.8 0 0 1 965.8 560" stroke-width="4.1"/><path d="M108.4 560A431.6 431.6 0 0 1 971.6 560" stroke-width="4.1"/><path d="M102.6 560A437.4 437.4 0 0 1 977.4 560" stroke-width=".7"/><path d="M96.8 560A443.2 443.2 0 0 1 983.2 560" stroke-width="4.1"/><path d="M91.0 560A449.0 449.0 0 0 1 989.0 560" stroke-width="4.1" stroke="var(--text)"/><path d="M85.2 560A454.8 454.8 0 0 1 994.8 560" stroke-width="4.1"/><path d="M79.4 560A460.6 460.6 0 0 1 1000.6 560" stroke-width="4.1" stroke="var(--text)"/><path d="M73.6 560A466.4 466.4 0 0 1 1006.4 560" stroke-width="4.1"/><path d="M67.8 560A472.2 472.2 0 0 1 1012.2 560" stroke-width="4.1"/><path d="M62.0 560A478.0 478.0 0 0 1 1018.0 560" stroke-width="4.1"/><path d="M56.2 560A483.8 483.8 0 0 1 1023.8 560" stroke-width="4.1"/><path d="M50.4 560A489.6 489.6 0 0 1 1029.6 560" stroke-width="4.1"/><path d="M44.6 560A495.4 495.4 0 0 1 1035.4 560" stroke-width="4.1"/><path d="M38.8 560A501.2 501.2 0 0 1 1041.2 560" stroke-width="4.1"/><path d="M33.0 560A507.0 507.0 0 0 1 1047.0 560" stroke-width="4.1"/><path d="M27.2 560A512.8 512.8 0 0 1 1052.8 560" stroke-width="4.1"/><path d="M21.4 560A518.6 518.6 0 0 1 1058.6 560" stroke-width="4.1"/><path d="M15.6 560A524.4 524.4 0 0 1 1064.4 560" stroke-width="4.1"/><path d="M9.8 560A530.2 530.2 0 0 1 1070.2 560" stroke-width="4.1"/><path d="M4.0 560A536.0 536.0 0 0 1 1076.0 560" stroke-width="4.1"/></g></svg><!-- /arte --><figcaption>Cada anel é um voo, do 1º, no centro, ao 90º. Em vermelho, os que pousaram. Os 9 anéis de outra cor tentaram e falharam. Fio fino: sem tentativa.</figcaption></figure>
+</header>
 
-<section class="band" aria-labelledby="pergunta">
-  <div class="in">
+<section class="secao" aria-labelledby="pergunta">
     <h2 id="pergunta">A pergunta</h2>
     <p>A SpaceX anunciava lançamentos do Falcon 9 por US$ 62 milhões, enquanto outros fornecedores cobravam a partir de US$ 165 milhões. Grande parte da diferença vem de reaproveitar o primeiro estágio do foguete. Saber se ele vai pousar ajuda a estimar o custo de um lançamento, informação útil para uma empresa que queira concorrer com a SpaceX.</p>
     <div class="stats">
@@ -164,11 +47,9 @@
       <div class="stat"><b>4</b><span>modelos comparados com GridSearch</span></div>
       <div class="stat"><b>83,3%</b><span>de acerto da árvore de decisão no teste</span></div>
     </div>
-  </div>
 </section>
 
-<section class="band alt" aria-labelledby="em2024">
-  <div class="in">
+<section class="secao" aria-labelledby="em2024">
     <h2 id="em2024">O que eu fiz em 2024</h2>
     <p class="sub">O roteiro do curso, do dado bruto à apresentação.</p>
     <ul class="steps">
@@ -185,11 +66,9 @@
       <figure><img src="slides/dashboard.jpg" width="1200" height="675" loading="lazy" alt="Slide com o gráfico de pizza do dashboard em Plotly Dash"><figcaption>Dashboard em Plotly Dash: pousos por base de lançamento.</figcaption></figure>
       <figure><img src="slides/matriz-confusao.jpg" width="1200" height="675" loading="lazy" alt="Slide com a matriz de confusão da árvore de decisão: 83,3% de acerto no teste"><figcaption>O resultado: árvore de decisão, 83,3% de acerto em 18 voos de teste.</figcaption></figure>
     </div>
-  </div>
 </section>
 
-<section class="band" aria-labelledby="hoje">
-  <div class="in">
+<section class="secao" aria-labelledby="hoje">
     <h2 id="hoje">O que eu faria hoje</h2>
     <p class="sub">Mesmos dados, outras perguntas. Refiz a avaliação com o código abaixo; os números desta seção saem dele.</p>
 
@@ -253,11 +132,9 @@
         <p>Os dados do curso terminam em novembro de 2020. Hoje eu coletaria de novo os lançamentos mais recentes para ver se a conclusão se mantém num período em que pousar virou rotina. E trocaria os mais de 40 slides por uma página como esta: uma pergunta, dois gráficos e uma recomendação.</p>
       </div>
     </div>
-  </div>
 </section>
 
-<section class="band alt" aria-labelledby="codigo">
-  <div class="in">
+<section class="secao" aria-labelledby="codigo">
     <h2 id="codigo">O código</h2>
     <p>A reanálise é um único script em Python (pandas e scikit-learn) que lê os dados do curso e grava os números usados nos gráficos desta página.</p>
     <pre><code>python capstone-spacex/analise/revisitar.py</code></pre>
@@ -265,24 +142,27 @@
       <a class="btn primary" href="https://github.com/YUCAVALCANTE/yucavalcante.github.io/blob/main/capstone-spacex/analise/revisitar.py">Ver o código</a>
       <a class="btn" href="https://www.credly.com/badges/0d1c51f7-f064-40f0-8beb-26caae4442e2">Badge do capstone no Credly</a>
     </div>
-  </div>
 </section>
 </main>
 
-<footer class="foot">
+<footer>
   <p>Dados do curso Applied Data Science Capstone (IBM / Coursera), coletados da API pública da SpaceX. <a href="/">Voltar ao portfólio</a></p>
 </footer>
+</div>
 
 <script>
   // Textos desta página em inglês (lidos por /i18n.js)
   window.I18N_META_EN = { title: 'Falcon 9 landing, revisited · Yury Cavalcante', desc: 'The IBM Data Science Professional Certificate capstone (predicting whether the Falcon 9 first stage lands), revisited: what I did in 2024 and what I would do today.' };
   window.I18N_EXTRA = {
     'Trabalho acadêmico · IBM Data Science Professional Certificate': 'Academic work · IBM Data Science Professional Certificate',
-    'Pouso do Falcon 9: o capstone da IBM, revisitado': 'Falcon 9 landing: the IBM capstone, revisited',
+    'Pouso do Falcon 9: o capstone da IBM, revisitado': 'Falcon 9 landing: the IBM capstone, revisited',
     'Em janeiro de 2024 concluí o projeto final da formação em ciência de dados da IBM. A pergunta era prever se o primeiro estágio do Falcon 9 voltaria inteiro depois do lançamento.':
       "In January 2024 I completed the final project of IBM's data science program. The question was whether the Falcon 9 first stage would come back in one piece after launch.",
     'Gostei bastante de fazer esse projeto, porque ele passa por todas as etapas: coleta de dados numa API, raspagem de página, SQL, mapas, dashboard e modelos. Abaixo está o que eu fiz na época e, com o mesmo conjunto de dados, o que eu faria diferente hoje.':
       'I really enjoyed this project because it goes through every step: pulling data from an API, scraping a web page, SQL, maps, a dashboard and models. Below is what I did back then and, with the same dataset, what I would do differently today.',
+    'Trabalho acadêmico': 'Academic work',
+    '90 voos, 2010 a 2020': '90 flights, 2010 to 2020',
+    'Cada anel é um voo, do 1º, no centro, ao 90º. Em vermelho, os que pousaram. Os 9 anéis de outra cor tentaram e falharam. Fio fino: sem tentativa.': 'Each ring is a flight, from the 1st, at the center, to the 90th. In red, the ones that landed. The 9 rings in another color tried and failed. Thin line: no attempt.',
     'A pergunta': 'The question',
     'A SpaceX anunciava lançamentos do Falcon 9 por US$ 62 milhões, enquanto outros fornecedores cobravam a partir de US$ 165 milhões. Grande parte da diferença vem de reaproveitar o primeiro estágio do foguete. Saber se ele vai pousar ajuda a estimar o custo de um lançamento, informação útil para uma empresa que queira concorrer com a SpaceX.':
       "SpaceX advertised Falcon 9 launches at US$ 62 million, while other providers charged upward of US$ 165 million. Much of the gap comes from reusing the rocket's first stage. Knowing whether it will land helps estimate the cost of a launch, which is useful for a company that wants to bid against SpaceX.",
