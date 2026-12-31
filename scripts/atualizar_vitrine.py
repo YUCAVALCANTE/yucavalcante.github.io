@@ -51,6 +51,12 @@ def gasolina() -> list[dict]:
     return sorted(linhas, key=lambda x: -x["distancia"])
 
 
+def testeab() -> list[dict]:
+    """Falsos vencedores por número de olhadas (teste-ab/resultados.json, gerado por experimentos.mjs)."""
+    r = json.loads((SITE / "teste-ab" / "resultados.json").read_text(encoding="utf-8"))
+    return [x for x in r["olhadas"] if x["olhadas"] in (1, 5, 20, 100)]
+
+
 def voos() -> list[dict]:
     decis = json.loads((SITE / "voos" / "dados" / "modelo_decis.json").read_text(encoding="utf-8"))
     return [{"decil": d["decil"], "taxa": d["taxa_real"]} for d in decis if d["cenario"] == "Planejamento"]
@@ -127,7 +133,7 @@ def atualizacao() -> dict:
 def main() -> None:
     saida = SITE / "dados" / "vitrine.json"
     saida.parent.mkdir(exist_ok=True)
-    dados = {"rede": rede(), "gasolina": gasolina(), "voos": voos(), "comex": comex(), "aeroportos": aeroportos(), "revoada": revoada(), "geneticos": geneticos(), "llm": llm(), "rag": rag(),
+    dados = {"rede": rede(), "gasolina": gasolina(), "testeab": testeab(), "voos": voos(), "comex": comex(), "aeroportos": aeroportos(), "revoada": revoada(), "geneticos": geneticos(), "llm": llm(), "rag": rag(),
              "atualizacao": atualizacao()}
     saida.write_text(json.dumps(dados, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(json.dumps(dados["aeroportos"], ensure_ascii=False))
