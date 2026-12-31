@@ -110,6 +110,21 @@
       },
     }),
 
+    streaming: (d) => ({
+      legenda: () => L('100 filmes de quem aceita sempre a primeira sugestão. Cheio: repete alguém do elenco, da direção, do roteiro ou a série.', '100 movies seen by someone who always takes the first suggestion. Filled: a returning actor, director, writer or series.'),
+      opcoes: () => [L('Sem surpresa', 'No surprise'), L('Pouca', 'A little'), L('Média', 'Some'), L('Muita', 'A lot')].slice(0, d.length),
+      de: d.length - 1, ate: 0,
+      ver: (i) => {
+        const n = Math.round(d[i].repete * 100);
+        return {
+          n: L(`${n} em 100`, `${n} in 100`), d: cem(n),
+          s: i === 0 ? L('sugestões trazem de volta alguém que você já viu. É assim que a bolha se fecha.', 'suggestions bring back someone you have already seen. That is how the bubble closes.')
+            : i === d.length - 1 ? L('quando o sistema é obrigado a variar. Em troca, ele se afasta do que você disse gostar.', 'when the system is forced to vary. But it strays further from what you said you like.')
+              : L('quando o sistema é empurrado a variar.', 'when the system is nudged to vary.'),
+        };
+      },
+    }),
+
     voos: (d) => ({
       legenda: () => L('Cada círculo é um voo. Cheio: chegou com mais de 15 minutos de atraso.', 'Each circle is a flight. Filled: it arrived more than 15 minutes late.'),
       faixa: { rotulo: (i) => L(`Risco previsto pelo modelo: faixa ${i + 1} de ${d.length}`, `Risk predicted by the model: band ${i + 1} of ${d.length}`), min: 0, max: d.length - 1 },

@@ -1,0 +1,29 @@
+{
+ "filmes": 1379,
+ "ligacoes": 5817,
+ "inicios": 100,
+ "passos": 10,
+ "niveis": [
+  {
+   "surpresa": 0,
+   "repete": 0.705,
+   "diferentes": 578
+  },
+  {
+   "surpresa": 0.4,
+   "repete": 0.428,
+   "diferentes": 509
+  },
+  {
+   "surpresa": 0.7,
+   "repete": 0.144,
+   "diferentes": 378
+  },
+  {
+   "surpresa": 0.9,
+   "repete": 0.007,
+   "diferentes": 304
+  }
+ ],
+ "sorteio": 0.156
+}

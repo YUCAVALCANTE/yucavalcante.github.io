@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Por que o streaming parece te conhecer? · Yury Cavalcante</title>
+<link rel="canonical" href="https://yucavalcante.com/streaming/">
+<meta name="description" content="Escolha filmes de que você gosta e veja um recomendador trabalhar: o que ele sugere, por que sugere e como ele fecha uma bolha em volta de você.">
+<meta property="og:title" content="Por que o streaming parece te conhecer?">
+<meta property="og:description" content="Escolha alguns filmes e veja o motivo de cada sugestão.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23cf2a15'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top">
+  <a class="marca" href="/">Yury Cavalcante</a>
+  <nav>
+    <a href="#recomendador">Recomendador</a>
+    <a href="#como">Como funciona</a>
+    <a href="#bolha">A bolha</a>
+    <a href="https://github.com/YUCAVALCANTE/yucavalcante.github.io/tree/main/streaming">Código</a>
+  </nav>
+</header>
+
+<main>
+<h1>Por que o streaming parece te conhecer?</h1>
+
+<section id="recomendador" aria-label="Recomendador">
+  <div class="escolha">
+    <label for="busca">Diga um filme de que você gosta</label>
+    <div class="campo"><input id="busca" type="search" autocomplete="off" placeholder="Título do filme" aria-controls="achados"><ul id="achados" hidden></ul></div>
+    <p class="dica" id="dica">ou comece por um destes:</p>
+    <div class="fichas" id="ideias"></div>
+    <div class="fichas notas" id="notas" aria-label="Suas notas"></div>
+    <button type="button" class="claro" id="limpar" hidden>Começar de novo</button>
+  </div>
+  <div class="orbita">
+    <canvas id="mapa" role="img" aria-label="Filmes mais próximos do seu gosto"></canvas>
+    <p class="nota">Você está no centro. Cada círculo é um filme, e quanto mais perto, mais ele combina com o seu gosto. Os numerados são as sugestões.</p>
+  </div>
+  <div class="lista">
+    <h2>Sugestões para você</h2>
+    <ol id="sugestoes" aria-live="polite"></ol>
+  </div>
+  <div class="perfil">
+    <h2>O que ele acha que sabe de você</h2>
+    <div id="perfil"></div>
+    <label for="surpresa"><span>Surpresa: <b id="oSurpresa"></b></span><input id="surpresa" type="range" min="0" max="3" step="1" value="0"></label>
+    <p class="nota">Com mais surpresa, ele evita repetir gente e séries que você já viu ou que já estão na lista.</p>
+  </div>
+</section>
+
+<section id="como">
+  <h2>Como funciona</h2>
+  <div class="passos">
+    <div><h3>Cada filme vira uma ficha</h3><p>Gênero, direção, elenco, tema, país e época. São <span id="nLig"></span> ligações entre <span id="nFil"></span> filmes.</p></div>
+    <div><h3>O raro vale mais</h3><p>Dividir “drama” diz pouco, porque quase todo mundo divide. Dividir a mesma diretora diz muito. Por isso cada ligação pesa conforme é rara.</p></div>
+    <div><h3>O seu gosto é uma soma</h3><p>Ele junta as fichas do que você curtiu, desconta parte do que rejeitou e procura os filmes mais parecidos com o resultado.</p></div>
+    <div><h3>O streaming vai além</h3><p>Ele também usa o que outras pessoas assistiram: quem viu este viu aquele. Aqui não há dados de ninguém, só fichas de filmes. O que você escolhe não sai do navegador.</p></div>
+  </div>
+  <p class="fim">Falo mais sobre recomendação no artigo <a href="https://medium.com/@yucavalcante/por-que-a-netflix-parece-te-conhecer-sistemas-de-recomenda%C3%A7%C3%A3o-por-dentro-65656b04c51c">Por que a Netflix parece te conhecer?</a></p>
+</section>
+
+<section id="bolha">
+  <div class="caixa">
+    <div><h2 id="bTitulo"></h2><p id="bTexto"></p><p id="bTexto2"></p></div>
+    <div><div class="cem" id="cem" role="img"></div><p class="resultado"><b id="bN"></b> <span id="bS"></span></p><div class="chips" id="bChips" role="group" aria-label="Nível de surpresa"></div></div>
+  </div>
+</section>
+
+<section class="dados">
+  <h2>De onde vêm os filmes</h2>
+  <p>Da <a href="https://www.wikidata.org/">Wikidata</a>, que é de uso livre. Entram os filmes com página em pelo menos 48 idiomas da Wikipédia e os brasileiros com pelo menos 7. As fichas são feitas por voluntários, então há falhas e gêneros estranhos, e uma sugestão ruim às vezes é só uma ficha incompleta.</p>
+  <p>Não tenho como dizer se ele acerta o seu gosto, porque isso exigiria notas de pessoas reais. O que dá para medir é como ele se comporta, e é o que está na caixa vermelha. Para refazer: <code>node streaming/experimentos.mjs</code>.</p>
+</section>
+</main>
+<footer><a href="/#projeto-streaming">Voltar aos projetos</a></footer>
+<script type="module" src="pagina.mjs"></script>
+</body>
+</html>

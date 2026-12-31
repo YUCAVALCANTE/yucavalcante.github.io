@@ -57,6 +57,11 @@ def testeab() -> list[dict]:
     return [x for x in r["olhadas"] if x["olhadas"] in (1, 5, 20, 100)]
 
 
+def streaming() -> list[dict]:
+    """Sugestões que repetem gente ou série já vista, por nível de surpresa (streaming/resultados.json)."""
+    return json.loads((SITE / "streaming" / "resultados.json").read_text(encoding="utf-8"))["niveis"]
+
+
 def voos() -> list[dict]:
     decis = json.loads((SITE / "voos" / "dados" / "modelo_decis.json").read_text(encoding="utf-8"))
     return [{"decil": d["decil"], "taxa": d["taxa_real"]} for d in decis if d["cenario"] == "Planejamento"]
@@ -133,7 +138,7 @@ def atualizacao() -> dict:
 def main() -> None:
     saida = SITE / "dados" / "vitrine.json"
     saida.parent.mkdir(exist_ok=True)
-    dados = {"rede": rede(), "gasolina": gasolina(), "testeab": testeab(), "voos": voos(), "comex": comex(), "aeroportos": aeroportos(), "revoada": revoada(), "geneticos": geneticos(), "llm": llm(), "rag": rag(),
+    dados = {"rede": rede(), "gasolina": gasolina(), "testeab": testeab(), "streaming": streaming(), "voos": voos(), "comex": comex(), "aeroportos": aeroportos(), "revoada": revoada(), "geneticos": geneticos(), "llm": llm(), "rag": rag(),
              "atualizacao": atualizacao()}
     saida.write_text(json.dumps(dados, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(json.dumps(dados["aeroportos"], ensure_ascii=False))
