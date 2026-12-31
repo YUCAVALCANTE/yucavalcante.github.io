@@ -1,0 +1,60 @@
+{
+ "config": {
+  "testes": 10000,
+  "visitantes": 10000,
+  "taxa": 0.1,
+  "taxa_b": 0.12
+ },
+ "olhadas": [
+  {
+   "olhadas": 1,
+   "falso": 0.0528
+  },
+  {
+   "olhadas": 2,
+   "falso": 0.0856
+  },
+  {
+   "olhadas": 5,
+   "falso": 0.1421
+  },
+  {
+   "olhadas": 10,
+   "falso": 0.1931
+  },
+  {
+   "olhadas": 20,
+   "falso": 0.2516
+  },
+  {
+   "olhadas": 50,
+   "falso": 0.3222
+  },
+  {
+   "olhadas": 100,
+   "falso": 0.3755
+  }
+ ],
+ "poder": [
+  {
+   "visitantes": 500,
+   "percebe": 0.1726,
+   "ganho_anunciado": 0.049
+  },
+  {
+   "visitantes": 1000,
+   "percebe": 0.2991,
+   "ganho_anunciado": 0.0364
+  },
+  {
+   "visitantes": 2000,
+   "percebe": 0.5229,
+   "ganho_anunciado": 0.0275
+  },
+  {
+   "visitantes": 3841,
+   "percebe": 0.8033,
+   "ganho_anunciado": 0.0225
+  }
+ ]
+}

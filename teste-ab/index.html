@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quando um teste A/B mente? · Yury Cavalcante</title>
+<link rel="canonical" href="https://yucavalcante.com/teste-ab/">
+<meta name="description" content="O que é um teste A/B, explicado do começo, e um jogo para descobrir quando parar. Dois botões iguais também produzem um vencedor, se você olhar vezes demais.">
+<meta property="og:title" content="Quando um teste A/B mente?">
+<meta property="og:description" content="Dois botões, visitantes chegando e uma decisão: um deles é melhor ou foi sorte?">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23cf2a15'/%3E%3Ccircle cx='11' cy='16' r='5' fill='white'/%3E%3Ccircle cx='22' cy='16' r='4' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top">
+  <a class="marca" href="/">Yury Cavalcante</a>
+  <nav>
+    <a href="#o-que-e">O que é</a>
+    <a href="#jogo">Jogo</a>
+    <a href="#medidas">Medidas</a>
+    <a href="#quantos">Quantos visitantes</a>
+    <a href="https://github.com/YUCAVALCANTE/yucavalcante.github.io/tree/main/teste-ab">Código</a>
+  </nav>
+</header>
+
+<main>
+<h1>Quando um teste A/B mente?</h1>
+
+<section id="o-que-e">
+  <div class="explica">
+    <div>
+      <h2>Primeiro, o que é um teste A/B</h2>
+      <p>Uma loja quer saber se vale trocar o botão “Comprar” por “Comprar agora”. Em vez de discutir, ela mostra os dois. Cada visitante é sorteado para ver um deles, e a loja conta quantos clicam em cada lado.</p>
+      <p>O sorteio é o que torna a comparação justa: os dois grupos são parecidos em tudo, menos no botão. Se um lado clica mais, ou o botão é melhor, ou foi sorte. Separar uma coisa da outra é todo o trabalho.</p>
+    </div>
+    <div class="loja">
+      <div class="lados">
+        <div><span class="falso">Comprar</span><b id="eA">–</b><small id="sA">Botão A</small><div class="gente" id="gA"></div></div>
+        <div><span class="falso">Comprar agora</span><b id="eB">–</b><small id="sB">Botão B</small><div class="gente" id="gB"></div></div>
+      </div>
+      <button type="button" class="btn forte" id="mandar">Mandar 100 visitantes</button>
+      <p class="nota" id="eTexto" aria-live="polite">Cada círculo é um visitante. Cheio: clicou.</p>
+    </div>
+  </div>
+</section>
+
+<section id="jogo">
+  <div class="cab">
+    <h2>Você sabe a hora de parar?</h2>
+    <p>Os visitantes vão chegando. Às vezes um botão é melhor de verdade, e às vezes os dois são iguais. Decida quando quiser. Depois eu mostro a verdade.</p>
+  </div>
+  <div class="mesa">
+    <div class="grafico">
+      <canvas id="linha" role="img" aria-label="Diferença entre os botões ao longo do teste"></canvas>
+      <p class="nota">A linha é a vantagem de B sobre A. Dentro da faixa, a diferença cabe na sorte. Fora dela, muita ferramenta já anuncia um vencedor, com o aviso de “95% de confiança”.</p>
+    </div>
+    <div class="lado">
+      <div class="placar">
+        <div><b id="tA">–</b><span>clicam no A</span></div>
+        <div><b id="tB">–</b><span>clicam no B</span></div>
+        <div><b id="tN">0</b><span>visitantes por botão</span></div>
+      </div>
+      <p class="aviso" id="aviso"></p>
+      <div class="botoes" id="comeco"><button type="button" class="btn forte" id="iniciar">Começar o teste</button></div>
+      <div class="botoes" id="decidir" hidden>
+        <button type="button" class="btn" data-voto="A">A é melhor</button>
+        <button type="button" class="btn" data-voto="B">B é melhor</button>
+        <button type="button" class="btn" data-voto="igual">São iguais</button>
+      </div>
+      <div class="revela" id="revela" aria-live="polite"></div>
+      <p class="nota" id="pontos"></p>
+    </div>
+  </div>
+</section>
+
+<section id="medidas">
+  <div class="olhar">
+    <div>
+      <h2>Olhar muitas vezes fabrica vencedores</h2>
+      <p>Simulei dez mil testes com dois botões idênticos, cada um com dez mil visitantes por botão. Todo “vencedor” ali é falso.</p>
+      <p>Quem olha uma vez, no fim, se engana em cerca de 5% dos testes. É o combinado dos “95% de confiança”. Mas quem olha todo dia e para na primeira vitória dá à sorte várias chances de acertar o alvo.</p>
+    </div>
+    <div>
+      <div class="cem" id="cem" role="img"></div>
+      <p class="resultado"><b id="mFalso"></b> <span id="mTexto"></span></p>
+      <label for="olhadas"><span>Olhadas durante o teste: <b id="oOlhadas"></b></span><input id="olhadas" type="range" min="0" max="6" step="1" value="0"></label>
+    </div>
+  </div>
+</section>
+
+<section id="quantos" class="texto">
+  <h2>Quantos visitantes bastam?</h2>
+  <div class="calc">
+    <div>
+      <label for="base"><span>Hoje clicam: <b id="oBase"></b></span><input id="base" type="range" min="1" max="30" step="1" value="10"></label>
+      <label for="ganho"><span>Quero perceber uma melhora de: <b id="oGanho"></b></span><input id="ganho" type="range" min="5" max="50" step="5" value="20"></label>
+    </div>
+    <p class="resposta" aria-live="polite"><b id="cN"></b><span id="cTexto"></span></p>
+  </div>
+  <h3>Com gente de menos, o teste erra duas vezes</h3>
+  <p>Nesta simulação, B é melhor de verdade: 12% de cliques contra 10%. Com poucos visitantes, o teste quase nunca percebe. E, quando percebe, exagera, porque só uma diferença inflada pela sorte passa da faixa.</p>
+  <div class="rola"><table><thead><tr><th scope="col">Visitantes por botão</th><th scope="col">Testes que perceberam</th><th scope="col">Ganho anunciado, em média</th><th scope="col">Ganho verdadeiro</th></tr></thead><tbody id="tab"></tbody></table></div>
+  <h3>O que fazer</h3>
+  <ol>
+    <li>Escolha antes a menor melhora que valeria a troca, e calcule quantos visitantes ela pede.</li>
+    <li>Espere chegar nesse número e só então olhe o resultado.</li>
+    <li>Se precisar acompanhar no caminho, use um método sequencial, que cobra mais caro a cada olhada.</li>
+    <li>Se der empate, diga que deu empate. Também é uma resposta.</li>
+  </ol>
+  <p class="nota">Tudo aqui é simulação, com o teste z para duas proporções e limite de 5%. Para refazer: <code>node teste-ab/experimentos.mjs</code>. O problema de olhar no caminho é bem explicado por Evan Miller em <a href="https://www.evanmiller.org/how-not-to-run-an-ab-test.html">How Not To Run an A/B Test</a>.</p>
+</section>
+</main>
+<footer><a href="/#projeto-teste-ab">Voltar aos projetos</a></footer>
+<script type="module" src="pagina.mjs"></script>
+</body>
+</html>

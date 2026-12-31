@@ -96,6 +96,20 @@
       };
     },
 
+    testeab: (d) => ({
+      legenda: () => L('Cada círculo é um teste entre dois botões iguais. Cheio: apontou um vencedor que não existe.', 'Each circle is a test between two identical buttons. Filled: it named a winner that does not exist.'),
+      opcoes: () => d.map((x) => (x.olhadas === 1 ? L('Olhar 1 vez', 'Look once') : L(`${x.olhadas} vezes`, `${x.olhadas} times`))),
+      de: 0, ate: d.length - 1,
+      ver: (i) => {
+        const n = Math.round(d[i].falso * 100);
+        return {
+          n: L(`${n} em 100`, `${n} in 100`), d: cem(n),
+          s: d[i].olhadas === 1 ? L('testes se enganam quando se olha o resultado só no fim.', 'tests get it wrong when you only look at the end.')
+            : L(`testes se enganam para quem olha ${d[i].olhadas} vezes e para na primeira vitória.`, `tests get it wrong if you look ${d[i].olhadas} times and stop at the first win.`),
+        };
+      },
+    }),
+
     voos: (d) => ({
       legenda: () => L('Cada círculo é um voo. Cheio: chegou com mais de 15 minutos de atraso.', 'Each circle is a flight. Filled: it arrived more than 15 minutes late.'),
       faixa: { rotulo: (i) => L(`Risco previsto pelo modelo: faixa ${i + 1} de ${d.length}`, `Risk predicted by the model: band ${i + 1} of ${d.length}`), min: 0, max: d.length - 1 },
