@@ -125,6 +125,19 @@
       },
     }),
 
+    brasil: (d) => ({
+      legenda: () => L('100 brasileiros. Cheio: mora na região escolhida.', '100 Brazilians. Filled: lives in the chosen region.'),
+      opcoes: () => [L('Norte', 'North'), L('Nordeste', 'Northeast'), L('Sudeste', 'Southeast'), L('Sul', 'South'), L('Centro-Oeste', 'Center-West')],
+      de: 2, ate: 0,
+      ver: (i) => {
+        const n = d[i].gente, a = Math.round(d[i].area * 100);
+        return {
+          n: L(`${n} em 100`, `${n} in 100`), d: cem(n),
+          s: L(`moram nesta região, que ocupa ${a}% do território do país.`, `live in this region, which covers ${a}% of the country.`),
+        };
+      },
+    }),
+
     voos: (d) => ({
       legenda: () => L('Cada círculo é um voo. Cheio: chegou com mais de 15 minutos de atraso.', 'Each circle is a flight. Filled: it arrived more than 15 minutes late.'),
       faixa: { rotulo: (i) => L(`Risco previsto pelo modelo: faixa ${i + 1} de ${d.length}`, `Risk predicted by the model: band ${i + 1} of ${d.length}`), min: 0, max: d.length - 1 },

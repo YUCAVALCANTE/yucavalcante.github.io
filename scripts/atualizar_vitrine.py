@@ -62,6 +62,19 @@ def streaming() -> list[dict]:
     return json.loads((SITE / "streaming" / "resultados.json").read_text(encoding="utf-8"))["niveis"]
 
 
+def brasil() -> list[dict]:
+    """Parte da população e do território em cada região (brasil/dados.json)."""
+    estados = json.loads((SITE / "brasil" / "dados.json").read_text(encoding="utf-8"))["estados"]
+    gente = [sum(e["populacao"] for e in estados if e["regiao"] == r) for r in range(5)]
+    area = [sum(e["area"] for e in estados if e["regiao"] == r) for r in range(5)]
+    # Reparte 100 pessoas sem perder nenhuma no arredondamento, como na página
+    partes = [g * 100 / sum(gente) for g in gente]
+    cem = [int(x) for x in partes]
+    for r in sorted(range(5), key=lambda r: cem[r] - partes[r])[:100 - sum(cem)]:
+        cem[r] += 1
+    return [{"gente": cem[r], "area": round(area[r] / sum(area), 4)} for r in range(5)]
+
+
 def voos() -> list[dict]:
     decis = json.loads((SITE / "voos" / "dados" / "modelo_decis.json").read_text(encoding="utf-8"))
     return [{"decil": d["decil"], "taxa": d["taxa_real"]} for d in decis if d["cenario"] == "Planejamento"]
@@ -138,7 +151,7 @@ def atualizacao() -> dict:
 def main() -> None:
     saida = SITE / "dados" / "vitrine.json"
     saida.parent.mkdir(exist_ok=True)
-    dados = {"rede": rede(), "gasolina": gasolina(), "testeab": testeab(), "streaming": streaming(), "voos": voos(), "comex": comex(), "aeroportos": aeroportos(), "revoada": revoada(), "geneticos": geneticos(), "llm": llm(), "rag": rag(),
+    dados = {"rede": rede(), "gasolina": gasolina(), "testeab": testeab(), "streaming": streaming(), "brasil": brasil(), "voos": voos(), "comex": comex(), "aeroportos": aeroportos(), "revoada": revoada(), "geneticos": geneticos(), "llm": llm(), "rag": rag(),
              "atualizacao": atualizacao()}
     saida.write_text(json.dumps(dados, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(json.dumps(dados["aeroportos"], ensure_ascii=False))
