@@ -36,11 +36,12 @@ code { overflow-wrap: anywhere; }
 footer { padding-block: 24px 40px; } footer a { display: inline-flex; min-height: 44px; align-items: center; }
 [hidden] { display: none !important; }
 @media (max-width: 860px) { .jogo, .passos, .caixa { grid-template-columns: minmax(0, 1fr); } .palco { border-right: 0; border-bottom: 1px solid var(--fio); padding: 10px; } .lado { padding: 20px; } .caixa { padding: 24px 20px; } }
+@media (max-width: 560px) { .pincel { gap: 6px; } .pincel button { padding-inline: 6px; font-size: .95rem; } .acoes { flex-direction: column; } .acoes button { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .palco { gap: 14px; align-content: start; } .palco.alvo { outline: 3px dashed var(--red); outline-offset: -8px; }
 #tela { background: #fff; aspect-ratio: 1; touch-action: none; cursor: crosshair; image-rendering: pixelated; width: 100%; max-width: 520px; margin-inline: auto; border: 1px solid var(--fio); }
 .estado { display: flex; align-items: center; gap: 12px; font-weight: 600; } .estado .bolinha { width: 16px; height: 16px; border-radius: 50%; background: var(--muted); flex: none; } .estado.lendo .bolinha { background: #1a8f3c; } .estado.quebrado .bolinha { background: var(--red); }
-.pincel { display: flex; gap: 8px; } .pincel button { flex: 1; } .pincel [aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.pincel { display: flex; gap: 8px; } .pincel button { flex: 1; padding-inline: 10px; } .pincel [aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .envio { display: inline-flex; align-items: center; position: relative; } .envio input[type=file] { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; } .envio:focus-within { outline: 3px solid var(--red); outline-offset: 3px; }
 label.outra { display: grid; gap: 6px; } label.outra input[type=text] { font: inherit; min-height: 44px; padding: 8px 14px; border: 1px solid var(--ink); border-radius: 999px; background: var(--bg); color: var(--ink); }
 .como > p { max-width: 760px; }

@@ -36,6 +36,7 @@ code { overflow-wrap: anywhere; }
 footer { padding-block: 24px 40px; } footer a { display: inline-flex; min-height: 44px; align-items: center; }
 [hidden] { display: none !important; }
 @media (max-width: 860px) { .jogo, .passos, .caixa { grid-template-columns: minmax(0, 1fr); } .palco { border-right: 0; border-bottom: 1px solid var(--fio); padding: 10px; } .lado { padding: 20px; } .caixa { padding: 24px 20px; } }
+@media (max-width: 560px) { .caixa li b { white-space: normal; text-align: right; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .palco { gap: 18px; align-content: center; justify-items: center; text-align: center; }
 .visor { font-variant-numeric: tabular-nums; } .visor .numero { font-size: clamp(2.6rem, 9vw, 4.6rem); }
