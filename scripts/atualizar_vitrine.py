@@ -75,6 +75,26 @@ def brasil() -> list[dict]:
     return [{"gente": cem[r], "area": round(area[r] / sum(area), 4)} for r in range(5)]
 
 
+def rota() -> dict:
+    """Capitais [lon, lat] e três viagens por elas (rota/resultados.json)."""
+    pasta = SITE / "rota"
+    capitais = json.loads((pasta / "capitais.json").read_text(encoding="utf-8"))
+    r = json.loads((pasta / "resultados.json").read_text(encoding="utf-8"))
+    viagens = [("sorteada_rota", "sorteada_km"), ("vizinho_rota", "vizinho_sp"), ("otimo_rota", "otimo")]
+    return {"capitais": [[c["lon"], c["lat"]] for c in capitais], "viagens": [{"km": r[k], "ordem": r[o]} for o, k in viagens]}
+
+
+def cores() -> list[dict]:
+    """Parte da variação de cor guardada por quantidade de cores (cores/resultados.json)."""
+    r = json.loads((SITE / "cores" / "resultados.json").read_text(encoding="utf-8"))["cores"]
+    return [{"k": c["k"], "guarda": c["guarda"]} for c in r if 2 <= c["k"] <= 16]
+
+
+def boato() -> list[dict]:
+    """Parte da cidade alcançada, por chance de repassar (boato/resultados.json)."""
+    return json.loads((SITE / "boato" / "resultados.json").read_text(encoding="utf-8"))["chance"]
+
+
 def voos() -> list[dict]:
     decis = json.loads((SITE / "voos" / "dados" / "modelo_decis.json").read_text(encoding="utf-8"))
     return [{"decil": d["decil"], "taxa": d["taxa_real"]} for d in decis if d["cenario"] == "Planejamento"]
@@ -151,7 +171,7 @@ def atualizacao() -> dict:
 def main() -> None:
     saida = SITE / "dados" / "vitrine.json"
     saida.parent.mkdir(exist_ok=True)
-    dados = {"rede": rede(), "gasolina": gasolina(), "testeab": testeab(), "streaming": streaming(), "brasil": brasil(), "voos": voos(), "comex": comex(), "aeroportos": aeroportos(), "revoada": revoada(), "geneticos": geneticos(), "llm": llm(), "rag": rag(),
+    dados = {"rede": rede(), "gasolina": gasolina(), "testeab": testeab(), "streaming": streaming(), "brasil": brasil(), "rota": rota(), "cores": cores(), "boato": boato(), "voos": voos(), "comex": comex(), "aeroportos": aeroportos(), "revoada": revoada(), "geneticos": geneticos(), "llm": llm(), "rag": rag(),
              "atualizacao": atualizacao()}
     saida.write_text(json.dumps(dados, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(json.dumps(dados["aeroportos"], ensure_ascii=False))

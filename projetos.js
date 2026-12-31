@@ -138,6 +138,55 @@
       },
     }),
 
+    rota: (d) => ({
+      legenda: () => L('Cada círculo vale 100 km de viagem. Os cheios são as 27 capitais.', 'Each circle is 100 km of travel. The filled ones are the 27 state capitals.'),
+      opcoes: () => [L('Ordem sorteada', 'Random order'), L('Sempre a mais perto', 'Always the nearest'), L('Menor possível', 'Shortest possible')],
+      de: 0, ate: 2,
+      ver: (i) => ({
+        n: `${num(d.viagens[i].km)} km`,
+        s: [L('para passar por todas em uma ordem qualquer.', 'to visit them all in any old order.'),
+          L('indo sempre para a capital mais próxima. Parece esperto, mas sobra um salto longo no fim.', 'by always going to the nearest capital. It looks smart, but leaves long jumps for the end.'),
+          L('é o menor caminho que existe, com a volta ao começo.', 'is the shortest path there is, including the trip back.')][i],
+        d: (W, H) => {
+          const lon = d.capitais.map((c) => c[0]), lat = d.capitais.map((c) => c[1]), a = Math.min(...lon), b = Math.max(...lat);
+          const e = Math.min((W - 24) / (Math.max(...lon) - a), (H - 24) / (b - Math.min(...lat))), x0 = (W - (Math.max(...lon) - a) * e) / 2;
+          const P = d.capitais.map((c) => [x0 + (c[0] - a) * e, 12 + (b - c[1]) * e]), o = d.viagens[i].ordem, pts = [], passo = e * 100 / 111.2;
+          let sobra = passo / 2;
+          o.forEach((c, j) => {
+            const p = P[c], q = P[o[(j + 1) % o.length]], l = Math.hypot(q[0] - p[0], q[1] - p[1]);
+            for (; sobra < l; sobra += passo) pts.push({ x: p[0] + (q[0] - p[0]) * sobra / l, y: p[1] + (q[1] - p[1]) * sobra / l, r: passo * 0.36, on: false });
+            sobra -= l;
+          });
+          P.forEach((p) => pts.push({ x: p[0], y: p[1], r: Math.max(5, passo * 0.75), on: true }));
+          return { pts };
+        },
+      }),
+    }),
+
+    cores: (d) => ({
+      legenda: () => L('100 círculos são toda a variação de cor de uma pintura. Cheio: a parte que sobrevive com poucas cores.', '100 circles are all the color variation in a painting. Filled: the part that survives with few colors.'),
+      opcoes: () => d.map((x) => L(`${x.k} cores`, `${x.k} colors`)),
+      de: 0, ate: Math.max(0, d.findIndex((x) => x.k === 8)),
+      ver: (i) => {
+        const n = Math.round(d[i].guarda * 100);
+        return { n: `${n}%`, d: cem(n), s: L(`da variação de cor cabe em ${d[i].k} cores, em média, nas quatro pinturas do teste.`, `of the color variation fits in ${d[i].k} colors, on average, in the four paintings I tested.`) };
+      },
+    }),
+
+    boato: (d) => ({
+      legenda: () => L('100 moradores de uma cidade simulada. Cheio: acreditou no boato.', '100 residents of a simulated town. Filled: believed the rumor.'),
+      faixa: { rotulo: (i) => L(`Chance de cada um repassar: ${d[i].chance}%`, `Chance of each person passing it on: ${d[i].chance}%`), min: 0, max: d.length - 1 },
+      de: 0, ate: Math.max(0, d.findIndex((x) => x.chance === 30)),
+      ver: (i) => {
+        const n = Math.round(d[i].alcance * 100);
+        return {
+          n: L(`${n} em 100`, `${n} in 100`), d: cem(n),
+          s: d[i].chance <= 15 ? L('em média. Com pouca chance, o boato morre quase onde nasceu.', 'on average. With a low chance, the rumor dies almost where it started.')
+            : L('em média. Passou do ponto de virada, e cada ponto a mais espalha muito mais.', 'on average. Past the tipping point, each extra point spreads it much further.'),
+        };
+      },
+    }),
+
     voos: (d) => ({
       legenda: () => L('Cada círculo é um voo. Cheio: chegou com mais de 15 minutos de atraso.', 'Each circle is a flight. Filled: it arrived more than 15 minutes late.'),
       faixa: { rotulo: (i) => L(`Risco previsto pelo modelo: faixa ${i + 1} de ${d.length}`, `Risk predicted by the model: band ${i + 1} of ${d.length}`), min: 0, max: d.length - 1 },
