@@ -1,0 +1,578 @@
+{
+ "fontes": {
+  "populacao": "IBGE, Censo 2022 (SIDRA 4714)",
+  "area": "IBGE, km², 2022 (SIDRA 4714)",
+  "idade": "IBGE, Censos de 1970 e 2022 (SIDRA 200 e 9514)",
+  "inflacao": "IBGE, IPCA acumulado no ano, 1980 a 2025 (SIDRA 1737)",
+  "pib": "IBGE, Contas Regionais 2023, em mil reais (SIDRA 5938)",
+  "boi": "IBGE, Pesquisa da Pecuária Municipal 2025, cabeças (SIDRA 3939)",
+  "cafe": "IBGE, Produção Agrícola Municipal 2025, toneladas (SIDRA 1613)",
+  "acai": "IBGE, Produção Agrícola Municipal 2025, toneladas cultivadas (SIDRA 1613)",
+  "indigenas": "IBGE, Censo 2022, pessoas indígenas (SIDRA 9718)"
+ },
+ "totais": {
+  "populacao": 203080756,
+  "pib": 10943345439,
+  "boi": 234251041,
+  "cafe": 3484354,
+  "acai": 2018693,
+  "indigenas": 1694836
+ },
+ "estados": [
+  {
+   "uf": "RO",
+   "nome": "Rondônia",
+   "regiao": 0,
+   "centro": [
+    13.68,
+    19.82
+   ],
+   "area": 237754.172,
+   "populacao": 1581196,
+   "pib": 76456179,
+   "boi": 17089633,
+   "cafe": 145746,
+   "acai": 2576,
+   "indigenas": 21146
+  },
+  {
+   "uf": "AC",
+   "nome": "Acre",
+   "regiao": 0,
+   "centro": [
+    4.44,
+    17.88
+   ],
+   "area": 164173.429,
+   "populacao": 830018,
+   "pib": 26291321,
+   "boi": 5191559,
+   "cafe": 6632,
+   "acai": 91,
+   "indigenas": 31694
+  },
+  {
+   "uf": "AM",
+   "nome": "Amazonas",
+   "regiao": 0,
+   "centro": [
+    11.41,
+    11.66
+   ],
+   "area": 1559255.881,
+   "populacao": 3941613,
+   "pib": 161794976,
+   "boi": 2686769,
+   "cafe": 2461,
+   "acai": 96175,
+   "indigenas": 490935
+  },
+  {
+   "uf": "RR",
+   "nome": "Roraima",
+   "regiao": 0,
+   "centro": [
+    15.35,
+    3.97
+   ],
+   "area": 223644.53,
+   "populacao": 636707,
+   "pib": 25124805,
+   "boi": 1231062,
+   "cafe": 10,
+   "acai": 3209,
+   "indigenas": 97668
+  },
+  {
+   "uf": "PA",
+   "nome": "Pará",
+   "regiao": 0,
+   "centro": [
+    25.55,
+    11.4
+   ],
+   "area": 1245870.704,
+   "populacao": 8120131,
+   "pib": 254546511,
+   "boi": 25559452,
+   "cafe": 134,
+   "acai": 1875043,
+   "indigenas": 80980
+  },
+  {
+   "uf": "AP",
+   "nome": "Amapá",
+   "regiao": 0,
+   "centro": [
+    26.91,
+    4.81
+   ],
+   "area": 142470.762,
+   "populacao": 733759,
+   "pib": 28020120,
+   "boi": 61413,
+   "cafe": 0,
+   "acai": 30888,
+   "indigenas": 11334
+  },
+  {
+   "uf": "TO",
+   "nome": "Tocantins",
+   "regiao": 0,
+   "centro": [
+    31.32,
+    18.9
+   ],
+   "area": 277423.627,
+   "populacao": 1511460,
+   "pib": 64317699,
+   "boi": 11532757,
+   "cafe": 10,
+   "acai": 1213,
+   "indigenas": 20023
+  },
+  {
+   "uf": "MA",
+   "nome": "Maranhão",
+   "regiao": 1,
+   "centro": [
+    35.02,
+    12.71
+   ],
+   "area": 329651.496,
+   "populacao": 6776699,
+   "pib": 149227195,
+   "boi": 10323144,
+   "cafe": 0,
+   "acai": 2353,
+   "indigenas": 57166
+  },
+  {
+   "uf": "PI",
+   "nome": "Piauí",
+   "regiao": 1,
+   "centro": [
+    37.83,
+    15.54
+   ],
+   "area": 251755.481,
+   "populacao": 3271199,
+   "pib": 80916856,
+   "boi": 1363083,
+   "cafe": 0,
+   "acai": 0,
+   "indigenas": 7202
+  },
+  {
+   "uf": "CE",
+   "nome": "Ceará",
+   "regiao": 1,
+   "centro": [
+    41.9,
+    12.75
+   ],
+   "area": 148894.447,
+   "populacao": 8794957,
+   "pib": 232239257,
+   "boi": 2989015,
+   "cafe": 615,
+   "acai": 746,
+   "indigenas": 56372
+  },
+  {
+   "uf": "RN",
+   "nome": "Rio Grande do Norte",
+   "regiao": 1,
+   "centro": [
+    45.48,
+    13.66
+   ],
+   "area": 52809.599,
+   "populacao": 3302729,
+   "pib": 101740275,
+   "boi": 1495747,
+   "cafe": 362,
+   "acai": 167,
+   "indigenas": 11724
+  },
+  {
+   "uf": "PB",
+   "nome": "Paraíba",
+   "regiao": 1,
+   "centro": [
+    45.29,
+    15.21
+   ],
+   "area": 56467.242,
+   "populacao": 3974687,
+   "pib": 96963174,
+   "boi": 1559195,
+   "cafe": 20,
+   "acai": 0,
+   "indigenas": 30140
+  },
+  {
+   "uf": "PE",
+   "nome": "Pernambuco",
+   "regiao": 1,
+   "centro": [
+    43.87,
+    16.68
+   ],
+   "area": 98067.877,
+   "populacao": 9058931,
+   "pib": 270474919,
+   "boi": 2779499,
+   "cafe": 395,
+   "acai": 18,
+   "indigenas": 106646
+  },
+  {
+   "uf": "AL",
+   "nome": "Alagoas",
+   "regiao": 1,
+   "centro": [
+    45.54,
+    18.12
+   ],
+   "area": 27830.661,
+   "populacao": 3127683,
+   "pib": 89688932,
+   "boi": 1485386,
+   "cafe": 4,
+   "acai": 139,
+   "indigenas": 25725
+  },
+  {
+   "uf": "SE",
+   "nome": "Sergipe",
+   "regiao": 1,
+   "centro": [
+    44.54,
+    19.42
+   ],
+   "area": 21938.188,
+   "populacao": 2210004,
+   "pib": 60816662,
+   "boi": 1479203,
+   "cafe": 0,
+   "acai": 0,
+   "indigenas": 4710
+  },
+  {
+   "uf": "BA",
+   "nome": "Bahia",
+   "regiao": 1,
+   "centro": [
+    39.35,
+    21.72
+   ],
+   "area": 564760.429,
+   "populacao": 14141626,
+   "pib": 430987853,
+   "boi": 13792045,
+   "cafe": 279707,
+   "acai": 5448,
+   "indigenas": 229443
+  },
+  {
+   "uf": "MG",
+   "nome": "Minas Gerais",
+   "regiao": 2,
+   "centro": [
+    35.76,
+    28.99
+   ],
+   "area": 586513.983,
+   "populacao": 20539989,
+   "pib": 971977551,
+   "boi": 22102505,
+   "cafe": 1564072,
+   "acai": 0,
+   "indigenas": 36699
+  },
+  {
+   "uf": "ES",
+   "nome": "Espírito Santo",
+   "regiao": 2,
+   "centro": [
+    40.62,
+    30.35
+   ],
+   "area": 46074.448,
+   "populacao": 3833712,
+   "pib": 209829732,
+   "boi": 2164541,
+   "cafe": 1070299,
+   "acai": 453,
+   "indigenas": 14410
+  },
+  {
+   "uf": "RJ",
+   "nome": "Rio de Janeiro",
+   "regiao": 2,
+   "centro": [
+    38.22,
+    33.53
+   ],
+   "area": 43750.425,
+   "populacao": 16055174,
+   "pib": 1172871443,
+   "boi": 2783227,
+   "cafe": 25891,
+   "acai": 0,
+   "indigenas": 16994
+  },
+  {
+   "uf": "SP",
+   "nome": "São Paulo",
+   "regiao": 2,
+   "centro": [
+    30.83,
+    33.62
+   ],
+   "area": 248219.485,
+   "populacao": 44411238,
+   "pib": 3444814033,
+   "boi": 10291548,
+   "cafe": 316362,
+   "acai": 0,
+   "indigenas": 55331
+  },
+  {
+   "uf": "PR",
+   "nome": "Paraná",
+   "regiao": 3,
+   "centro": [
+    27.32,
+    36.5
+   ],
+   "area": 199298.981,
+   "populacao": 11444380,
+   "pib": 670919162,
+   "boi": 8472972,
+   "cafe": 43820,
+   "acai": 0,
+   "indigenas": 30466
+  },
+  {
+   "uf": "SC",
+   "nome": "Santa Catarina",
+   "regiao": 3,
+   "centro": [
+    28.69,
+    39.67
+   ],
+   "area": 95730.69,
+   "populacao": 7610361,
+   "pib": 513392973,
+   "boi": 4250624,
+   "cafe": 0,
+   "acai": 0,
+   "indigenas": 21773
+  },
+  {
+   "uf": "RS",
+   "nome": "Rio Grande do Sul",
+   "regiao": 3,
+   "centro": [
+    25.25,
+    42.66
+   ],
+   "area": 281707.151,
+   "populacao": 10882965,
+   "pib": 650107022,
+   "boi": 11403760,
+   "cafe": 0,
+   "acai": 0,
+   "indigenas": 36102
+  },
+  {
+   "uf": "MS",
+   "nome": "Mato Grosso do Sul",
+   "regiao": 4,
+   "centro": [
+    23.42,
+    31.27
+   ],
+   "area": 357142.082,
+   "populacao": 2757013,
+   "pib": 184402118,
+   "boi": 17946309,
+   "cafe": 99,
+   "acai": 0,
+   "indigenas": 116469
+  },
+  {
+   "uf": "MT",
+   "nome": "Mato Grosso",
+   "regiao": 4,
+   "centro": [
+    22.1,
+    22.3
+   ],
+   "area": 903208.361,
+   "populacao": 3658649,
+   "pib": 273008586,
+   "boi": 31645874,
+   "cafe": 10042,
+   "acai": 174,
+   "indigenas": 58356
+  },
+  {
+   "uf": "GO",
+   "nome": "Goiás",
+   "regiao": 4,
+   "centro": [
+    29.74,
+    26.05
+   ],
+   "area": 340242.859,
+   "populacao": 7056495,
+   "pib": 336746975,
+   "boi": 22494716,
+   "cafe": 16658,
+   "acai": 0,
+   "indigenas": 19517
+  },
+  {
+   "uf": "DF",
+   "nome": "Distrito Federal",
+   "regiao": 4,
+   "centro": [
+    31.96,
+    25.74
+   ],
+   "area": 5760.784,
+   "populacao": 2817381,
+   "pib": 365669108,
+   "boi": 76003,
+   "cafe": 1015,
+   "acai": 0,
+   "indigenas": 5811
+  }
+ ],
+ "idade": {
+  "1970": [
+   27272727,
+   22168762,
+   14800375,
+   10729750,
+   8000480,
+   5247664,
+   3061137,
+   1251183,
+   451250
+  ],
+  "2022": [
+   26454300,
+   28050903,
+   30936186,
+   31645908,
+   29712282,
+   24167687,
+   17820621,
+   9705915,
+   4586954
+  ]
+ },
+ "inflacao": {
+  "inicio": 1980,
+  "valores": [
+   99.25,
+   95.62,
+   104.79,
+   164.01,
+   215.26,
+   242.23,
+   79.66,
+   363.41,
+   980.21,
+   1972.91,
+   1620.97,
+   472.7,
+   1119.1,
+   2477.15,
+   916.46,
+   22.41,
+   9.56,
+   5.22,
+   1.65,
+   8.94,
+   5.97,
+   7.67,
+   12.53,
+   9.3,
+   7.6,
+   5.69,
+   3.14,
+   4.46,
+   5.9,
+   4.31,
+   5.91,
+   6.5,
+   5.84,
+   5.91,
+   6.41,
+   10.67,
+   6.29,
+   2.95,
+   3.75,
+   4.31,
+   4.52,
+   10.06,
+   5.79,
+   4.62,
+   4.83,
+   4.26
+  ]
+ },
+ "mapa": [
+  "................................................",
+  "...............DD..........F....................",
+  "............DDDDDD.........F....................",
+  "............DDDDD.........FF....................",
+  ".....CCCC...CCDDDD..EEEEFFFFFF..................",
+  "......CCC.CCCCDDDDEEEEEEEFFFF...................",
+  ".....CCCCCCCCCCDDC.EEEEEEEFFEE..................",
+  ".....CCCCCCCCCDCCCCEEEEEEEFEEEEEE...............",
+  "......CCCCCCCCCCCCCCEEEEEEEEEEEEEEHH............",
+  ".....CCCCCCCCCCCCCCCCEEEEEEEEEEEEHHHH...........",
+  "......CCCCCCCCCCCCCCCEEEEEEEEEEEEHHHHHHIJJJ.....",
+  ".....CCCCCCCCCCCCCCCEEEEEEEEEEEEHHHHHHIIJJJ.....",
+  "..CCCCCCCCCCCCCCCCCCEEEEEEEEEEEEHHHHHHIIJJJJJ...",
+  ".CCCCCCCCCCCCCCCCCCEEEEEEEEEEEEGHHHHHIIIJJJJKKK.",
+  ".CCCCCCCCCCCCCCCCCCEEEEEEEEEEEEGGHHHHHIIIJJLLKLL",
+  "BCCCCCCCCCCCCCCCCCCEEEEEEEEEEEGGHHHHIIIIIMJLMLLL",
+  ".BBBBCCCCCCCCACCCCCYEEEEEEEEEEGGGGHIIIIIIMMMMLMM",
+  ".BBBBBCCCCCAAAAYYYYYEEEEEEEEEGGGGHIIIIIPMPPMMMN.",
+  "...BBBBBBA.AAAAAYYYYYYYYYYYYYGGGGGHIIPPPPPPPONN.",
+  "....BBBB..AAAAAYYYYYYYYYYYYYGGGGGGPIPPPPPPPPO...",
+  "...........AAAAAAYYYYYYYYYYYYGGGGGPPPPPPPPPPO...",
+  "...........AAAAAAYYYYYYYYYYYGGGGGPPPPPPPPPPP....",
+  "..............AAAYYYYYYYYYYYYZZGGZPPPPPPPPP.....",
+  "................YYYYYYYYYYYYZZZZZZPPPPPPPP......",
+  ".................YYYYYYYYYYYZZZZZZPQQQPPPPP.....",
+  ".................YYYYYYYYYYZZZZ[ZQQQQQQQPP......",
+  "...................YYYYYYYZZZZZZZQQQQQQQQQP.....",
+  "...................YYXYYYZZZZZZZQQQQQQQQQP......",
+  "....................XXXXXXZZZZZZZQQQQQQQQR......",
+  "....................XXXXXXZZ.QQQQQQQQQQQR.......",
+  "....................XXXXXXXXQQQQQQQQQQQQRR......",
+  "...................XXXXXXXXTTTTTQQQQQQQRR.......",
+  "....................XXXXXXXTTTTTTQQQQQQSS.......",
+  "....................XXXXXXTTTTTTTQQQSSSS........",
+  ".......................XXUUUUUTTTTTTSS..........",
+  "......................XXUUUUUUTTTTT.............",
+  "........................UUUUUUTTT...............",
+  ".......................UUUUUUUU.................",
+  ".........................VUUVVV.................",
+  "........................VVVVVVV.................",
+  ".......................WWWWWVVV.................",
+  "......................WWWWWWWV..................",
+  ".....................WWWWWWWWW..................",
+  ".....................WWWWWWWW...................",
+  ".......................WWWWW....................",
+  "........................WWW....................."
+ ]
+}

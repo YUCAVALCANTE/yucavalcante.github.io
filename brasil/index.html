@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Você conhece o Brasil em gráficos? · Yury Cavalcante</title>
+<link rel="canonical" href="https://yucavalcante.com/brasil/">
+<meta name="description" content="Espalhe 100 brasileiros pelo mapa, junte metade do dinheiro do país, puxe as idades e ouça a inflação. No fim, compare o seu Brasil com o de verdade.">
+<meta property="og:title" content="Você conhece o Brasil em gráficos?">
+<meta property="og:description" content="Desenhe o país que você imagina e compare com o de verdade.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23cf2a15'/%3E%3Ccircle cx='16' cy='16' r='7' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top">
+  <a class="marca" href="/">Yury Cavalcante</a>
+  <nav>
+    <a href="#jogo">As cinco rodadas</a>
+    <a href="#dados">Os dados</a>
+    <a href="https://github.com/YUCAVALCANTE/yucavalcante.github.io/tree/main/brasil">Código</a>
+  </nav>
+</header>
+
+<main>
+<h1>Você conhece o Brasil em gráficos?</h1>
+
+<section class="jogo" id="jogo" aria-label="Jogo em cinco rodadas">
+  <div class="palco" id="palco">
+    <canvas id="mapa" role="img" aria-label="Mapa do Brasil feito de círculos"></canvas>
+    <div id="idades" hidden></div>
+  </div>
+  <div class="lado">
+    <ol class="trilha" id="trilha" aria-hidden="true"></ol>
+    <h2 id="titulo" tabindex="-1"></h2>
+    <p id="pedido"></p>
+    <div id="painel"></div>
+    <div id="resposta" aria-live="polite"></div>
+    <div class="acoes" id="acoes"></div>
+    <noscript>Este jogo precisa de JavaScript para funcionar.</noscript>
+  </div>
+</section>
+
+<section class="dados" id="dados">
+  <h2>De onde vêm os dados</h2>
+  <p>Tudo é do IBGE: população e idade dos Censos de <a href="https://sidra.ibge.gov.br/tabela/200">1970</a> e <a href="https://sidra.ibge.gov.br/tabela/9514">2022</a>, <a href="https://sidra.ibge.gov.br/tabela/5938">PIB dos estados</a> de 2023, <a href="https://sidra.ibge.gov.br/tabela/3939">rebanho</a> e <a href="https://sidra.ibge.gov.br/tabela/1613">café</a> de 2025, <a href="https://sidra.ibge.gov.br/tabela/9718">pessoas indígenas</a> de 2022 e <a href="https://sidra.ibge.gov.br/tabela/1737">IPCA</a> de 1980 a 2025.</p>
+  <p>Para caber em 100 círculos, as porcentagens foram arredondadas. No som, cada ano dura um terço de segundo, e a escala é logarítmica: sem isso, a hiperinflação esconderia todo o resto. O mapa é simplificado, e cada círculo pertence ao estado que está no centro dele.</p>
+  <p>Os números usados estão em <a href="dados.json">dados.json</a>. As respostas ficam só no seu navegador.</p>
+</section>
+</main>
+<footer><a href="/#projeto-brasil">Voltar aos projetos</a></footer>
+<script type="module" src="pagina.js"></script>
+</body>
+</html>
