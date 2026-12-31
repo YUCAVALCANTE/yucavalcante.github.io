@@ -69,6 +69,33 @@
       };
     },
 
+    gasolina: (d) => {
+      const todos = d.flatMap((x) => x.precos).sort((a, b) => a - b), faixa = 10;
+      const a = Math.floor(todos[Math.floor(todos.length * 0.01)] / faixa) * faixa, cols = Math.ceil((todos[Math.floor(todos.length * 0.985)] + 1 - a) / faixa);
+      const reais = (c) => L(`R$ ${num(c / 100, 2)}`, `R$${num(c / 100, 2)}`);
+      return {
+        legenda: () => L('Cada círculo é um posto, do mais barato, à esquerda, ao mais caro. Cheio: cobra mais que o do meio da fila.', 'Each circle is a gas station, cheapest on the left. Filled: it charges more than the middle one.'),
+        opcoes: () => d.map((x) => x.cidade),
+        de: d.length - 1, ate: 0,
+        ver: (i) => ({
+          n: reais(d[i].distancia),
+          s: L(`por litro separam um posto barato de um caro ${d[i].cidade === 'Rio de Janeiro' ? 'no' : 'em'} ${d[i].cidade}.`, `per liter separate a cheap station from an expensive one in ${d[i].cidade}.`),
+          d: (W, H) => {
+            const p = d[i].precos, meio = p[Math.floor(p.length / 2)], larg = W / cols, alto = Array(cols).fill(0), cheia = Array(cols).fill(0);
+            const casa = (v) => Math.max(0, Math.min(cols - 1, Math.floor((v - a) / faixa)));
+            p.forEach((v) => { cheia[casa(v)]++; });
+            let k = 1;
+            while (Math.ceil(Math.max(...cheia) / k) * Math.min(20, (larg - 3) / k) > H - 34) k++;
+            const passo = Math.min(20, (larg - 3) / k);
+            return {
+              pts: p.map((v) => { const c = casa(v), n = alto[c]++; return { x: (c + 0.5) * larg + (n % k - (k - 1) / 2) * passo, y: H - 28 - (Math.floor(n / k) + 0.5) * passo, r: passo * 0.42, on: v > meio }; }),
+              txt: [{ t: reais(a), x: 0, y: H - 6 }, { t: reais(a + cols * faixa), x: W, y: H - 6, lado: 'right' }],
+            };
+          },
+        }),
+      };
+    },
+
     voos: (d) => ({
       legenda: () => L('Cada círculo é um voo. Cheio: chegou com mais de 15 minutos de atraso.', 'Each circle is a flight. Filled: it arrived more than 15 minutes late.'),
       faixa: { rotulo: (i) => L(`Risco previsto pelo modelo: faixa ${i + 1} de ${d.length}`, `Risk predicted by the model: band ${i + 1} of ${d.length}`), min: 0, max: d.length - 1 },
@@ -273,7 +300,7 @@
       contar();
     };
     const selos = () => {
-      for (const k of ['voos', 'comex', 'aeroportos']) {
+      for (const k of ['gasolina', 'voos', 'comex', 'aeroportos']) {
         const e = raiz.querySelector(`.auto[data-auto="${k}"]`);
         if (e && u[k]) e.textContent = L('Atualização automática toda semana · dados até ', 'Updated automatically every week · data through ') + mesAno(u[k].ate);
       }

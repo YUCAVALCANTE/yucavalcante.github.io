@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Você está pagando caro na gasolina? · Yury Cavalcante</title>
+<link rel="canonical" href="https://yucavalcante.com/gasolina/">
+<meta name="description" content="Diga a cidade e quanto pagou no litro. A página compara com cada posto pesquisado pela ANP nas últimas quatro semanas e mostra os mais baratos.">
+<meta property="og:title" content="Você está pagando caro na gasolina?">
+<meta property="og:description" content="Compare o que você pagou com cada posto pesquisado na sua cidade.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23cf2a15'/%3E%3Cpath d='M16 6c4 5 7 8.5 7 12.5a7 7 0 0 1-14 0C9 14.5 12 11 16 6z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top">
+  <a class="marca" href="/">Yury Cavalcante</a>
+  <nav>
+    <a href="#comparar">Comparar</a>
+    <a href="#motivos">O que muda o preço</a>
+    <a href="#dados">Dados</a>
+    <a href="https://github.com/YUCAVALCANTE/yucavalcante.github.io/tree/main/gasolina">Código</a>
+  </nav>
+</header>
+
+<main>
+<h1>Você está pagando caro na gasolina?</h1>
+
+<section id="comparar" aria-label="Comparar o seu preço">
+  <div class="placa">
+    <div class="local">
+      <label>Estado<select id="uf"></select></label>
+      <label>Cidade<select id="cidade"></select></label>
+    </div>
+    <label class="rot" for="preco">Quanto você pagou no litro</label>
+    <div class="visor">
+      <button type="button" id="menos" aria-label="Cinco centavos a menos">−</button>
+      <span><small>R$</small><input id="preco" inputmode="decimal" autocomplete="off" maxlength="5"></span>
+      <button type="button" id="mais" aria-label="Cinco centavos a mais">+</button>
+    </div>
+    <div class="veredito" aria-live="polite"><b id="veredito"></b><p id="frase"></p></div>
+  </div>
+
+  <div class="quadro">
+    <h2 id="tMapa"></h2>
+    <p class="nota" id="resumo"></p>
+    <div class="palco"><canvas id="pontos" role="img"></canvas><div id="dica" hidden></div></div>
+    <ul class="chave"><li><i class="a"></i>cobra menos que o seu</li><li><i class="b"></i>o mesmo preço</li><li><i class="c"></i>cobra mais</li></ul>
+    <p class="nota" id="borda"></p>
+  </div>
+
+  <div class="conta">
+    <div>
+      <h2>Quanto dá para economizar por ano</h2>
+      <label for="litros"><span>Litros por mês: <b id="oLitros"></b></span><input id="litros" type="range" min="20" max="400" step="10" value="120"></label>
+      <b id="ano"></b>
+      <p id="economia"></p>
+      <p id="etanol"></p>
+    </div>
+    <div>
+      <h2 id="tBaratos"></h2>
+      <ol id="baratos"></ol>
+      <p class="nota">O preço pode ter mudado depois da visita da ANP. Confira antes de sair do caminho.</p>
+    </div>
+  </div>
+</section>
+
+<section id="motivos">
+  <h2>O que muda o preço</h2>
+  <div class="motivo">
+    <div><h3>A cidade</h3><p id="mCidade"></p></div>
+    <div class="faixas" id="gCidades"></div>
+  </div>
+  <div class="motivo">
+    <div><h3>A bandeira</h3><p id="mBandeira"></p></div>
+    <div class="unidades" id="gBandeira" role="img"></div>
+  </div>
+  <div class="motivo">
+    <div><h3>O próprio posto</h3><p id="mPosto"></p></div>
+    <div class="unidades" id="gPosto" role="img"></div>
+  </div>
+</section>
+
+<section id="dados">
+  <h2>De onde vêm os números</h2>
+  <p>Da pesquisa semanal de preços da <a href="https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis">ANP</a>, que visita uma amostra de postos. Não são todos os postos do país, e uma cidade só aparece aqui se teve pelo menos cinco visitados. Uso o preço mais recente da gasolina comum em cada posto. <span id="periodo"></span></p>
+  <p>As medidas da seção acima são uma fotografia de junho e dezembro de 2026 e mostram o que acontece junto, não a causa. Aluguel, frete, movimento e concorrência ficam de fora.</p>
+</section>
+</main>
+<footer><a href="/#projeto-gasolina">Voltar aos projetos</a></footer>
+<script src="pagina.js"></script>
+</body>
+</html>

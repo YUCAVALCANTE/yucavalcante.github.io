@@ -2,6 +2,7 @@ name: Vitrine
 
 # Toda segunda-feira, depois dos workflows de dados da ANAC e do Comex Stat, refaz
 # dados/vitrine.json: os mini gráficos, os números e os selos "dados até ..." dos cards.
+# Antes, baixa os preços da gasolina por posto (gasolina/postos.json).
 
 on:
   schedule:
@@ -21,13 +22,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Preço da gasolina (ANP)
+        # Se a ANP estiver fora do ar, a página segue com os preços da semana anterior
+        continue-on-error: true
+        run: python scripts/atualizar_gasolina.py
       - name: Atualizar
         run: python scripts/atualizar_vitrine.py
       - name: Commit
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if git diff --quiet -- dados/vitrine.json; then
+          if git diff --quiet -- dados/vitrine.json gasolina/postos.json; then
             echo "Vitrine sem mudanças." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
@@ -37,7 +42,7 @@ jobs:
           # vai num branch, vira PR e entra por squash merge.
           ramo="auto/vitrine-${GITHUB_RUN_ID}"
           git switch -c "$ramo"
-          git add dados/vitrine.json
+          git add dados/vitrine.json gasolina/postos.json
           git commit -m "Vitrine: dados atualizados automaticamente"
           git push -u origin "$ramo"
           url=$(gh pr create --base main --head "$ramo" --title "Vitrine: dados atualizados automaticamente" --body "Atualização automática do workflow ${GITHUB_WORKFLOW} (execução ${GITHUB_RUN_ID}).")

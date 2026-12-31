@@ -842,6 +842,7 @@
         <a href="#projetos" aria-haspopup="true">Projetos</a>
         <div class="nav-sub">
           <a href="#projeto-rede-neural">Como uma rede neural aprende?</a>
+          <a href="#projeto-gasolina">Preço da gasolina por posto</a>
           <a href="#projeto-voos">Atrasos de voos no Brasil</a>
           <a href="#projeto-comercio-exterior">Comércio exterior brasileiro até 2030</a>
           <a href="#projeto-aeroportos">Exportações aéreas por aeroporto</a>
@@ -1116,7 +1117,7 @@
   <div class="in">
     <div class="sec-head">
       <h2 id="projetos-titulo">Projetos</h2>
-      <p>Oito perguntas que respondi com dados. Escolha uma e veja a resposta se formar.</p>
+      <p>Nove perguntas que respondi com dados. Escolha uma e veja a resposta se formar.</p>
     </div>
 
     <!--
@@ -1126,6 +1127,7 @@
     <div class="perguntas">
       <div class="pq-lista" role="group" aria-label="Projetos">
         <button type="button" data-projeto="rede" aria-pressed="false"><span>Quantos neurônios fecham um círculo?</span><small>Como uma rede neural aprende?</small></button>
+        <button type="button" data-projeto="gasolina" aria-pressed="false"><span>Você está pagando caro na gasolina?</span><small>Preço da gasolina por posto</small></button>
         <button type="button" data-projeto="voos" aria-pressed="false"><span>Seu voo vai atrasar?</span><small>Atrasos de voos no Brasil</small></button>
         <button type="button" data-projeto="comex" aria-pressed="false"><span>Quanto o Brasil vai exportar em 2030?</span><small>Comércio exterior brasileiro até 2030</small></button>
         <button type="button" data-projeto="aeroportos" aria-pressed="false"><span>Por onde o Brasil exporta de avião?</span><small>Exportações aéreas por aeroporto</small></button>
@@ -1151,6 +1153,17 @@
               <a class="btn" href="https://github.com/YUCAVALCANTE/yucavalcante.github.io/tree/main/rede-neural"><svg class="i fill"><use href="#i-github"/></svg>Código</a>
               <a class="btn" href="https://medium.com/@yucavalcante/rede-neural-n%C3%A3o-%C3%A9-c%C3%A9rebro-o-que-realmente-acontece-quando-uma-m%C3%A1quina-aprende-003c1bf67609">Artigo</a>
             </div>
+          </article>
+
+          <article class="pq-item" id="projeto-gasolina" data-projeto="gasolina">
+            <h3>Preço da gasolina por posto</h3>
+            <p>Diga a cidade e quanto pagou no litro. A página compara com cada posto pesquisado pela ANP nas últimas quatro semanas, mostra os mais baratos e calcula quanto dá para economizar por ano. São cerca de 400 cidades.</p>
+            <ul class="tags"><li>Dados da ANP</li><li>Python</li><li>JavaScript</li><li>Canvas</li></ul>
+            <div class="actions">
+              <a class="btn primary" href="/gasolina/">Comparar o meu preço →</a>
+              <a class="btn" href="https://github.com/YUCAVALCANTE/yucavalcante.github.io/tree/main/gasolina"><svg class="i fill"><use href="#i-github"/></svg>Código</a>
+            </div>
+            <a class="auto" data-auto="gasolina" href="https://github.com/YUCAVALCANTE/yucavalcante.github.io/actions/workflows/vitrine.yml">Atualização automática toda semana · dados até dez/2026</a>
           </article>
 
           <article class="pq-item" id="projeto-voos" data-projeto="voos">
@@ -2149,6 +2162,7 @@
           <li><a href="/voos/">Atrasos de voos no Brasil</a></li>
           <li><a href="/comercio-exterior-brasileiro/">Comércio exterior até 2030</a></li>
           <li><a href="/agente-revoada/">IA que joga sozinha</a></li>
+          <li><a href="/gasolina/">Preço da gasolina por posto</a></li>
           <li><a href="/rede-neural/">Como uma rede neural aprende?</a></li>
           <li><a href="/algoritmos-geneticos/">Carros que evoluem</a></li>
           <li><a href="/llm-por-dentro/">Como um LLM pensa</a></li>
@@ -2210,8 +2224,8 @@
   }
 })();
 </script>
-<script src="/i18n.js?v=rede1"></script>
+<script src="/i18n.js?v=gasolina1"></script>
 <script src="/quadros.js?v=1" defer></script>
-<script src="/projetos.js?v=2"></script>
+<script src="/projetos.js?v=3"></script>
 </body>
 </html>

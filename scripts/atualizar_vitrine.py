@@ -12,6 +12,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import statistics
 import urllib.request
 from pathlib import Path
 
@@ -32,6 +33,22 @@ def rede() -> list[dict]:
     """Acerto no círculo por número de neurônios (rede-neural/resultados.json, gerado por experimentos.mjs)."""
     r = json.loads((SITE / "rede-neural" / "resultados.json").read_text(encoding="utf-8"))
     return [{"neuronios": x["neuronios"], "acerto": x["teste"]} for x in r["neuronios"]]
+
+
+def postos() -> dict:
+    """Preços por posto, gerados por atualizar_gasolina.py."""
+    return json.loads((SITE / "gasolina" / "postos.json").read_text(encoding="utf-8"))
+
+
+def gasolina() -> list[dict]:
+    """Preço de cada posto, em centavos, em quatro cidades, e a distância entre as posições 10% e 90%."""
+    cidades = {(c["uf"], c["nome"]): [p[0] for p in c["postos"]] for c in postos()["cidades"]}
+    linhas = []
+    for onde in [("SP", "São Paulo"), ("GO", "Goiânia"), ("RJ", "Rio de Janeiro"), ("PR", "Curitiba")]:
+        if len(precos := cidades.get(onde, [])) >= 10:
+            q = statistics.quantiles(precos, n=10, method="inclusive")
+            linhas.append({"cidade": onde[1], "distancia": round(q[8] - q[0]), "precos": precos})
+    return sorted(linhas, key=lambda x: -x["distancia"])
 
 
 def voos() -> list[dict]:
@@ -99,6 +116,7 @@ def atualizacao() -> dict:
     ini, fim = (int(x) for x in indice["start"].split("-")), (int(x) for x in indice["end"].split("-"))
     (a0, m0), (a1, m1) = ini, fim
     return {
+        "gasolina": {"ate": postos()["ate"][:7]},
         "voos": {"ate": max(r["mes"] for r in serie)},
         "comex": {"ate": proj["cutoff"], "exportacao_2030_bi": round(float(anual["2030"]["export"]) / 1e9, 1)},
         "aeroportos": {"inicio": indice["start"], "ate": indice["end"], "meses": (a1 - a0) * 12 + m1 - m0 + 1,
@@ -109,7 +127,7 @@ def atualizacao() -> dict:
 def main() -> None:
     saida = SITE / "dados" / "vitrine.json"
     saida.parent.mkdir(exist_ok=True)
-    dados = {"rede": rede(), "voos": voos(), "comex": comex(), "aeroportos": aeroportos(), "revoada": revoada(), "geneticos": geneticos(), "llm": llm(), "rag": rag(),
+    dados = {"rede": rede(), "gasolina": gasolina(), "voos": voos(), "comex": comex(), "aeroportos": aeroportos(), "revoada": revoada(), "geneticos": geneticos(), "llm": llm(), "rag": rag(),
              "atualizacao": atualizacao()}
     saida.write_text(json.dumps(dados, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(json.dumps(dados["aeroportos"], ensure_ascii=False))
