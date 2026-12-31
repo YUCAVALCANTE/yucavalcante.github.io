@@ -1,0 +1,194 @@
+{
+ "antes": [
+  "2026-06-01",
+  "2026-06-30"
+ ],
+ "depois": [
+  "2026-11-30",
+  "2026-12-26"
+ ],
+ "dispersao": [
+  {
+   "uf": "SP",
+   "cidade": "SAO PAULO",
+   "postos": 308,
+   "distancia": 1.1,
+   "preco_mais_comum": 5.99,
+   "fracao_mais_comum": 0.146
+  },
+  {
+   "uf": "SP",
+   "cidade": "GUARULHOS",
+   "postos": 41,
+   "distancia": 1.0,
+   "preco_mais_comum": 6.49,
+   "fracao_mais_comum": 0.122
+  },
+  {
+   "uf": "GO",
+   "cidade": "GOIANIA",
+   "postos": 49,
+   "distancia": 0.9,
+   "preco_mais_comum": 6.84,
+   "fracao_mais_comum": 0.204
+  },
+  {
+   "uf": "AM",
+   "cidade": "MANAUS",
+   "postos": 52,
+   "distancia": 0.85,
+   "preco_mais_comum": 6.59,
+   "fracao_mais_comum": 0.192
+  },
+  {
+   "uf": "SP",
+   "cidade": "CAMPINAS",
+   "postos": 53,
+   "distancia": 0.8,
+   "preco_mais_comum": 6.69,
+   "fracao_mais_comum": 0.208
+  },
+  {
+   "uf": "SP",
+   "cidade": "JUNDIAI",
+   "postos": 31,
+   "distancia": 0.67,
+   "preco_mais_comum": 6.49,
+   "fracao_mais_comum": 0.194
+  },
+  {
+   "uf": "SP",
+   "cidade": "RIBEIRAO PRETO",
+   "postos": 42,
+   "distancia": 0.58,
+   "preco_mais_comum": 6.39,
+   "fracao_mais_comum": 0.214
+  },
+  {
+   "uf": "RJ",
+   "cidade": "RIO DE JANEIRO",
+   "postos": 134,
+   "distancia": 0.5,
+   "preco_mais_comum": 6.49,
+   "fracao_mais_comum": 0.231
+  },
+  {
+   "uf": "SP",
+   "cidade": "FRANCA",
+   "postos": 30,
+   "distancia": 0.46,
+   "preco_mais_comum": 6.69,
+   "fracao_mais_comum": 0.367
+  },
+  {
+   "uf": "RS",
+   "cidade": "PORTO ALEGRE",
+   "postos": 46,
+   "distancia": 0.42,
+   "preco_mais_comum": 6.49,
+   "fracao_mais_comum": 0.283
+  },
+  {
+   "uf": "MA",
+   "cidade": "SAO LUIS",
+   "postos": 51,
+   "distancia": 0.41,
+   "preco_mais_comum": 5.99,
+   "fracao_mais_comum": 0.216
+  },
+  {
+   "uf": "MG",
+   "cidade": "BELO HORIZONTE",
+   "postos": 55,
+   "distancia": 0.4,
+   "preco_mais_comum": 6.49,
+   "fracao_mais_comum": 0.509
+  },
+  {
+   "uf": "DF",
+   "cidade": "BRASILIA",
+   "postos": 59,
+   "distancia": 0.38,
+   "preco_mais_comum": 6.55,
+   "fracao_mais_comum": 0.22
+  },
+  {
+   "uf": "MS",
+   "cidade": "CAMPO GRANDE",
+   "postos": 50,
+   "distancia": 0.37,
+   "preco_mais_comum": 6.29,
+   "fracao_mais_comum": 0.28
+  },
+  {
+   "uf": "PI",
+   "cidade": "TERESINA",
+   "postos": 37,
+   "distancia": 0.31,
+   "preco_mais_comum": 6.39,
+   "fracao_mais_comum": 0.297
+  },
+  {
+   "uf": "MG",
+   "cidade": "CONTAGEM",
+   "postos": 34,
+   "distancia": 0.23,
+   "preco_mais_comum": 6.49,
+   "fracao_mais_comum": 0.412
+  },
+  {
+   "uf": "MT",
+   "cidade": "CUIABA",
+   "postos": 31,
+   "distancia": 0.22,
+   "preco_mais_comum": 6.99,
+   "fracao_mais_comum": 0.355
+  },
+  {
+   "uf": "RS",
+   "cidade": "CAXIAS DO SUL",
+   "postos": 32,
+   "distancia": 0.2,
+   "preco_mais_comum": 6.09,
+   "fracao_mais_comum": 0.344
+  },
+  {
+   "uf": "CE",
+   "cidade": "FORTALEZA",
+   "postos": 45,
+   "distancia": 0.14,
+   "preco_mais_comum": 6.65,
+   "fracao_mais_comum": 0.511
+  },
+  {
+   "uf": "PE",
+   "cidade": "RECIFE",
+   "postos": 43,
+   "distancia": 0.14,
+   "preco_mais_comum": 6.77,
+   "fracao_mais_comum": 0.233
+  },
+  {
+   "uf": "PR",
+   "cidade": "CURITIBA",
+   "postos": 62,
+   "distancia": 0.13,
+   "preco_mais_comum": 6.99,
+   "fracao_mais_comum": 0.645
+  }
+ ],
+ "bandeira": {
+  "cidades": 183,
+  "branca_mais_barata": 160,
+  "mediana": 0.17,
+  "media": 0.23
+ },
+ "persistencia": {
+  "postos": 3563,
+  "caros": 870,
+  "caros_continuam": 0.741,
+  "todos_acima": 0.377,
+  "baratos": 843,
+  "baratos_continuam": 0.715
+ }
+}
