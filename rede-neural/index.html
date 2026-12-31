@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como uma rede neural aprende? · Yury Cavalcante</title>
+<link rel="canonical" href="https://yucavalcante.com/rede-neural/">
+<meta name="description" content="Uma rede neural pequena aprende a separar dois grupos de pontos ao vivo, no seu navegador. Desenhe os seus pontos, mude os neurônios e o ritmo e veja o que acontece por dentro.">
+<meta property="og:title" content="Como uma rede neural aprende?">
+<meta property="og:description" content="Desenhe os pontos, mude os neurônios e veja a rede aprender ao vivo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23cf2a15'/%3E%3Cpath d='M9 10L23 16M9 22L23 16' stroke='white' stroke-width='2'/%3E%3Ccircle cx='9' cy='10' r='3.5' fill='white'/%3E%3Ccircle cx='9' cy='22' r='3.5' fill='white'/%3E%3Ccircle cx='23' cy='16' r='3.5' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top">
+  <a class="marca" href="/">Yury Cavalcante</a>
+  <nav>
+    <a href="#demo">Demo</a>
+    <a href="#por-dentro">Por dentro</a>
+    <a href="#medidas">Medidas</a>
+    <a href="https://github.com/YUCAVALCANTE/yucavalcante.github.io/tree/main/rede-neural">Código</a>
+  </nav>
+</header>
+
+<main>
+<section class="abre">
+  <h1>Como uma rede neural aprende?</h1>
+  <p>Errando, medindo o erro e se corrigindo um pouco, centenas de vezes. Abaixo, uma rede tenta separar pontos vermelhos de pontos pretos. Ela não sabe o que é um círculo nem uma espiral. Só recebe a posição de cada ponto e a cor certa.</p>
+</section>
+
+<section id="demo" aria-label="Demonstração">
+  <div class="missoes" role="group" aria-label="Missões" id="missoes"></div>
+  <div class="missao" aria-live="polite"><h2 id="mTitulo"></h2><p id="mTexto"></p></div>
+
+  <div class="mesa">
+    <div class="campo">
+      <canvas id="campo" role="img" aria-label="Campo de pontos com a fronteira que a rede aprendeu"></canvas>
+      <div class="linha">
+        <div class="seg" role="group" aria-label="Cor do ponto que você acrescenta">
+          <button type="button" data-cor="1" aria-pressed="true"><i class="ver"></i>Vermelho</button>
+          <button type="button" data-cor="0" aria-pressed="false"><i class="pre"></i>Preto</button>
+        </div>
+        <button type="button" class="leve" id="limpar">Limpar e desenhar o meu</button>
+      </div>
+      <p class="nota">Clique no campo para acrescentar pontos. O fundo mostra o palpite da rede para cada lugar, e a linha clara é onde ela fica em dúvida.</p>
+    </div>
+
+    <div class="lado">
+      <canvas id="fio" role="img" aria-label="Neurônios da rede e as ligações entre eles"></canvas>
+      <p class="nota">Cada círculo grande é um neurônio e mostra o que ele enxerga do campo. Quanto mais grossa a ligação, maior o peso dela. Vermelha puxa para o vermelho, escura puxa para o preto.</p>
+      <div class="placar">
+        <div><b id="vRodada">0</b><span>rodadas de treino</span></div>
+        <div><b id="vTreino">–</b><span>acerto nos pontos vistos</span></div>
+        <div><b id="vTeste">–</b><span id="rTeste">acerto em 500 pontos novos</span></div>
+      </div>
+      <canvas id="curva" role="img" aria-label="Erro ao longo do treino"></canvas>
+      <div class="linha botoes">
+        <button type="button" class="btn forte" id="tocar">Treinar</button>
+        <button type="button" class="btn" id="umPasso">Uma rodada</button>
+        <button type="button" class="btn" id="zerar">Recomeçar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ajustes">
+    <div class="grupo"><span id="lDesenho">Desenho dos pontos</span>
+      <div class="seg" role="group" aria-labelledby="lDesenho" id="desenhos">
+        <button type="button" data-v="grupos">Dois grupos</button><button type="button" data-v="circulo">Círculo</button><button type="button" data-v="xadrez">Xadrez</button><button type="button" data-v="espiral">Espiral</button>
+      </div></div>
+    <div class="grupo"><span id="lCamadas">Camadas escondidas</span>
+      <div class="seg" role="group" aria-labelledby="lCamadas" id="camadas">
+        <button type="button" data-v="0">Nenhuma</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button>
+      </div></div>
+    <label class="grupo" for="neuronios"><span>Neurônios por camada: <b id="oNeuronios"></b></span><input id="neuronios" type="range" min="1" max="8" step="1"></label>
+    <label class="grupo" for="ritmo"><span>Ritmo de aprendizado: <b id="oRitmo"></b></span><input id="ritmo" type="range" min="0" max="6" step="1"></label>
+  </div>
+</section>
+
+<section id="por-dentro" class="faixa">
+  <div class="dentro">
+    <h2>Um ajuste, visto de perto</h2>
+    <p>O treino inteiro é este ciclo repetido. Aqui ele acontece com um único ponto, usando uma cópia da rede de cima do jeito que ela está agora. O primeiro da fila é o ponto em que ela mais erra.</p>
+    <ol class="ciclo" id="ciclo">
+      <li><h3>Palpite</h3><b data-c="palpite"></b><p data-c="palpiteT"></p></li>
+      <li><h3>Erro</h3><b data-c="erro"></b><p data-c="erroT"></p></li>
+      <li><h3>Culpa</h3><b data-c="culpa"></b><p data-c="culpaT"></p></li>
+      <li><h3>Ajuste</h3><b data-c="depois"></b><p data-c="depoisT"></p></li>
+    </ol>
+    <div class="linha"><button type="button" class="btn claro" id="outro">Ajustar com outro ponto</button></div>
+  </div>
+</section>
+
+<section class="texto">
+  <h2>O que cada peça faz</h2>
+  <div class="pecas">
+    <div><h3>Neurônio</h3><p>Uma conta: multiplica cada entrada por um peso, soma, junta um ajuste fixo e passa o resultado por uma curva. Sozinho, só consegue dividir o campo com uma linha reta.</p></div>
+    <div><h3>Curva de ativação</h3><p>É a dobra no fim da conta. Sem ela, empilhar camadas não adiantaria nada: linha reta somada com linha reta continua sendo linha reta.</p></div>
+    <div><h3>Camada escondida</h3><p>Vários neurônios olhando o mesmo ponto, cada um com a sua linha. A camada seguinte combina as linhas e forma curvas, ilhas e espirais.</p></div>
+    <div><h3>Ritmo de aprendizado</h3><p>O tamanho do passo a cada correção. Pequeno demais, a rede quase não anda. Grande demais, ela passa do ponto e se perde.</p></div>
+  </div>
+  <p class="fim">Nada disso é um cérebro. É uma conta comprida, com muitos números ajustados aos poucos. Falo mais disso no artigo <a href="https://medium.com/@yucavalcante/rede-neural-n%C3%A3o-%C3%A9-c%C3%A9rebro-o-que-realmente-acontece-quando-uma-m%C3%A1quina-aprende-003c1bf67609">Rede neural não é cérebro</a>.</p>
+</section>
+
+<section id="medidas" class="texto">
+  <h2>Três neurônios fecham um círculo</h2>
+  <p>Treinei dez redes diferentes de cada tipo e medi o acerto em mil pontos que elas nunca viram.</p>
+  <div class="medidas">
+    <figure><figcaption>Acerto no círculo, pelo número de neurônios</figcaption><div class="barras" id="gNeuronios"></div><p>Com uma linha não dá para cercar nada, e com duas sobra um lado aberto. Com três, a rede monta um triângulo de cantos arredondados em volta do círculo.</p></figure>
+    <figure><figcaption>Acerto no círculo depois de 100 rodadas, pelo ritmo</figcaption><div class="barras" id="gRitmo"></div><p>O ritmo certo faz mais diferença do que se imagina. A mesma rede vai de quase perfeita a um cara ou coroa.</p></figure>
+    <figure><figcaption>Com poucos pontos e parte das cores trocada</figcaption><div class="barras" id="gDecorar"></div><p>Foram 40 pontos, 15% deles com a cor errada. Na média, a rede maior (duas camadas de oito) acerta mais nos pontos que viu e menos nos novos, que têm sempre a cor certa. Ela decorou os erros junto com o resto. A menor tem dois neurônios.</p></figure>
+  </div>
+  <p class="nota">Redes escritas do zero em JavaScript, sem biblioteca. Para refazer as medidas: <code>node rede-neural/experimentos.mjs</code>.</p>
+</section>
+</main>
+<footer><a href="/#projeto-rede-neural">Voltar aos projetos</a></footer>
+<script type="module" src="demo.mjs"></script>
+</body>
+</html>

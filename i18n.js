@@ -134,7 +134,13 @@
     'este site e os painéis': 'this site and the dashboards',
 
     // Projetos
-    'Sete perguntas que respondi com dados. Escolha uma e veja a resposta se formar.': 'Seven questions I answered with data. Pick one and watch the answer take shape.',
+    'Quantos neurônios fecham um círculo?': 'How many neurons does it take to close a circle?',
+    'Como uma rede neural aprende?': 'How does a neural network learn?',
+    'Uma rede escrita do zero aprende ao vivo no seu navegador. Desenhe os pontos, mude os neurônios e o ritmo e veja o que cada neurônio enxerga. Com missões guiadas, um ajuste visto número a número e medidas em dez redes de cada tipo.': 'A network written from scratch learns live in your browser. Draw the points, change the neurons and the learning rate, and see what each neuron sees. With guided missions, one update shown number by number, and measurements on ten networks of each kind.',
+    'Rede neural do zero': 'Neural network from scratch',
+    'Retropropagação': 'Backpropagation',
+    'Treinar a rede →': 'Train the network →',
+    'Oito perguntas que respondi com dados. Escolha uma e veja a resposta se formar.': 'Eight questions I answered with data. Pick one and watch the answer take shape.',
     'Seu voo vai atrasar?': 'Will your flight be late?',
     'Quanto o Brasil vai exportar em 2030?': 'How much will Brazil export in 2030?',
     'Por onde o Brasil exporta de avião?': 'Where does Brazil export by air?',

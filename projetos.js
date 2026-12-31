@@ -53,6 +53,22 @@
      de, ate    opção em que a animação começa e opção em que ela para
      ver(i)     { n: número grande, s: frase, d: formação } */
   const PROJETOS = {
+    rede: (d) => {
+      const frases = [
+        ['de acerto sem camada escondida. Uma linha reta não cerca nada: é cara ou coroa.', 'correct with no hidden layer. A straight line cannot enclose anything: it is a coin toss.'],
+        ['de acerto com um neurônio. A rede separa só um lado do círculo.', 'correct with one neuron. The network only cuts off one side of the circle.'],
+        ['de acerto com dois neurônios. Ainda sobra um lado aberto.', 'correct with two neurons. One side is still open.'],
+        ['de acerto com três neurônios. Três linhas já fecham o círculo.', 'correct with three neurons. Three lines are enough to close the circle.'],
+        ['de acerto com quatro neurônios. O quarto quase não muda nada.', 'correct with four neurons. The fourth barely changes anything.'],
+      ];
+      return {
+        legenda: () => L('100 círculos representam pontos que a rede nunca viu. Cheio: ela disse se estava dentro ou fora do círculo e acertou.', '100 circles stand for points the network never saw. Filled: it said inside or outside the circle and got it right.'),
+        opcoes: () => d.map((x) => (x.neuronios ? String(x.neuronios) : L('Nenhum neurônio', 'No neurons'))),
+        de: 0, ate: Math.max(0, d.findIndex((x) => x.neuronios === 3)),
+        ver: (i) => { const n = Math.round(d[i].acerto * 100); return { n: `${n}%`, s: L(...frases[d[i].neuronios]), d: cem(n) }; },
+      };
+    },
+
     voos: (d) => ({
       legenda: () => L('Cada círculo é um voo. Cheio: chegou com mais de 15 minutos de atraso.', 'Each circle is a flight. Filled: it arrived more than 15 minutes late.'),
       faixa: { rotulo: (i) => L(`Risco previsto pelo modelo: faixa ${i + 1} de ${d.length}`, `Risk predicted by the model: band ${i + 1} of ${d.length}`), min: 0, max: d.length - 1 },
@@ -297,5 +313,11 @@
     tela.addEventListener('pointerleave', () => { px = py = -999; anda(); });
 
     if (!peloEndereco()) abrir(botoes[0].dataset.projeto);
+    // Num link direto, o navegador rola até a âncora antes de o resto da página ganhar altura: ajusta de novo no fim
+    else if (document.readyState !== 'complete') {
+      let mexeu = false;
+      for (const e of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(e, () => { mexeu = true; }, { once: true, passive: true });
+      addEventListener('load', () => setTimeout(() => { if (!mexeu) raiz.scrollIntoView(); }), { once: true });
+    }
   }).catch((erro) => { raiz.classList.remove('viva'); console.error('Projetos:', erro); });
 })();
