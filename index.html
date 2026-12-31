@@ -844,6 +844,8 @@
         <a href="#projetos" aria-haspopup="true">Projetos</a>
         <div class="nav-sub">
           <a href="#projeto-rede-neural">Como uma rede neural aprende?</a>
+          <a href="#projeto-enganar">Como enganar uma IA que enxerga</a>
+          <a href="#projeto-som">Foto enviada pelo som</a>
           <a href="#projeto-gasolina">Preço da gasolina por posto</a>
           <a href="#projeto-teste-ab">O que é um teste A/B</a>
           <a href="#projeto-streaming">Recomendador de filmes</a>
@@ -1125,7 +1127,7 @@
   <div class="in">
     <div class="sec-head">
       <h2 id="projetos-titulo">Projetos</h2>
-      <p>Quinze perguntas que respondi com dados. Escolha uma e veja a resposta se formar.</p>
+      <p>Dezessete perguntas que respondi com dados. Escolha uma e veja a resposta se formar.</p>
     </div>
 
     <!--
@@ -1135,6 +1137,8 @@
     <div class="perguntas">
       <div class="pq-lista" role="group" aria-label="Projetos">
         <button type="button" data-projeto="rede" aria-pressed="false"><span>Quantos neurônios fecham um círculo?</span><small>Como uma rede neural aprende?</small></button>
+        <button type="button" data-projeto="enganar" aria-pressed="false"><span>Dá para enganar uma IA sem ninguém perceber?</span><small>Como enganar uma IA que enxerga</small></button>
+        <button type="button" data-projeto="som" aria-pressed="false"><span>Dá para mandar uma foto pelo som?</span><small>Foto enviada pelo som</small></button>
         <button type="button" data-projeto="gasolina" aria-pressed="false"><span>Você está pagando caro na gasolina?</span><small>Preço da gasolina por posto</small></button>
         <button type="button" data-projeto="testeab" aria-pressed="false"><span>Quando um teste A/B mente?</span><small>O que é um teste A/B</small></button>
         <button type="button" data-projeto="streaming" aria-pressed="false"><span>Por que o streaming parece te conhecer?</span><small>Recomendador de filmes</small></button>
@@ -1166,6 +1170,26 @@
               <a class="btn primary" href="/rede-neural/">Treinar a rede →</a>
               <a class="btn" href="https://github.com/YUCAVALCANTE/yucavalcante.github.io/tree/main/rede-neural"><svg class="i fill"><use href="#i-github"/></svg>Código</a>
               <a class="btn" href="https://medium.com/@yucavalcante/rede-neural-n%C3%A3o-%C3%A9-c%C3%A9rebro-o-que-realmente-acontece-quando-uma-m%C3%A1quina-aprende-003c1bf67609">Artigo</a>
+            </div>
+          </article>
+
+          <article class="pq-item" id="projeto-enganar" data-projeto="enganar">
+            <h3>Como enganar uma IA que enxerga</h3>
+            <p>Escolha uma foto e o que a IA deve ver nela. Mudanças quase invisíveis nas cores transformam um café em torradeira, ao vivo no seu navegador.</p>
+            <ul class="tags"><li>Visão computacional</li><li>Exemplos adversariais</li><li>TensorFlow.js</li></ul>
+            <div class="actions">
+              <a class="btn primary" href="/enganar-ia/">Enganar a IA →</a>
+              <a class="btn" href="https://github.com/YUCAVALCANTE/yucavalcante.github.io/tree/main/enganar-ia"><svg class="i fill"><use href="#i-github"/></svg>Código</a>
+            </div>
+          </article>
+
+          <article class="pq-item" id="projeto-som" data-projeto="som">
+            <h3>Foto enviada pelo som</h3>
+            <p>Um aparelho toca a foto, o outro escuta e desenha, linha por linha. É o mesmo princípio que a Estação Espacial usa para mandar imagens por rádio.</p>
+            <ul class="tags"><li>Processamento de sinais</li><li>Web Audio</li><li>JavaScript</li></ul>
+            <div class="actions">
+              <a class="btn primary" href="/foto-pelo-som/">Tocar uma foto →</a>
+              <a class="btn" href="https://github.com/YUCAVALCANTE/yucavalcante.github.io/tree/main/foto-pelo-som"><svg class="i fill"><use href="#i-github"/></svg>Código</a>
             </div>
           </article>
 
@@ -2248,6 +2272,8 @@
           <li><a href="/voos/">Atrasos de voos no Brasil</a></li>
           <li><a href="/comercio-exterior-brasileiro/">Comércio exterior até 2030</a></li>
           <li><a href="/agente-revoada/">IA que joga sozinha</a></li>
+          <li><a href="/enganar-ia/">Como enganar uma IA que enxerga</a></li>
+          <li><a href="/foto-pelo-som/">Foto enviada pelo som</a></li>
           <li><a href="/rota/">Rota pelas capitais</a></li>
           <li><a href="/cores/">Cores da sua foto</a></li>
           <li><a href="/boato/">Boato em uma cidade</a></li>
@@ -2316,8 +2342,8 @@
   }
 })();
 </script>
-<script src="/i18n.js?v=tres1"></script>
+<script src="/i18n.js?v=som1"></script>
 <script src="/quadros.js?v=1" defer></script>
-<script src="/projetos.js?v=7"></script>
+<script src="/projetos.js?v=8"></script>
 </body>
 </html>

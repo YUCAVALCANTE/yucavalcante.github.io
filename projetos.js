@@ -138,6 +138,35 @@
       },
     }),
 
+    enganar: (d) => ({
+      legenda: () => L('100 tentativas de enganar a IA, com 10 fotos. Cheio: a resposta dela mudou.', '100 attempts to fool the AI, with 10 photos. Filled: its answer changed.'),
+      opcoes: () => [L('Mudança ao acaso', 'Random change'), ...d.map((x) => L(`Até ${x.maximo} de 255`, `Up to ${x.maximo} of 255`))],
+      de: 0, ate: d.length,
+      ver: (i) => {
+        const x = i ? d[i - 1] : d.at(-1), n = i ? x.enganou : x.acaso;
+        return {
+          n: L(`${n} em 100`, `${n} in 100`), d: cem(n),
+          s: i ? L('vezes a IA viu exatamente o que eu escolhi, com as cores mudando só isso.', 'times the AI saw exactly what I chose, with colors changing only that much.')
+            : L('trocaram de resposta quando as cores mudaram ao acaso. Mexer sem direção quase não engana.', 'changed their answer when colors shifted at random. Without a direction, it barely fools the AI.'),
+        };
+      },
+    }),
+
+    som: (d) => ({
+      legenda: () => L('100 círculos são os pontos de uma foto tocada como som. Cheio: chegou com a cor certa.', '100 circles are the dots of a photo played as sound. Filled: arrived with the right color.'),
+      faixa: { rotulo: (i) => L(`Barulho na sala: ${num(d[i].ruido * 100)}% da força do som`, `Noise in the room: ${num(d[i].ruido * 100)}% of the sound’s power`), min: 0, max: d.length - 1 },
+      de: d.length - 1, ate: Math.max(0, d.findIndex((x) => x.ruido === 0.1)),
+      ver: (i) => {
+        const n = Math.round(d[i].certos * 100);
+        return {
+          n: L(`${n} em 100`, `${n} in 100`), d: cem(n),
+          s: n === 0 ? L('chegam. O barulho é tanto que nem o começo da foto é encontrado.', 'arrive. The noise is so loud that not even the start of the photo is found.')
+            : n < 60 ? L('chegam com a cor certa. A imagem fica manchada, mas ainda dá para reconhecer.', 'arrive with the right color. The image gets speckled, but you can still recognize it.')
+              : L('chegam com a cor certa, em 37 segundos de chiado.', 'arrive with the right color, in 37 seconds of chirping.'),
+        };
+      },
+    }),
+
     rota: (d) => ({
       legenda: () => L('Cada círculo vale 100 km de viagem. Os cheios são as 27 capitais.', 'Each circle is 100 km of travel. The filled ones are the 27 state capitals.'),
       opcoes: () => [L('Ordem sorteada', 'Random order'), L('Sempre a mais perto', 'Always the nearest'), L('Menor possível', 'Shortest possible')],

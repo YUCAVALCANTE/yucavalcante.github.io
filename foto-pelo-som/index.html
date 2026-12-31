@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dá para mandar uma foto pelo som? · Yury Cavalcante</title>
+<link rel="canonical" href="https://yucavalcante.com/foto-pelo-som/">
+<meta name="description" content="Um aparelho toca a foto, o outro escuta e desenha, linha por linha. É o mesmo princípio que a Estação Espacial usa para mandar imagens por rádio.">
+<meta property="og:title" content="Dá para mandar uma foto pelo som?">
+<meta property="og:description" content="Um aparelho toca a foto, o outro escuta e desenha. A imagem não passa pela internet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23cf2a15'/%3E%3Ccircle cx='11' cy='12' r='4' fill='white'/%3E%3Ccircle cx='21' cy='12' r='4' fill='white' opacity='.7'/%3E%3Ccircle cx='16' cy='21' r='4' fill='white' opacity='.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top">
+  <a class="marca" href="/">Yury Cavalcante</a>
+  <nav>
+    <a href="#foto">Tocar uma foto</a>
+    <a href="#como">Como funciona</a>
+    <a href="https://github.com/YUCAVALCANTE/yucavalcante.github.io/tree/main/foto-pelo-som">Código</a>
+  </nav>
+</header>
+
+<main>
+<h1>Dá para mandar uma foto pelo som?</h1>
+
+<section class="jogo" id="foto" aria-label="Mandar uma foto pelo som">
+  <div class="palco" id="palco">
+    <canvas id="tela" width="320" height="240" role="img" aria-label="Foto que está chegando pelo som"></canvas>
+    <div class="andar"><i id="andar"></i></div>
+    <p id="aviso" role="status">Preparando o som…</p>
+    <canvas id="tons" aria-hidden="true"></canvas>
+    <p class="nota">Os tons da última linha que chegou, da esquerda para a direita. Quanto mais alto o ponto, mais agudo o som e mais clara a foto.</p>
+    <div class="acoes"><button type="button" id="guardar">Guardar a foto recebida</button></div>
+  </div>
+  <div class="lado">
+    <div class="bloco">
+      <h2>Mandar</h2>
+      <div class="amostras" id="amostras" role="group" aria-label="Fotos de exemplo"></div>
+      <div class="acoes"><label class="botao envio">Usar uma foto minha<input id="arquivo" type="file" accept="image/*"></label><button type="button" id="wav">Guardar o som</button></div>
+      <button type="button" class="forte grande" id="tocar" disabled>Tocar esta foto</button>
+      <label class="regua"><span>Barulho na sala: <b id="oB"></b></span><input id="barulho" type="range" min="0" max="100" step="1" value="0"></label>
+      <p class="nota">Dura 37 segundos e faz um chiado agudo: comece com o volume baixo. Mexa no barulho enquanto a foto chega.</p>
+    </div>
+    <div class="bloco" id="receber">
+      <h2>Receber em outro aparelho</h2>
+      <div class="duo"><p class="nota">Abra esta página no celular e toque em “Escutar”. Depois, toque a foto no computador, com o celular a um palmo da caixa de som.</p><img src="qr.svg" alt="Código QR que abre esta página no celular"></div>
+      <div class="acoes"><button type="button" id="escutar">Escutar</button><label class="botao envio">Abrir um som<input id="som" type="file" accept="audio/*"></label></div>
+      <p class="nota">O som do microfone é lido no próprio aparelho e não é gravado nem enviado.</p>
+    </div>
+  </div>
+</section>
+
+<section class="como" id="como">
+  <h2>Como uma foto vira som</h2>
+  <div class="passos">
+    <div><h3>Cada ponto é uma nota</h3><p>A foto é lida da esquerda para a direita, como um texto. Um ponto escuro vira um tom de 1.500 Hz, e um claro, de 2.300 Hz. Cada um dura menos de um milésimo de segundo.</p></div>
+    <div><h3>Um tom avisa a linha nova</h3><p>A cada linha toca um tom mais grave, de 1.200 Hz. É assim que quem escuta sabe onde recomeçar, mesmo se perder um pedaço.</p></div>
+    <div><h3>A cor vai no fim da linha</h3><p>Primeiro vai o brilho. A cor vai depois, com metade do tempo, porque o nosso olho percebe menos os detalhes dela.</p></div>
+  </div>
+  <p>Isso se chama televisão de varredura lenta. Radioamadores usam há décadas, e a <a href="https://amsat-uk.org/beginners/iss-sstv/">Estação Espacial Internacional</a> manda fotos assim para quem estiver escutando. O formato desta página é o Robot 36, então o som também abre em outros programas de radioamador.</p>
+</section>
+
+<section class="caixa">
+  <div><h2>O barulho mancha, mas não apaga</h2><p>Mandei cinco fotos com cada nível de barulho e contei quantos pontos chegaram com a cor certa.</p><p>Mesmo com um barulho tão forte quanto a foto, dá para reconhecer a imagem. Com três vezes essa força, nem o começo dela é encontrado.</p></div>
+  <ul id="medidas"></ul>
+</section>
+
+<section class="dados">
+  <h2>O que pode dar errado</h2>
+  <p>Paredes devolvem o som atrasado, e esse eco cria riscos na foto. Por isso, aproxime os aparelhos. Chamadas, fones sem fio e programas que “limpam” o microfone também atrapalham, porque tratam o chiado como ruído.</p>
+  <p>As medidas foram feitas no computador, com ruído somado ao som, e não em uma sala de verdade. Conto como certo o ponto cuja cor chegou com até 10% de diferença. Para refazer: <code>node foto-pelo-som/experimentos.mjs</code>.</p>
+  <p>As pinturas são de domínio público, do acervo aberto do <a href="https://www.clevelandart.org/open-access">Cleveland Museum of Art</a>: <a href="https://www.clevelandart.org/art/1947.209">Van Gogh</a>, <a href="https://www.clevelandart.org/art/1965.233">Church</a> e <a href="https://www.clevelandart.org/art/1942.647">Turner</a>. A gata Chelsea (Stefan van der Walt) e o café (Rachel Michetti) são de uso livre e vêm do <a href="https://scikit-image.org/docs/stable/api/skimage.data.html">scikit-image</a>.</p>
+</section>
+</main>
+<footer><a href="/#projeto-som">Voltar aos projetos</a></footer>
+<script type="module" src="pagina.mjs"></script>
+</body>
+</html>
