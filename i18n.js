@@ -233,7 +233,7 @@
 
     // Open source
     'Open source': 'Open source',
-    'Quinze projetos, do espaço aos museus. Cada um parte de uma pergunta própria, com o código aberto ou a caminho de abrir.': 'Fifteen projects, from space to museums. Each one starts from its own question, with the code open or on its way to being open.',
+    'Dezesseis projetos, do espaço à mesa do restaurante. Cada um parte de uma pergunta própria, com o código aberto ou a caminho de abrir.': 'Sixteen projects, from space to the restaurant table. Each one starts from its own question, with the code open or on its way to being open.',
     // Respingo
     'O nome Respingo bordado em ponto cruz numa toalha de linho, com uma taça de vinho tinto vista de cima e uma mancha': 'The name Respingo in cross-stitch on a linen tablecloth, with a glass of red wine seen from above and a stain',
     'O vinho certo, sem lorota': 'The right wine, no sales talk',
@@ -249,7 +249,7 @@
     'modelo multimodal': 'multimodal model',
     'busca com fontes': 'sourced search',
     'Primeira versão em teste, ainda fechada': 'First version being tested, not public yet',
-    'Um conselheiro de vinhos, bibliotecas Python, tecnologia para a autonomia das pessoas e correções enviadas a projetos de outros autores.': 'A wine adviser, Python libraries, technology for human autonomy, and fixes contributed to other people\'s projects.',
+    'Bibliotecas Python, tecnologia para a autonomia das pessoas e correções enviadas a projetos de outros autores.': 'Python libraries, technology for human autonomy, and fixes contributed to other people\'s projects.',
     'em planejamento': 'planning',
     'início jan/2027': 'starts Jan 2027',
     'v1.0 dez/2027': 'v1.0 Dec 2027',
