@@ -74,6 +74,7 @@
     'Projetos': 'Projects',
     'Textos': 'Writing',
     'Contato': 'Contact',
+    'E-mail': 'Email',
     'Seções': 'Sections',
     'Idioma': 'Language',
     'Ir para Sobre': 'Go to About',
@@ -306,7 +307,14 @@
 
     // Open source
     'Open source': 'Open source',
-    'Dezesseis projetos, do espaço à mesa do restaurante. Cada um parte de uma pergunta própria, com o código aberto ou a caminho de abrir.': 'Sixteen projects, from space to the restaurant table. Each one starts from its own question, with the code open or on its way to being open.',
+    'Dezessete projetos, do espaço à mesa do restaurante. Cada um parte de uma pergunta própria, com o código aberto ou a caminho de abrir.': 'Seventeen projects, from space to the restaurant table. Each one starts from its own question, with the code open or on its way to being open.',
+    // Aurora
+    'O nome Aurora em vitral, sobre um pôr do sol com bolhas azuis, um satélite e um trator': 'The name Aurora in stained glass, over a sunset with blue bubbles, a satellite and a tractor',
+    'O GPS vai tremer hoje à noite?': 'Will GPS shake tonight?',
+    'Um aviso, antes de anoitecer, para quem depende do GPS de precisão no campo, no mapa e na obra.': 'A warning, before nightfall, for those who rely on precision GPS in the field, in mapping and on site.',
+    'Uma rede neural própria vai aprender com as estações de GPS do IBGE e terá de acertar mais do que o calendário.': "Our own neural network will learn from Brazil's IBGE GPS stations and must beat the calendar.",
+    'séries temporais': 'time series',
+    'Em planejamento': 'In planning',
     // Respingo
     'O nome Entrelinha escrito com cápsulas coloridas em duas linhas; entre elas caminha o Bandeira, um tamanduá de cartola e monóculo que examina as letras': 'The name Entrelinha written with colourful capsules on two lines; between them walks Bandeira, an anteater in a top hat and monocle who examines the letters',
     'O nome Respingo bordado em ponto cruz numa toalha de linho manchada de vinho, com a enóloga Nair desenhada no prato que faz a letra O': 'The name Respingo in cross-stitch on a linen tablecloth stained with wine, with Nair the winemaker drawn on the plate that forms the letter O',
@@ -1051,7 +1059,7 @@
 
     // Contato e rodapé
     'Vamos conversar': "Let's talk",
-    'Para conversar sobre dados, vagas ou projetos, me chame no LinkedIn. Todo o código está no GitHub.': 'To talk about data, roles or projects, reach me on LinkedIn. All the code is on GitHub.',
+    'Para conversar sobre dados, vagas ou projetos, escreva para mim ou me chame no LinkedIn. Todo o código está no GitHub.': 'To talk about data, roles or projects, write to me or reach me on LinkedIn. All the code is on GitHub.',
     'Ciência de dados e machine learning com dados públicos brasileiros, avaliação honesta e código aberto.': 'Data science and machine learning with Brazilian public data, honest evaluation and open-source code.',
     'Painéis': 'Dashboards',
     'Atrasos de voos': 'Flight delays',
