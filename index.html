@@ -83,6 +83,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@800&text=Haehpstu&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700;800&text=Entrelinha%20569717scdmuovgyptbw&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&text=RespingoTr%C3%AAsDoisladNaTwhn%20&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Metamorphous&text=Aurora&display=swap" rel="stylesheet">
 <style>
   /* Estética editorial: papel creme, tinta quase preta, um único vermelho (#cf2a15), fios finos
      verde-acinzentados e silhuetas pequenas. Cabeçalhos de seção numerados e alinhados à esquerda,
@@ -434,6 +435,34 @@
     .quadro.largo.q-respingo .quadro-t { grid-template-columns: minmax(0, 1fr); padding: 24px 20px 16px; }
     .q-respingo .rs-d .quadro-k { margin-top: 12px; }
   }
+  /* Aurora */
+  .q-aurora { --q-fundo: #171a4a; --q-tinta: #f3efe9; scroll-margin-top: 90px; margin-top: 64px; }
+  .quadro.largo.q-aurora { grid-template-columns: minmax(0, 1fr); }
+  .q-aurora:hover img { scale: 1; }
+  .q-aurora .au-v { position: relative; overflow: hidden; aspect-ratio: auto; }
+  .q-aurora .au-v img { display: block; width: 100%; height: auto; }
+  .q-aurora .au-n { position: absolute; inset: 0; -webkit-mask: linear-gradient(#000 0 40%, transparent 60%) 0 100% / 100% 300%; mask: linear-gradient(#000 0 40%, transparent 60%) 0 100% / 100% 300%; animation: au-noite 24s ease-in-out 1s infinite; }
+  @keyframes au-noite { 0%, 8%, 94%, 100% { -webkit-mask-position: 0 100%; mask-position: 0 100%; } 38%, 66% { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+  /* o sinal desce do satélite e chega tremido à antena */
+  .q-aurora .au-s { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: screen; }
+  .q-aurora .au-a { display: none; }
+  .q-aurora .au-s path { fill: none; stroke: #fff3cf; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 5 200; stroke-dashoffset: 6; animation: au-sinal 6s linear infinite; }
+  .q-aurora .au-s path:first-child { stroke: #ffb84d; stroke-width: 30; opacity: .8; filter: blur(8px); }
+  @keyframes au-sinal { 0% { stroke-dashoffset: 6; } 24% { stroke-dashoffset: -30; } 80%, 100% { stroke-dashoffset: -101; } }
+  .quadro.largo.q-aurora .quadro-t { padding: 36px 48px 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 64px; }
+  .q-aurora h3 { font: 400 clamp(2.5rem, 5.6cqi, 4.25rem)/1 Metamorphous, Georgia, serif; }
+  .q-aurora .quadro-p { font-size: 1.125rem; }
+  .q-aurora .quadro-k, .q-aurora .quadro-r { font-size: 1.0625rem; }
+  .q-aurora .rs-d .quadro-k { margin-top: 6px; }
+  .q-aurora .quadro-r { grid-column: 1 / -1; margin-top: 28px; }
+  @media (max-width: 760px) {
+    .q-aurora { margin-top: 44px; }
+    .q-aurora .au-l { display: none; } .q-aurora .au-a { display: block; }
+    .q-aurora .quadro-r { flex-wrap: wrap; gap: 0 16px; }
+    .quadro.largo.q-aurora .quadro-t { grid-template-columns: minmax(0, 1fr); padding: 24px 20px 16px; }
+    .q-aurora .rs-d .quadro-k { margin-top: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .q-aurora .au-n { animation: none; } .q-aurora .au-s { display: none; } }
   /* quadros com cena animada (quadros.js) */
   :is(.q-entrelinha, .q-respingo) figure { position: relative; aspect-ratio: 1240 / 846; overflow: hidden; }
   .quadro:is(.q-entrelinha, .q-respingo):hover img { scale: 1; }
@@ -724,9 +753,9 @@
   #contato .sec-head p { color: rgba(255,255,255,.88); max-width: 24em; }
   .fechadura { position: absolute; right: 0; bottom: -112px; width: 78px; opacity: .95; pointer-events: none; }
   @media (min-width: 901px) { #contato .in { padding-right: 120px; } }
-  .contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1.5px solid #fff; max-width: 860px; }
+  .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1.5px solid #fff; max-width: 860px; }
   .contact-card { display: flex; align-items: center; gap: 16px; padding: 22px 20px 22px 0; text-decoration: none; color: #fff; border-bottom: 1px solid rgba(255,255,255,.35); transition: padding 150ms var(--ease-out); }
-  .contact-card + .contact-card { padding-left: 20px; border-left: 1px solid rgba(255,255,255,.35); }
+  .contact-card:nth-child(even) { padding-left: 20px; border-left: 1px solid rgba(255,255,255,.35); }
   .contact-card:hover { color: #fff; }
   .contact-card:hover b { text-decoration: underline; text-underline-offset: 4px; }
   .contact-card .ico { width: 46px; height: 46px; border-radius: 50%; background: #fff; color: var(--red); display: inline-flex; align-items: center; justify-content: center; flex: none; }
@@ -752,7 +781,7 @@
   @media (max-width: 900px) {
     .about, .soon, .skills { grid-template-columns: 1fr; }
     .contact-grid { grid-template-columns: 1fr; }
-    .contact-card + .contact-card { padding-left: 0; border-left: 0; }
+    .contact-card:nth-child(even) { padding-left: 0; border-left: 0; }
     .hero .in { grid-template-columns: 1fr; }
     .hero-arte { grid-column: 1 !important; grid-row: auto; max-width: 360px; margin-top: 24px; }
     .sec-head { grid-template-columns: 1fr; }
@@ -820,6 +849,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-email" viewBox="0 0 24 24"><path d="M3.2 4.5h17.6c.9 0 1.7.6 2 1.4L12 13.1 1.2 5.9c.3-.8 1.1-1.4 2-1.4ZM1 8.2l10.4 6.9a1.1 1.1 0 0 0 1.2 0L23 8.2v9.2a2.1 2.1 0 0 1-2.1 2.1H3.1A2.1 2.1 0 0 1 1 17.4V8.2Z"/></symbol>
     <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
     <symbol id="i-medium" viewBox="0 0 24 24"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12Zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42ZM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12Z"/></symbol>
     <symbol id="s-em-pe" viewBox="0 0 20 64"><circle cx="10" cy="5" r="4.2"/><path d="M5.2 11.5h9.6l1.6 21h-2.6l-.9 29.5h-3.6L8.8 41l-.5 21H4.8l-.8-29.5H1.5z"/></symbol>
@@ -880,6 +910,7 @@
           <a href="#project-daedalus">Daedalus</a>
           <a href="#entrelinha">Entrelinha</a>
           <a href="#respingo">Respingo</a>
+          <a href="#aurora">Aurora</a>
           <a href="#pantheon-onze">Os outros 11 projetos</a>
         </div>
       </div>
@@ -932,6 +963,7 @@
       <a href="https://github.com/YUCAVALCANTE" aria-label="GitHub"><svg class="i fill"><use href="#i-github"/></svg></a>
       <a href="https://www.linkedin.com/in/yucavalcante/" aria-label="LinkedIn"><svg class="i fill"><use href="#i-linkedin"/></svg></a>
       <a href="https://medium.com/@yucavalcante" aria-label="Medium"><svg class="i fill"><use href="#i-medium"/></svg></a>
+      <a href="mailto:contato@yucavalcante.com" aria-label="E-mail"><svg class="i fill"><use href="#i-email"/></svg></a>
     </div>
     <div class="hero-arte">
       <svg viewBox="0 0 500 500" aria-hidden="true">
@@ -1463,7 +1495,7 @@
   <div class="in">
     <div class="sec-head">
       <h2 id="pantheon-titulo" lang="en">Project Pantheon</h2>
-      <p>Dezesseis projetos, do espaço à mesa do restaurante. Cada um parte de uma pergunta própria, com o código aberto ou a caminho de abrir.</p>
+      <p>Dezessete projetos, do espaço à mesa do restaurante. Cada um parte de uma pergunta própria, com o código aberto ou a caminho de abrir.</p>
     </div>
     <article class="quadro dedalo asteria" id="project-asteria">
       <figure>
@@ -1602,6 +1634,21 @@
         </div>
         <ul class="dedalo-n"><li><b>Três respostas</b>pode pedir, só fresco ou hoje não</li><li><b>Dois lados</b>da garrafa: o verso corrige o que a frente não conta</li><li><b>Nair</b>a enóloga da casa, que admite quando não sabe</li></ul>
         <p class="quadro-r"><span>Primeira versão em teste, ainda fechada</span><a href="/respingo/">Ver o projeto</a></p>
+      </div>
+    </article>
+    <article class="quadro largo q-aurora" id="aurora">
+      <figure class="au-v"><picture><source media="(max-width: 760px)" srcset="img/aurora-alto.webp?v=1" width="780" height="1200"><img src="img/aurora-largo.webp?v=1" width="1440" height="810" loading="lazy" alt="O nome Aurora em vitral, sobre um pôr do sol com bolhas azuis, um satélite e um trator"></picture><picture class="au-n" aria-hidden="true"><source media="(max-width: 760px)" srcset="img/aurora-alto-noite.webp?v=1"><img src="img/aurora-largo-noite.webp?v=1" width="1440" height="810" loading="lazy" alt=""></picture><svg class="au-s au-l" viewBox="0 0 1440 810" aria-hidden="true"><path pathLength="100" d="M1290 362L1060 428L1022 440L990 462L938 456L912 482L884 490L858 482L834 510L796 515L764 510L748 535L716 537L682 537L664 560L628 560L598 566L572 596L538 582L508 598L490 612L458 614"/><path pathLength="100" d="M1290 362L1060 428L1022 440L990 462L938 456L912 482L884 490L858 482L834 510L796 515L764 510L748 535L716 537L682 537L664 560L628 560L598 566L572 596L538 582L508 598L490 612L458 614"/></svg><svg class="au-s au-a" viewBox="0 0 780 1200" aria-hidden="true"><path pathLength="100" d="M628 430L580 490L545 525L520 560L508 600L490 617L447 622L440 680L415 718L372 728L362 742L366 778L330 818L288 838L278 862L288 882L272 904L230 942"/><path pathLength="100" d="M628 430L580 490L545 525L520 560L508 600L490 617L447 622L440 680L415 718L372 728L362 742L366 778L330 818L288 838L278 862L288 882L272 904L230 942"/></svg></figure>
+      <div class="quadro-t">
+        <div>
+          <h3><a href="/project-aurora/">Aurora</a></h3>
+          <p class="quadro-s">O GPS vai tremer hoje à noite?</p>
+          <p class="quadro-p">Um aviso, antes de anoitecer, para quem depende do GPS de precisão no campo, no mapa e na obra.</p>
+        </div>
+        <div class="rs-d">
+          <p class="quadro-k">Uma rede neural própria vai aprender com as estações de GPS do IBGE e terá de acertar mais do que o calendário.</p>
+          <ul class="tags"><li>PyTorch</li><li>GNSS</li><li>séries temporais</li><li>GOES-19</li></ul>
+        </div>
+        <p class="quadro-r"><span>Em planejamento</span><a href="/project-aurora/">Ver o projeto</a></p>
       </div>
     </article>
     <div class="quadros" id="pantheon-onze">
@@ -2242,7 +2289,7 @@
   <div class="in">
     <div class="sec-head">
       <h2 id="contato-titulo">Vamos conversar</h2>
-      <p>Para conversar sobre dados, vagas ou projetos, me chame no LinkedIn. Todo o código está no GitHub.</p>
+      <p>Para conversar sobre dados, vagas ou projetos, escreva para mim ou me chame no LinkedIn. Todo o código está no GitHub.</p>
     </div>
     <svg class="fechadura" viewBox="0 0 84 170" aria-hidden="true">
       <circle cx="42" cy="34" r="32" fill="#151515"/>
@@ -2250,6 +2297,10 @@
       <path d="M10 144h64l26 26H-16z" fill="#fff" opacity=".9"/>
     </svg>
     <div class="contact-grid">
+      <a class="contact-card" href="mailto:contato@yucavalcante.com">
+        <span class="ico"><svg class="i fill"><use href="#i-email"/></svg></span>
+        <span><b>E-mail</b><span>contato@yucavalcante.com</span></span>
+      </a>
       <a class="contact-card" href="https://www.linkedin.com/in/yucavalcante/">
         <span class="ico"><svg class="i fill"><use href="#i-linkedin"/></svg></span>
         <span><b>LinkedIn</b><span>in/yucavalcante</span></span>
@@ -2378,7 +2429,7 @@
   }
 })();
 </script>
-<script src="/i18n.js?v=som1"></script>
+<script src="/i18n.js?v=aurora1"></script>
 <script src="/quadros.js?v=1" defer></script>
 <script src="/projetos.js?v=8"></script>
 </body>
