@@ -312,7 +312,9 @@
     'O nome Aurora em vitral, sobre um pôr do sol com bolhas azuis, um satélite e um trator': 'The name Aurora in stained glass, over a sunset with blue bubbles, a satellite and a tractor',
     'O GPS vai tremer hoje à noite?': 'Will GPS shake tonight?',
     'Um aviso, antes de anoitecer, para quem depende do GPS de precisão no campo, no mapa e na obra.': 'A warning, before nightfall, for those who rely on precision GPS in the field, in mapping and on site.',
-    'Uma rede neural própria vai aprender com as estações de GPS do IBGE e terá de acertar mais do que o calendário.': "Our own neural network will learn from Brazil's IBGE GPS stations and must beat the calendar.",
+    'Uma rede neural própria aprendeu com as estações de GPS do IBGE. Em noites que nunca tinha visto, acertou 84 de cada 100.': "Our own neural network learned from Brazil's IBGE GPS stations. On nights it had never seen, it got 84 out of 100 right.",
+    'Previsão nova todo dia': 'A new forecast every day',
+    'Ver a noite de hoje': 'See tonight',
     'séries temporais': 'time series',
     'Em planejamento': 'In planning',
     // Respingo
